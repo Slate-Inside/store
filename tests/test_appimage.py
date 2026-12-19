@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for raye-store-appimage, without network."""
+"""Tests for slate-store-appimage, without network."""
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -11,9 +11,9 @@ import stat
 import tempfile
 import unittest
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-appimage"
-loader = importlib.machinery.SourceFileLoader("raye_store_appimage", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_appimage", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-appimage"
+loader = importlib.machinery.SourceFileLoader("slate_store_appimage", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_appimage", loader)
 rsa = importlib.util.module_from_spec(spec)
 loader.exec_module(rsa)
 
@@ -45,7 +45,7 @@ def catalog(tmp, image):
     path = os.path.join(tmp, "extras.json")
     with open(path, "w") as f:
         json.dump({"apps": [{"id": "com.heroicgameslauncher.hgl", "name": "Heroic", "summary": {"en": "Games"},
-                             "icon": "/usr/share/raye-store/icons/heroic.png", "categories": ["Game", "bad;x"],
+                             "icon": "/usr/share/slate-store/icons/heroic.png", "categories": ["Game", "bad;x"],
                              "package": "heroic", "url": "https://x/h.deb", "sha256": GOOD, "appimage": image}]}, f)
     return path
 
@@ -65,9 +65,9 @@ class TestAppImage(unittest.TestCase):
             text = pathlib.Path(desktop).read_text()
             self.assertIn('Exec="%s" --no-sandbox %%U' % image, text)
             self.assertEqual(text.split("Exec=")[1].split("\n")[0], '"%s" --no-sandbox %%U' % image)
-            self.assertIn("Icon=/usr/share/raye-store/icons/heroic.png", text)
+            self.assertIn("Icon=/usr/share/slate-store/icons/heroic.png", text)
             self.assertIn("Categories=Game;\n", text)
-            self.assertIn("launcher raye-appimage-com.heroicgameslauncher.hgl.desktop", lines)
+            self.assertIn("launcher slate-appimage-com.heroicgameslauncher.hgl.desktop", lines)
             # no partial file left
             self.assertEqual(sorted(os.listdir(os.path.dirname(image))), ["com.heroicgameslauncher.hgl.AppImage", "com.heroicgameslauncher.hgl.AppImage.version"])
             rsa.remove("appimage:com.heroicgameslauncher.hgl", env=env, report=lines.append)
@@ -107,7 +107,7 @@ class TestAppImage(unittest.TestCase):
 
     def test_the_app_window_matches_its_launcher(self):
         # the window names itself by the app id: without StartupWMClass the
-        # taskbar cannot tie it to raye-appimage-<id>.desktop
+        # taskbar cannot tie it to slate-appimage-<id>.desktop
         with tempfile.TemporaryDirectory() as tmp:
             cat = catalog(tmp, {"url": "https://x/h.AppImage", "sha256": GOOD})
             env = {"HOME": tmp, "XDG_DATA_HOME": os.path.join(tmp, "data")}
@@ -139,12 +139,12 @@ class TestAppImage(unittest.TestCase):
             self.assertIn("StartupWMClass=com.roblox.RobloxPlayer\n", text)
             self.assertIn("NoDisplay=true\n", text)
             self.assertIn('Exec="%s" %%U' % image, text)
-            self.assertIn("Icon=/usr/share/raye-store/icons/heroic.png", text)
-            self.assertIn("X-Raye-Store-AppImage=com.heroicgameslauncher.hgl\n", text)
+            self.assertIn("Icon=/usr/share/slate-store/icons/heroic.png", text)
+            self.assertIn("X-Slate-Store-AppImage=com.heroicgameslauncher.hgl\n", text)
             self.assertEqual(pathlib.Path(mine).read_text(), "[Desktop Entry]\nName=Mine\n")
             self.assertEqual(sorted(os.listdir(apps)),
                              ["com.roblox.RobloxPlayer.desktop", "org.y.Z.desktop",
-                              "raye-appimage-com.heroicgameslauncher.hgl.desktop"])
+                              "slate-appimage-com.heroicgameslauncher.hgl.desktop"])
             rsa.remove("appimage:com.heroicgameslauncher.hgl", env=env, report=lambda l: None)
             self.assertEqual(os.listdir(apps), ["org.y.Z.desktop"])
 

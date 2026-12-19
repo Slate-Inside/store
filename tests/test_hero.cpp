@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The big picture on top of Home and Apps comes from Raye's own list of
+// The big picture on top of Home and Apps comes from Slate's own list of
 // well known apps, never from a feed (Flathub once put a password cracker
 // there).
 #include <QFile>
@@ -39,7 +39,7 @@ private Q_SLOTS:
     void shortListOfKnownApps()
     {
         QJSEngine js;
-        QVERIFY(load(js, QStringLiteral(RAYE_TESTS_DIR "/../src/qml/ui/hero.js")));
+        QVERIFY(load(js, QStringLiteral(SLATE_TESTS_DIR "/../src/qml/ui/hero.js")));
         const QStringList apps = strings(js.globalObject().property(QStringLiteral("apps")));
         QVERIFY(apps.size() >= 8 && apps.size() <= 20);
         for (const char *id : {"org.mozilla.firefox", "com.discordapp.Discord", "com.valvesoftware.Steam", "com.obsproject.Studio",
@@ -54,7 +54,7 @@ private Q_SLOTS:
     void anotherLeadsEachDay()
     {
         QJSEngine js;
-        QVERIFY(load(js, QStringLiteral(RAYE_TESTS_DIR "/../src/qml/ui/hero.js")));
+        QVERIFY(load(js, QStringLiteral(SLATE_TESTS_DIR "/../src/qml/ui/hero.js")));
         const QStringList apps = strings(js.globalObject().property(QStringLiteral("apps")));
         QJSValue forDay = js.globalObject().property(QStringLiteral("forDay"));
         const QStringList monday = strings(forDay.call({20400}));
@@ -73,7 +73,7 @@ private Q_SLOTS:
     void pagesUseTheList()
     {
         for (const char *page : {"HomePage.qml", "BrowsePage.qml"}) {
-            const QString qml = read(QStringLiteral(RAYE_TESTS_DIR "/../src/qml/") + QLatin1String(page));
+            const QString qml = read(QStringLiteral(SLATE_TESTS_DIR "/../src/qml/") + QLatin1String(page));
             QVERIFY2(!qml.isEmpty(), page);
             const qsizetype at = qml.indexOf(QLatin1String("featured = "));
             QVERIFY2(at >= 0, page);

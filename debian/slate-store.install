@@ -1,0 +1,16 @@
+#!/bin/sh
+# What goes into slate-store, from what the build installed. A script, not
+# a list: a path shows up once the build makes it, so new parts of the
+# Store (user units, translations, launchers) need no edit here.
+set -e
+cd debian/tmp
+for path in usr/bin/slate-store usr/bin/plasma-discover usr/libexec/slate-store-* \
+        usr/share/applications/*.desktop \
+        usr/share/applications/mimeapps.list usr/share/slate-store usr/share/polkit-1 \
+        usr/lib/systemd/system/slate-store-* usr/lib/systemd/user/slate-store-* \
+        usr/share/locale usr/share/krunner usr/share/dbus-1 usr/share/knotifications6 \
+        etc/xdg/autostart/slate-store-*.desktop; do
+    if [ -e "$path" ]; then
+        echo "$path"
+    fi
+done

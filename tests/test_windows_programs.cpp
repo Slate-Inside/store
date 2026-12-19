@@ -12,7 +12,7 @@
 namespace {
 QString dir(const char *name)
 {
-    return QStringLiteral(RAYE_TESTS_DIR "/fixtures/windows/") + QLatin1String(name);
+    return QStringLiteral(SLATE_TESTS_DIR "/fixtures/windows/") + QLatin1String(name);
 }
 
 QByteArray programs()
@@ -58,7 +58,7 @@ private Q_SLOTS:
         const App *tool = byId(l.apps, QStringLiteral("windows.tool"));
         const App *studio = byId(l.apps, QStringLiteral("windows.studio"));
         QVERIFY(winrar && tool && studio);
-        // a profile of its own whose title Raye marked works
+        // a profile of its own whose title Slate marked works
         QCOMPARE(winrar->windowsState, QStringLiteral("optimized"));
         QCOMPARE(winrar->windowsNote, QStringLiteral("Installs, extracts archives and uninstalls here."));
         QCOMPARE(winrar->ref, QStringLiteral("windows:winrar"));
@@ -71,7 +71,7 @@ private Q_SLOTS:
         QCOMPARE(studio->windowsNote, QStringLiteral("Signing in has not worked here yet."));
     }
 
-    // tried by Raye: it opens, but part of it does not work here
+    // tried by Slate: it opens, but part of it does not work here
     void partial()
     {
         const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
@@ -218,16 +218,16 @@ private Q_SLOTS:
     }
 
     // With the titles and profiles the image ships (the wine and iso
-    // repositories next to this one), WinRAR is the program Raye checked
+    // repositories next to this one), WinRAR is the program Slate checked
     // one by one: it has the label and the home row is there
     void shippedDataMarksWinrar()
     {
-        const QString root = QStringLiteral(RAYE_TESTS_DIR "/../../");
+        const QString root = QStringLiteral(SLATE_TESTS_DIR "/../../");
         const QString titleDir = root + QStringLiteral("wine/release/windows/titles");
-        const QString profileDir = root + QStringLiteral("iso/packages/raye-base/release/windows/profiles");
+        const QString profileDir = root + QStringLiteral("iso/packages/slate-base/release/windows/profiles");
         if (!QFile::exists(titleDir) || !QFile::exists(profileDir))
             QSKIP("the wine and iso repositories are not next to this one");
-        QFile data(QStringLiteral(RAYE_TESTS_DIR "/../data/windows-programs.json"));
+        QFile data(QStringLiteral(SLATE_TESTS_DIR "/../data/windows-programs.json"));
         QVERIFY(data.open(QIODevice::ReadOnly));
         const auto shipped = readWindowsTitles({titleDir});
         const WindowsListing l = readWindowsListing(data.readAll(), dir("icons"), shipped, profileDir, false, true);
@@ -250,7 +250,7 @@ private Q_SLOTS:
         QVERIFY(!Installer::validRef(QStringLiteral("windows"), QStringLiteral("fl-studio")));
         QVERIFY(!Installer::validRef(QStringLiteral("windows"), QStringLiteral("windows:-rf")));
         QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("windows"), QStringLiteral("windows:winrar")),
-                 (QStringList{QStringLiteral("/usr/libexec/raye-store-windows"), QStringLiteral("install"), QStringLiteral("windows:winrar")}));
+                 (QStringList{QStringLiteral("/usr/libexec/slate-store-windows"), QStringLiteral("install"), QStringLiteral("windows:winrar")}));
         QCOMPARE(windowsSpace(QStringLiteral("windows:winrar")), QStringLiteral("winrar"));
     }
 
@@ -260,8 +260,8 @@ private Q_SLOTS:
     {
         QTemporaryDir tmp;
         QVERIFY(tmp.isValid());
-        const QString cloud = tmp.filePath(QStringLiteral("raye-win-fl-studio-fl-cloud-plugins.desktop"));
-        const QString fl = tmp.filePath(QStringLiteral("raye-win-fl-studio-fl-studio-2026.desktop"));
+        const QString cloud = tmp.filePath(QStringLiteral("slate-win-fl-studio-fl-cloud-plugins.desktop"));
+        const QString fl = tmp.filePath(QStringLiteral("slate-win-fl-studio-fl-studio-2026.desktop"));
         for (const QString &f : {cloud, fl}) {
             QFile file(f);
             QVERIFY(file.open(QIODevice::WriteOnly));

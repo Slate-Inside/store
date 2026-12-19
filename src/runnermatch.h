@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // What the Store adds to the Start menu search: "Get Discord…" for the
-// apps that match and are not installed yet, under "Raye Store". The
+// apps that match and are not installed yet, under "Slate Store". The
 // D-Bus side is runner/main.cpp; this part is kept apart for the tests.
 #pragma once
 
@@ -44,5 +44,5 @@ std::optional<QList<App>> readSearchIndex(const QString &file, const QString &st
 // language changes. A few dozen stat() calls, no reading.
 QString sourceStamp(const QStringList &roots, const QString &language, int depth = 3);
 // Where the catalog comes from: AppStream of the archive and of Flathub,
-// the feeds the catalog timer writes, Raye's own lists.
+// the feeds the catalog timer writes, Slate's own lists.
 QStringList defaultSourceRoots();

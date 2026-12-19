@@ -15,7 +15,7 @@ constexpr int Shift = 0x02000000, Control = 0x04000000;
 
 bool load(QJSEngine &js)
 {
-    QFile f(QStringLiteral(RAYE_TESTS_DIR "/../src/qml/ui/keys.js"));
+    QFile f(QStringLiteral(SLATE_TESTS_DIR "/../src/qml/ui/keys.js"));
     if (!f.open(QIODevice::ReadOnly))
         return false;
     QString text = QString::fromUtf8(f.readAll());

@@ -12,7 +12,7 @@
 
 #include <algorithm>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 namespace {
 
@@ -582,4 +582,4 @@ bool signatureVerified(const QString &path)
         && !out.contains("Failed");
 }
 
-} // namespace RayeWindows
+} // namespace SlateWindows

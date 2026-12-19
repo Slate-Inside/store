@@ -1,4 +1,4 @@
-// The spaces Windows programs live in (~/.local/share/raye/windows/<name>),
+// The spaces Windows programs live in (~/.local/share/slate/windows/<name>),
 // the programs installed in them and the room they take.
 #pragma once
 
@@ -8,16 +8,16 @@
 #include <QString>
 #include <QStringList>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 struct Space {
     QString slug;
     QString path;
 };
 
-// $XDG_DATA_HOME/raye/windows
+// $XDG_DATA_HOME/slate/windows
 QString defaultSpacesRoot();
-// what raye-run-windows makes: lower case, digits and dashes
+// what slate-run-windows makes: lower case, digits and dashes
 bool isValidSlug(const QString &slug);
 // every space with a drive_c, by name; the ready space (.template) is not one
 QList<Space> listSpaces(const QString &root);
@@ -44,4 +44,4 @@ QList<UninstallEntry> spacePrograms(const Space &space, const QString &root);
 // deletes a space folder; only a valid name right under root
 bool removeSpaceFolder(const QString &root, const QString &slug);
 
-} // namespace RayeWindows
+} // namespace SlateWindows

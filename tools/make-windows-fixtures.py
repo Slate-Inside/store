@@ -21,8 +21,8 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "tests", "data", "windows")
 
-VIOLET = (0x7B, 0x3C, 0xFF, 0xFF)
-MAGENTA = (0xC0, 0x40, 0xFF, 0xFF)
+VIOLET = (0x66, 0x6B, 0x77, 0xFF)
+MAGENTA = (0x7C, 0x82, 0x8E, 0xFF)
 GREEN = (0x20, 0xC0, 0x60, 0xFF)
 BLUE = (0x30, 0x60, 0xE0, 0xFF)
 RED = (0xE0, 0x30, 0x30, 0xFF)
@@ -151,8 +151,8 @@ def certificate(serial, issuer, subject):
 
 
 def signed_data(publisher):
-    root = name((C, "CA", 0x13), (CN, "Raye Test Root", 0x0C))
-    leaf = name((C, "CA", 0x13), (O, "Raye Test Org", 0x13), (CN, publisher, 0x0C))
+    root = name((C, "CA", 0x13), (CN, "Slate Test Root", 0x0C))
+    leaf = name((C, "CA", 0x13), (O, "Slate Test Org", 0x13), (CN, publisher, 0x0C))
     # the issuer's certificate first: the signer is found by issuer and serial
     certs = certificate(1, root, root) + certificate(0x1234, root, leaf)
     signer = seq(integer(1), seq(root, integer(0x1234)), SHA256,
@@ -429,11 +429,11 @@ TEMPLATE_KEYS = [
 
 def system_reg():
     keys = list(TEMPLATE_KEYS) + [
-        reg_key(UNINSTALL + "RayeTestTool", 1793300000, [
-            ("DisplayName", "Raye Test Tool"), ("Publisher", "Raye Test Publisher"),
-            ("DisplayVersion", "1.2.3"), ("DisplayIcon", "C:\\Program Files\\Raye Test\\tool.exe,0"),
-            ("InstallLocation", "C:\\Program Files\\Raye Test"),
-            ("UninstallString", '"C:\\Program Files\\Raye Test\\unins000.exe"'),
+        reg_key(UNINSTALL + "SlateTestTool", 1793300000, [
+            ("DisplayName", "Slate Test Tool"), ("Publisher", "Slate Test Publisher"),
+            ("DisplayVersion", "1.2.3"), ("DisplayIcon", "C:\\Program Files\\Slate Test\\tool.exe,0"),
+            ("InstallLocation", "C:\\Program Files\\Slate Test"),
+            ("UninstallString", '"C:\\Program Files\\Slate Test\\unins000.exe"'),
             ("InstallDate", "20261029"), ("EstimatedSize", 2048)]),
         reg_key(UNINSTALL32 + "Unicode Tool_is1", 1793310000, [
             ("DisplayName", "Ünïcødé 工具 1.0"), ("Publisher", "Ça Marche Ltd"),
@@ -442,13 +442,13 @@ def system_reg():
             ("UninstallString", '"C:\\Program Files\\Ünïcødé 工具\\unins000.exe"'),
             ("QuietUninstallString", '"C:\\Program Files\\Ünïcødé 工具\\unins000.exe" /SILENT')]),
         reg_key(UNINSTALL + "{11111111-2222-3333-4444-555555555555}", 1793320000, [
-            ("DisplayName", "Raye MSI Thing"), ("Publisher", "Raye Test Publisher"),
+            ("DisplayName", "Slate MSI Thing"), ("Publisher", "Slate Test Publisher"),
             ("DisplayVersion", "3.0"), ("WindowsInstaller", 1),
             ("UninstallString", "MsiExec.exe /I{11111111-2222-3333-4444-555555555555}")]),
         reg_key(UNINSTALL + "HiddenPart", 1793320000, [
             ("DisplayName", "Hidden part"), ("SystemComponent", 1)]),
         reg_key(UNINSTALL + "KB123456", 1793320000, [
-            ("DisplayName", "Update for Raye Test Tool"), ("ParentKeyName", "RayeTestTool")]),
+            ("DisplayName", "Update for Slate Test Tool"), ("ParentKeyName", "SlateTestTool")]),
         reg_key(UNINSTALL + "NoName", 1793320000, [("Publisher", "Nobody")]),
         reg_key(UNINSTALL + "Sticky", 1793320000, [
             ("DisplayName", "Sticky Driver"), ("NoRemove", 1),
@@ -458,7 +458,7 @@ def system_reg():
     ]
     text = HEAD + "\n".join(keys)
     # a binary value wrapped over two lines, as Wine does past 80 columns
-    text += ('\n[Software\\\\Raye\\\\Binary] 1793300000\n"Blob"=hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,\\\n'
+    text += ('\n[Software\\\\Slate\\\\Binary] 1793300000\n"Blob"=hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,\\\n'
              '  10,11,12\n"After"="ok"\n')
     return text.encode("utf-8")
 
@@ -469,9 +469,9 @@ def user_reg():
         reg_key(UNINSTALL + "Chatty", 1793330000, [
             ("DisplayName", "Chatty"), ("Publisher", "Chatty Inc."),
             ("DisplayVersion", "0.9.1"),
-            ("DisplayIcon", "C:\\users\\raye\\AppData\\Local\\Chatty\\app.ico"),
-            ("InstallLocation", "C:\\users\\raye\\AppData\\Local\\Chatty"),
-            ("UninstallString", 'C:\\users\\raye\\AppData\\Local\\Chatty\\Update.exe --uninstall'),
+            ("DisplayIcon", "C:\\users\\slate\\AppData\\Local\\Chatty\\app.ico"),
+            ("InstallLocation", "C:\\users\\slate\\AppData\\Local\\Chatty"),
+            ("UninstallString", 'C:\\users\\slate\\AppData\\Local\\Chatty\\Update.exe --uninstall'),
             ("Comments", 'Line one\nquote " and back\\slash')]),
     ]
     return (head + "\n".join(keys)).encode("utf-8")
@@ -484,10 +484,10 @@ def template_reg():
 # --- the set ------------------------------------------------------------
 
 def files():
-    v_en = [("CompanyName", "Raye Test Publisher"), ("FileDescription", "Raye Test Tool Setup"),
-            ("FileVersion", "1.2.3.4"), ("ProductName", "Raye Test Tool"),
+    v_en = [("CompanyName", "Slate Test Publisher"), ("FileDescription", "Slate Test Tool Setup"),
+            ("FileVersion", "1.2.3.4"), ("ProductName", "Slate Test Tool"),
             ("ProductVersion", "1.2.3"), ("OriginalFilename", "tool.exe")]
-    v_de = [("CompanyName", "Raye Testfirma"), ("ProductName", "Raye Testwerkzeug")]
+    v_de = [("CompanyName", "Slate Testfirma"), ("ProductName", "Slate Testwerkzeug")]
     tool64 = icon_resources({
         1: [(256, png(256, VIOLET, MAGENTA), 32), (48, dib(48, GREEN), 32), (32, dib(32, BLUE), 32)],
         200: [(32, dib(32, RED), 32)],
@@ -499,7 +499,7 @@ def files():
                                                       ("FileVersion", "1.0")])], (1, 0, 0, 0))}
     noicon = {16: {1: version_resource([("040904E4", [("FileDescription", "Uninstaller")])], (2, 0, 0, 0))}}
     return {
-        "tool64.exe": pe(tool64, True, signed_data("Raye Test Publisher, Inc.")),
+        "tool64.exe": pe(tool64, True, signed_data("Slate Test Publisher, Inc.")),
         "tool32.exe": pe(tool32, False),
         "noicon.exe": pe(noicon, True),
         "bare.exe": pe({}, True),
@@ -508,18 +508,18 @@ def files():
         "unicode.lnk": lnk(target="C:\\Program Files\\Ünïcødé 工具\\tool.exe",
                            unicode_path=True, name="Ünïcødé tool",
                            args='--start "a b"', workdir="C:\\Program Files\\Ünïcødé 工具",
-                           icon="C:\\Program Files\\Raye Test\\tool.exe", icon_index=1),
-        "idlist.lnk": lnk(idlist="C:\\Program Files\\Raye Test\\tool.exe"),
-        "env.lnk": lnk(env="%ProgramFiles%\\Raye Test\\tool.exe", icon="%ProgramFiles%\\Raye Test\\tool.exe",
+                           icon="C:\\Program Files\\Slate Test\\tool.exe", icon_index=1),
+        "idlist.lnk": lnk(idlist="C:\\Program Files\\Slate Test\\tool.exe"),
+        "env.lnk": lnk(env="%ProgramFiles%\\Slate Test\\tool.exe", icon="%ProgramFiles%\\Slate Test\\tool.exe",
                        icon_index=-200),
         "ansi.lnk": lnk(target="C:\\Program Files\\Café\\tool.exe", unicode=False,
                         name="Café tool", relative="..\\..\\Café\\tool.exe"),
-        "missing-icon.lnk": lnk(target="C:\\Program Files\\Raye Test\\tool.exe",
+        "missing-icon.lnk": lnk(target="C:\\Program Files\\Slate Test\\tool.exe",
                                 icon="C:\\nowhere\\missing.ico"),
-        "uninstall.lnk": lnk(target="C:\\Program Files\\Raye Test\\unins000.exe"),
-        "readme.lnk": lnk(target="C:\\Program Files\\Raye Test\\readme.txt"),
-        "chatty.lnk": lnk(target="C:\\users\\raye\\AppData\\Local\\Chatty\\Chatty.exe",
-                          icon="C:\\users\\raye\\AppData\\Local\\Chatty\\app.ico"),
+        "uninstall.lnk": lnk(target="C:\\Program Files\\Slate Test\\unins000.exe"),
+        "readme.lnk": lnk(target="C:\\Program Files\\Slate Test\\readme.txt"),
+        "chatty.lnk": lnk(target="C:\\users\\slate\\AppData\\Local\\Chatty\\Chatty.exe",
+                          icon="C:\\users\\slate\\AppData\\Local\\Chatty\\app.ico"),
         "system.reg": system_reg(),
         "user.reg": user_reg(),
         "template-system.reg": template_reg(),

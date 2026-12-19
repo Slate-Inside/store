@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye's collections: apps picked by hand for one thing to do. Only the
+// Slate's collections: apps picked by hand for one thing to do. Only the
 // apps the catalog has are shown, and a collection with fewer than four
 // of them is left out.
 pragma Singleton

@@ -3,8 +3,8 @@
 // runs at a time, with its progress, a way to cancel it, a plain reason
 // when it fails, and a line in the history when it ends. Flathub apps go
 // through libflatpak (the flatpak command when the library cannot open
-// the installation), system packages through PackageKit, apps Raye offers
-// itself through raye-store-extra.
+// the installation), system packages through PackageKit, apps Slate offers
+// itself through slate-store-extra.
 #pragma once
 
 #include <QAbstractListModel>
@@ -28,7 +28,7 @@ class LauncherEntry;
 struct JobSpec {
     int id = 0;
     QString action; // "install", "remove" or "update"
-    QString source; // "flatpak", "apt" or "raye"
+    QString source; // "flatpak", "apt" or "slate"
     QString ref;    // flatpak ref ("app/<id>/<arch>/<branch>") or package name
     QString appId;
     QString name;
@@ -176,7 +176,7 @@ public:
 
     // the real backends, the history file and the taskbar progress
     explicit Installer(QObject *parent = nullptr);
-    // backends by source ("flatpak", "apt", "raye"), used by the tests;
+    // backends by source ("flatpak", "apt", "slate"), used by the tests;
     // the Installer owns the backends and the history
     Installer(const QHash<QString, JobBackend *> &backends, History *history, QObject *parent = nullptr);
     ~Installer() override;
@@ -240,9 +240,9 @@ public:
     // Chromium browser make apps of sites (webappaccess.h)
     void setWebAppAccess(std::function<void(const QString &, bool)> hook) { m_webAppAccess = std::move(hook); }
     // what runs once a game launcher from Flathub is on this PC: sets it
-    // up the Raye way (raye-store-games); the tests put their own
+    // up the Slate way (slate-store-games); the tests put their own
     void setGameSetup(std::function<void(const QString &)> hook) { m_gameSetup = std::move(hook); }
-    // the Flathub ids raye-store-games knows
+    // the Flathub ids slate-store-games knows
     static QStringList gameLaunchers();
     // whether a job's app is on this PC, asked of flatpak or dpkg-query;
     // Unknown when they did not start, hung or failed
@@ -250,13 +250,13 @@ public:
 
     // the command of the flatpak / pkgcli fallback, public for the tests
     static QStringList command(const QString &verb, const QString &source, const QString &ref);
-    // the archive packages apt-foreign.json lists: installed through Raye's
+    // the archive packages apt-foreign.json lists: installed through Slate's
     // helper, which adds the architecture they need first
     static QSet<QString> foreignArchitecturePackages(const QByteArray &json);
     static bool needsForeignArchitecture(const QString &package);
     // a ref the given source can take: never an option, never a path
     static bool validRef(const QString &source, const QString &ref);
-    // returns the first protected Raye/system package that `apt-get --simulate remove`
+    // returns the first protected Slate/system package that `apt-get --simulate remove`
     // would remove, or empty if the removal is safe
     static QString protectedPackageRemoved(const QString &aptSimulateOutput);
     // the reason hidden in a backend's message
@@ -355,11 +355,11 @@ Q_SIGNALS:
 namespace Backends
 {
 // libflatpak; the flatpak command when the library cannot open the
-// system installation (or RAYE_STORE_FLATPAK_CLI=1 is set)
+// system installation (or SLATE_STORE_FLATPAK_CLI=1 is set)
 JobBackend *flatpak(QObject *parent = nullptr);
 // the flatpak command only
 JobBackend *flatpakCommand(QObject *parent = nullptr);
 JobBackend *packageKit(QObject *parent = nullptr);
-// helper: the command before "install <package>", pkexec raye-store-extra
+// helper: the command before "install <package>", pkexec slate-store-extra
 JobBackend *extras(const QStringList &helper = {}, QObject *parent = nullptr);
 }

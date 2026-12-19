@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
-import org.raye.store
+import org.slate.store
 import "ui/keys.js" as KeyNav
 
 Item {

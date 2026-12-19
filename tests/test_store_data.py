@@ -32,7 +32,7 @@ class TestExtras(unittest.TestCase):
 
     def test_downloads_are_pinned(self):
         for app in extras():
-            # an app that comes only as its makers' AppImage, or from Raye's repo
+            # an app that comes only as its makers' AppImage, or from Slate's repo
             if "url" not in app and ("appimage" in app or "apt" in app):
                 continue
             with self.subTest(app["id"]):
@@ -44,15 +44,15 @@ class TestExtras(unittest.TestCase):
                 self.assertNotIn("latest", app["url"])
                 self.assertIn(app["version"], app["url"])
 
-    def test_repo_apps_are_raye_packages_and_one_is_featured(self):
+    def test_repo_apps_are_slate_packages_and_one_is_featured(self):
         repo = [a for a in extras() if "apt" in a]
-        self.assertIn("raye-community", [a["apt"] for a in repo])
+        self.assertIn("slate-community", [a["apt"] for a in repo])
         for app in repo:
             with self.subTest(app["id"]):
-                # only Raye's own repo: anything else comes as a pinned download
-                self.assertRegex(app["apt"], r"^raye-[a-z0-9-]+$")
+                # only Slate's own repo: anything else comes as a pinned download
+                self.assertRegex(app["apt"], r"^slate-[a-z0-9-]+$")
                 self.assertNotIn("url", app)
-        self.assertEqual([a["id"] for a in extras() if a.get("featured")], ["com.rayelinux.Community"])
+        self.assertEqual([a["id"] for a in extras() if a.get("featured")], ["com.slateos.Community"])
 
     def test_appimages_are_pinned(self):
         for app in extras():
@@ -112,7 +112,7 @@ class TestExtras(unittest.TestCase):
             f"https://dl.playhorizon.dev/launcher%40{app['version']}/horizon-launcher-linux-x86_64.AppImage",
         )
         self.assertRegex(app["appimage"]["sha256"], r"^[0-9a-f]{64}$")
-        self.assertEqual(app["icon"], "/usr/share/raye-store/icons/horizon.png")
+        self.assertEqual(app["icon"], "/usr/share/slate-store/icons/horizon.png")
         self.assertTrue((DATA / "icons" / "horizon.png").is_file())
 
     def test_foreign_architecture_list(self):
@@ -131,8 +131,8 @@ class TestExtras(unittest.TestCase):
     def test_icons(self):
         for app in extras():
             with self.subTest(app["id"]):
-                self.assertTrue(app["icon"].startswith("/usr/share/raye-store/icons/"))
-                path = DATA / "icons" / app["icon"].removeprefix("/usr/share/raye-store/icons/")
+                self.assertTrue(app["icon"].startswith("/usr/share/slate-store/icons/"))
+                path = DATA / "icons" / app["icon"].removeprefix("/usr/share/slate-store/icons/")
                 self.assertTrue(path.is_file(), path)
                 self.assertGreaterEqual(min(png_size(path)), 128)
 
@@ -177,8 +177,8 @@ class TestAlternatives(unittest.TestCase):
                 for word in alt.get("words", []):
                     self.assertTrue(word.strip())
 
-    def test_raye_entries_exist(self):
-        # an id that is not on Flathub must be one Raye offers itself
+    def test_slate_entries_exist(self):
+        # an id that is not on Flathub must be one Slate offers itself
         offered = {a["id"] for a in extras()}
         for alt in alternatives():
             for app in alt["apps"]:

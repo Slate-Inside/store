@@ -6,7 +6,7 @@
 #include <QFile>
 #include <QtEndian>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 namespace {
 
@@ -227,4 +227,4 @@ Lnk readLnkFile(const QString &path)
     return readLnk(f.readAll());
 }
 
-} // namespace RayeWindows
+} // namespace SlateWindows

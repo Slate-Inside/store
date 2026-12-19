@@ -36,7 +36,7 @@ T.ScrollBar {
 
     background: Rectangle {
         radius: 6
-        color: Qt.alpha(Theme.night ? "#1a191f" : "#fbfbfc", 0.7)
+        color: Qt.alpha(Theme.night ? "#191a1a" : "#fbfbfc", 0.7)
         opacity: bar.wide ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.durationFast } }
     }

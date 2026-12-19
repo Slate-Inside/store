@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for the .deb files people open: raye-store-extra info and
+"""Tests for the .deb files people open: slate-store-extra info and
 install-file, without root, network or apt."""
 import hashlib
 import importlib.machinery
@@ -14,9 +14,9 @@ import tarfile
 import tempfile
 import unittest
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-extra"
-loader = importlib.machinery.SourceFileLoader("raye_store_extra", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_extra", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-extra"
+loader = importlib.machinery.SourceFileLoader("slate_store_extra", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_extra", loader)
 rse = importlib.util.module_from_spec(spec)
 loader.exec_module(rse)
 
@@ -312,7 +312,7 @@ class InstallFile(unittest.TestCase):
                                 opener=rse.open_regular, launchers=lambda p: list(launchers),
                                 clean=lambda: said.append("clean"), protected=protected,
                                 plan=plan or (lambda copy: (0, "Inst hello-world (1:2.4-1 local-deb [amd64])\n")),
-                                hook="/usr/libexec/raye-store-extra")
+                                hook="/usr/libexec/slate-store-extra")
         return code, said, cache
 
     def test_installs_a_copy_and_says_how_far(self):
@@ -418,14 +418,14 @@ STEAM = dict(CONTROL, Package="steam-launcher", Version="1:1.0.0.87",
              Provides="steam, steam-devices, steam-installer")
 STEAM_PLAN = ("NOTE: This is only a simulation!\n"
               "Inst lsof (4.99.4 Ubuntu:26.04/resolute [amd64])\n"
-              "Remv steam-devices [1:1.0.0.85~ds-2build1] [raye-gaming:amd64 ]\n"
+              "Remv steam-devices [1:1.0.0.85~ds-2build1] [slate-gaming:amd64 ]\n"
               "Inst steam-launcher (1:1.0.0.87 local-deb [amd64])\n"
               "Conf steam-launcher (1:1.0.0.87 local-deb [amd64])\n")
 
 
 class Swaps(unittest.TestCase):
     """A file that takes the place of a package (Valve's Steam launcher
-    and steam-devices): apt may remove that one, never a part of Raye."""
+    and steam-devices): apt may remove that one, never a part of Slate."""
 
     def test_relation_names(self):
         self.assertEqual(rse.relation_names("steam-devices (<< 2), aa | bb:any, ,Bad Name"),
@@ -450,37 +450,37 @@ class Swaps(unittest.TestCase):
         self.assertEqual(rse.removals_in("The following packages will be REMOVED:\n  steam-devices\n"), [])
 
     def test_judge(self):
-        raye = lambda p: p.startswith("raye-")
-        self.assertIsNone(rse.judge_removals([], [], raye))
-        self.assertIsNone(rse.judge_removals(["steam-devices"], ["steam-devices"], raye))
-        self.assertEqual(rse.judge_removals(["steam-devices", "raye-gaming"], ["steam-devices"], raye),
-                         ("removes", "raye-gaming"))
-        self.assertEqual(rse.judge_removals(["kate"], ["steam-devices"], raye), ("conflict", "kate"))
-        # even one it names: a part of Raye stays
-        self.assertEqual(rse.judge_removals(["raye-store"], ["raye-store"], raye), ("removes", "raye-store"))
+        slate = lambda p: p.startswith("slate-")
+        self.assertIsNone(rse.judge_removals([], [], slate))
+        self.assertIsNone(rse.judge_removals(["steam-devices"], ["steam-devices"], slate))
+        self.assertEqual(rse.judge_removals(["steam-devices", "slate-gaming"], ["steam-devices"], slate),
+                         ("removes", "slate-gaming"))
+        self.assertEqual(rse.judge_removals(["kate"], ["steam-devices"], slate), ("conflict", "kate"))
+        # even one it names: a part of Slate stays
+        self.assertEqual(rse.judge_removals(["slate-store"], ["slate-store"], slate), ("removes", "slate-store"))
 
     def test_guard_hook(self):
         def feed(*lines):
             return io.StringIO("VERSION 2\nAPT::Architecture=amd64\nDir::Bin::dpkg=/usr/bin/dpkg\n\n"
                                + "".join(line + "\n" for line in lines))
-        raye = lambda p: p.startswith("raye-")
+        slate = lambda p: p.startswith("slate-")
         ok = feed("lsof - < 4.99.4 /var/cache/apt/archives/lsof.deb",
                   "steam-devices 1:1.0.0.85~ds-2build1 > - **REMOVE**",
-                  "steam-launcher - < 1:1.0.0.87 /var/cache/raye-store/file-x/package.deb")
+                  "steam-launcher - < 1:1.0.0.87 /var/cache/slate-store/file-x/package.deb")
         err = io.StringIO()
-        self.assertEqual(rse.guard_removals({"steam-devices"}, stdin=ok, err=err, protected=raye), 0)
+        self.assertEqual(rse.guard_removals({"steam-devices"}, stdin=ok, err=err, protected=slate), 0)
         self.assertEqual(err.getvalue(), "")
         more = feed("steam-devices 1 > - **REMOVE**", "kate 2 > - **REMOVE**")
-        self.assertEqual(rse.guard_removals({"steam-devices"}, stdin=more, err=err, protected=raye), 1)
-        self.assertIn("RAYE-REFUSED conflict kate", err.getvalue())
+        self.assertEqual(rse.guard_removals({"steam-devices"}, stdin=more, err=err, protected=slate), 1)
+        self.assertIn("SLATE-REFUSED conflict kate", err.getvalue())
         err = io.StringIO()
-        raye_gone = feed("raye-gaming:amd64 1.0 > - **REMOVE**")
-        self.assertEqual(rse.guard_removals({"raye-gaming"}, stdin=raye_gone, err=err, protected=raye), 1)
-        self.assertIn("RAYE-REFUSED removes raye-gaming", err.getvalue())
+        slate_gone = feed("slate-gaming:amd64 1.0 > - **REMOVE**")
+        self.assertEqual(rse.guard_removals({"slate-gaming"}, stdin=slate_gone, err=err, protected=slate), 1)
+        self.assertIn("SLATE-REFUSED removes slate-gaming", err.getvalue())
         # the configuration part is never read as packages
-        self.assertEqual(rse.guard_removals(set(), stdin=feed(), err=io.StringIO(), protected=raye), 0)
-        self.assertEqual(rse.classify("RAYE-REFUSED removes raye-gaming\nE: Failure running script x"),
-                         ("removes", "raye-gaming"))
+        self.assertEqual(rse.guard_removals(set(), stdin=feed(), err=io.StringIO(), protected=slate), 0)
+        self.assertEqual(rse.classify("SLATE-REFUSED removes slate-gaming\nE: Failure running script x"),
+                         ("removes", "slate-gaming"))
         self.assertEqual(rse.main(["x", "guard-removals", "Bad Name"]), 2)
 
 
@@ -494,20 +494,20 @@ class InstallSwap(InstallFile):
             cmd = apt.commands[0]
             self.assertNotIn("--no-remove", cmd)
             self.assertIn("steam-devices-", cmd)
-            self.assertIn("DPkg::Pre-Install-Pkgs::=/usr/libexec/raye-store-extra guard-removals steam-devices", cmd)
-            self.assertIn("DPkg::Tools::Options::/usr/libexec/raye-store-extra::Version=2", cmd)
+            self.assertIn("DPkg::Pre-Install-Pkgs::=/usr/libexec/slate-store-extra guard-removals steam-devices", cmd)
+            self.assertIn("DPkg::Tools::Options::/usr/libexec/slate-store-extra::Version=2", cmd)
             self.assertTrue(cmd[-1].endswith("/package.deb"))
             self.assertIn("replaces steam-devices", said)
 
-    def test_raye_part_is_never_removed(self):
+    def test_slate_part_is_never_removed(self):
         with tempfile.TemporaryDirectory() as tmp:
             apt = FakeApt()
-            plan = STEAM_PLAN + "Remv raye-gaming [1.0]\n"
+            plan = STEAM_PLAN + "Remv slate-gaming [1.0]\n"
             code, said, _ = self.run_install(tmp, apt, deb=make_deb(tmp, control=STEAM), plan=lambda c: (0, plan),
-                                             protected=lambda p: p.startswith("raye-"))
+                                             protected=lambda p: p.startswith("slate-"))
             self.assertEqual(code, 1)
             self.assertEqual(apt.commands, [])
-            self.assertIn("reason removes raye-gaming", said)
+            self.assertIn("reason removes slate-gaming", said)
 
     def test_other_removal_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -552,13 +552,13 @@ class Info(unittest.TestCase):
             path = make_deb(tmp, control=STEAM)
             for plan, removes, blocked in (
                     (STEAM_PLAN, ["steam-devices"], None),
-                    (STEAM_PLAN + "Remv raye-gaming [1]\n", ["steam-devices", "raye-gaming"],
-                     {"reason": "removes", "what": "raye-gaming"}),
+                    (STEAM_PLAN + "Remv slate-gaming [1]\n", ["steam-devices", "slate-gaming"],
+                     {"reason": "removes", "what": "slate-gaming"}),
                     ("E: whatever", [], None)):
                 out = io.StringIO()
                 rse.info(path, tmp, out=out, architectures=lambda: ["amd64"], installed=lambda pkg: "",
                          plan=lambda p, plan=plan: (0 if plan.startswith("NOTE") else 100, plan),
-                         protected=lambda p: p.startswith("raye-"))
+                         protected=lambda p: p.startswith("slate-"))
                 data = json.loads(out.getvalue())
                 with self.subTest(plan=plan[-30:]):
                     self.assertEqual(data["swaps"], ["steam-devices", "steam-installer", "steam64"])

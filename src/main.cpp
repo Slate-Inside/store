@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Store: the apps for Raye Linux in one place.
+// Slate Store: the apps for SlateOS in one place.
 
 #include "applink.h"
 #include "background.h"
@@ -77,7 +77,7 @@ void notify(const QString &event, const QString &title, const QString &text, con
             std::function<void()> onClick = {})
 {
     auto *n = new KNotification(event, KNotification::CloseOnTimeout);
-    n->setComponentName(QStringLiteral("raye-store"));
+    n->setComponentName(QStringLiteral("slate-store"));
     n->setTitle(title);
     n->setText(text);
     n->setIconName(icon.isEmpty() || icon.contains(QLatin1Char('/')) ? QStringLiteral("system-software-install") : icon);
@@ -105,9 +105,9 @@ int main(int argc, char *argv[])
         qputenv("QT_QPA_PLATFORM", "offscreen");
     QApplication app(argc, argv);
     // the pages make their own rows: a category, a feed, a sort order
-    qmlRegisterType<CatalogFilter>("org.raye.store.data", 1, 0, "CatalogFilter");
-    qmlRegisterType<SearchSuggestions>("org.raye.store.data", 1, 0, "SearchSuggestions");
-    qmlRegisterType<Reviews>("org.raye.store.data", 1, 0, "Reviews");
+    qmlRegisterType<CatalogFilter>("org.slate.store.data", 1, 0, "CatalogFilter");
+    qmlRegisterType<SearchSuggestions>("org.slate.store.data", 1, 0, "SearchSuggestions");
+    qmlRegisterType<Reviews>("org.slate.store.data", 1, 0, "Reviews");
 
     // used by the build tests: load the interface, report, quit
     if (app.arguments().contains(QStringLiteral("--check-qml"))) {
@@ -115,21 +115,21 @@ int main(int argc, char *argv[])
         bool broken = false;
         for (const char *root : {"Main", "DebInstall"}) {
             QQmlComponent component(&engine);
-            component.loadFromModule("org.raye.store", root);
+            component.loadFromModule("org.slate.store", root);
             for (const auto &error : component.errors())
                 qCritical("%s", qPrintable(error.toString()));
             broken = broken || component.isError();
         }
         return broken ? 1 : 0;
     }
-    KLocalizedString::setApplicationDomain("raye-store");
+    KLocalizedString::setApplicationDomain("slate-store");
     QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("system-software-install")));
 
-    KAboutData about(QStringLiteral("raye-store"), i18n("Store"),
-                     QStringLiteral(RAYE_STORE_VERSION),
-                     i18n("Apps for Raye Linux"), KAboutLicense::GPL_V3);
-    about.setOrganizationDomain("raye.org");
-    about.setDesktopFileName(QStringLiteral("org.raye.store"));
+    KAboutData about(QStringLiteral("slate-store"), i18n("Store"),
+                     QStringLiteral(SLATE_STORE_VERSION),
+                     i18n("Apps for SlateOS"), KAboutLicense::GPL_V3);
+    about.setOrganizationDomain("slate.org");
+    about.setDesktopFileName(QStringLiteral("org.slate.store"));
     KAboutData::setApplicationData(about);
 
     QCommandLineParser parser;
@@ -161,12 +161,12 @@ int main(int argc, char *argv[])
     // a .deb someone opened: its own small window, one per file, beside
     // the Store and never handed to it
     if (parser.isSet(installFileOption)) {
-        QGuiApplication::setDesktopFileName(QStringLiteral("org.raye.store.install"));
+        QGuiApplication::setDesktopFileName(QStringLiteral("org.slate.store.install"));
         DebFile deb(parser.value(installFileOption));
         QQmlApplicationEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
         engine.rootContext()->setContextProperty(QStringLiteral("deb"), &deb);
-        engine.loadFromModule("org.raye.store", "DebInstall");
+        engine.loadFromModule("org.slate.store", "DebInstall");
         if (engine.rootObjects().isEmpty())
             return 1;
         deb.load();
@@ -215,7 +215,7 @@ int main(int argc, char *argv[])
     Memory memory;
     engine.rootContext()->setContextProperty(QStringLiteral("memory"), &memory);
     engine.rootContext()->setContextProperty(QStringLiteral("startApp"), requests.property("startApp"));
-    engine.loadFromModule("org.raye.store", "Main");
+    engine.loadFromModule("org.slate.store", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());

@@ -25,9 +25,9 @@ Source named(const QString &uri, const QStringList &components, bool enabled)
     s.address = uri;
     s.components = components;
     s.enabled = enabled;
-    if (host.endsWith(QLatin1String("rayelinux.com")) || uri.contains(QLatin1String("raye-linux.github.io"))) {
-        s.name = QStringLiteral("Raye Linux");
-        s.kind = QStringLiteral("raye");
+    if (host.endsWith(QLatin1String("slateos.invalid")) || uri.contains(QLatin1String("slate-inside.github.io"))) {
+        s.name = QStringLiteral("SlateOS");
+        s.kind = QStringLiteral("slate");
     } else if (host.endsWith(QLatin1String("ubuntu.com"))) {
         s.name = QStringLiteral("Ubuntu");
         s.kind = QStringLiteral("ubuntu");
@@ -110,7 +110,7 @@ void readFlatpak(const QString &text, QList<Source> &out)
 
 int rank(const QString &kind)
 {
-    return kind == QLatin1String("raye") ? 0 : kind == QLatin1String("ubuntu") ? 1 : kind == QLatin1String("flathub") ? 2 : 3;
+    return kind == QLatin1String("slate") ? 0 : kind == QLatin1String("ubuntu") ? 1 : kind == QLatin1String("flathub") ? 2 : 3;
 }
 }
 

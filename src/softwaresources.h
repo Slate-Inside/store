@@ -8,8 +8,8 @@
 
 namespace SoftwareSources
 {
-// { name, kind ("raye", "ubuntu", "flathub", "other"), address,
-//   components (QStringList), enabled }, Raye first, then Ubuntu, Flathub
+// { name, kind ("slate", "ubuntu", "flathub", "other"), address,
+//   components (QStringList), enabled }, Slate first, then Ubuntu, Flathub
 // and the rest by name. Ubuntu's archive and its security fixes are one.
 // `root` is "/" but in the tests.
 QVariantList read(const QString &root = QStringLiteral("/"));

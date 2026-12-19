@@ -50,8 +50,8 @@
 
 namespace {
 
-const QString kShare = QStringLiteral("/usr/share/raye-store");
-const QString kFeeds = QStringLiteral("/var/cache/raye-store/feeds");
+const QString kShare = QStringLiteral("/usr/share/slate-store");
+const QString kFeeds = QStringLiteral("/var/cache/slate-store/feeds");
 // the feed files are small; anything bigger is not ours
 constexpr qint64 kMaxFeedFile = 32 * 1024 * 1024;
 constexpr int kMinIcon = 64;
@@ -312,7 +312,7 @@ struct Loaded {
 
 QString windowsDataFile()
 {
-    const QString env = qEnvironmentVariable("RAYE_STORE_WINDOWS_DATA");
+    const QString env = qEnvironmentVariable("SLATE_STORE_WINDOWS_DATA");
     return env.isEmpty() ? kShare + QStringLiteral("/windows-programs.json") : env;
 }
 
@@ -326,8 +326,8 @@ bool userReadsFrench()
 // Store only points at native versions and says which games can't run
 bool canInstallWindowsPrograms()
 {
-    return qEnvironmentVariableIntValue("RAYE_STORE_WINDOWS") == 1
-        || !QStandardPaths::findExecutable(QStringLiteral("raye-run-windows")).isEmpty();
+    return qEnvironmentVariableIntValue("SLATE_STORE_WINDOWS") == 1
+        || !QStandardPaths::findExecutable(QStringLiteral("slate-run-windows")).isEmpty();
 }
 
 // bump when App, Feeds or what fills them changes
@@ -366,7 +366,7 @@ Loaded loadEverything(const QByteArray &sources)
     flags |= AppStream::Pool::FlagLoadFlatpak;
     pool.setFlags(flags);
     if (!pool.load())
-        qWarning("raye-store: AppStream: %s", qPrintable(pool.lastError()));
+        qWarning("slate-store: AppStream: %s", qPrintable(pool.lastError()));
 
     QHash<QString, App> byId;
     const auto box = pool.componentsByKind(AppStream::Component::KindDesktopApp);
@@ -386,7 +386,7 @@ Loaded loadEverything(const QByteArray &sources)
             mergeFormats(*it, app);
         }
     }
-    // Raye's own entries: a .deb or an AppImage from the makers of an app
+    // Slate's own entries: a .deb or an AppImage from the makers of an app
     // Flathub or the archive has too is one more way to install it
     for (const App &extra : loadExtras()) {
         auto it = byId.find(appKey(extra.id));
@@ -418,7 +418,7 @@ Loaded loadEverything(const QByteArray &sources)
     Loaded out;
     out.windowsOrder = windows.order;
     // another cache can be named for development and tests
-    out.feeds = loadFeeds(qEnvironmentVariable("RAYE_STORE_FEEDS", kFeeds));
+    out.feeds = loadFeeds(qEnvironmentVariable("SLATE_STORE_FEEDS", kFeeds));
     out.apps = byId.values();
     applyFeeds(out.apps, out.feeds, parseAptRank(readSmall(kShare + QStringLiteral("/apt-rank.tsv"))));
     const QSet<QString> allow = parseCurationAllow(readSmall(kShare + QStringLiteral("/curation.json")));
@@ -539,17 +539,17 @@ void readInstalledNow(InstalledNow &now)
         if (parts.size() >= 2 && parts.at(1).startsWith("ii"))
             found.insert(QString::fromUtf8(parts.at(0)));
     }
-    now.part.packages = rayesOwnPackages(packages);
-    QFile identity(QStringLiteral("/usr/share/raye/app-identity/identity.json"));
+    now.part.packages = slatesOwnPackages(packages);
+    QFile identity(QStringLiteral("/usr/share/slate/app-identity/identity.json"));
     if (identity.open(QIODevice::ReadOnly))
         now.part.hiddenLaunchers = identityHiddenLaunchers(identity.readAll());
     now.part.launcherPackages = launcherPackagesNow(now.launchers);
-    // AppImages the Store put in the person's folder (raye-store-appimage)
-    const QDir images(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye-store/appimages"));
+    // AppImages the Store put in the person's folder (slate-store-appimage)
+    const QDir images(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/slate-store/appimages"));
     for (const QString &file : images.entryList({QStringLiteral("*.AppImage")}, QDir::Files))
         found.insert(QStringLiteral("appimage:") + file.chopped(int(sizeof(".AppImage")) - 1));
     // Windows programs: a space with at least one program in it
-    const QString tool = QStandardPaths::findExecutable(QStringLiteral("raye-windows"));
+    const QString tool = QStandardPaths::findExecutable(QStringLiteral("slate-windows"));
     if (!tool.isEmpty()) {
         QProcess windows;
         windows.start(tool, {QStringLiteral("list"), QStringLiteral("--json")});
@@ -625,7 +625,7 @@ QByteArray catalogSourcesFingerprint()
         flatpakSystem + QStringLiteral("/appstream"), flatpakUser + QStringLiteral("/appstream"),
         QStringLiteral("/etc/flatpak/installations.d"),
         // the Store's own data
-        kShare, qEnvironmentVariable("RAYE_STORE_FEEDS", kFeeds), windowsDataFile(),
+        kShare, qEnvironmentVariable("SLATE_STORE_FEEDS", kFeeds), windowsDataFile(),
         QFileInfo(windowsDataFile()).absolutePath() + QStringLiteral("/icons"), alternativesFile(), windowsProfileDir(),
         // this program and the library that reads AppStream
         QCoreApplication::applicationFilePath(), libraryOf(reinterpret_cast<const void *>(&as_pool_new)),
@@ -651,7 +651,7 @@ QByteArray catalogSourcesFingerprint()
     QStringList keys = env.keys();
     keys.sort();
     for (const QString &key : std::as_const(keys)) {
-        if (key.startsWith(QLatin1String("LC_")) || key.startsWith(QLatin1String("RAYE_")) || key.startsWith(QLatin1String("XDG_DATA"))
+        if (key.startsWith(QLatin1String("LC_")) || key.startsWith(QLatin1String("SLATE_")) || key.startsWith(QLatin1String("XDG_DATA"))
             || key == QLatin1String("LANG") || key == QLatin1String("LANGUAGE") || key == QLatin1String("HOME"))
             extra << key + QLatin1Char('=') + env.value(key);
     }
@@ -831,7 +831,7 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         const QJsonObject imageJson = o.value(QStringLiteral("appimage")).toObject();
         const bool appImage = imageJson.value(QStringLiteral("url")).toString().startsWith(QLatin1String("https://"))
             && sha256.match(imageJson.value(QStringLiteral("sha256")).toString()).hasMatch();
-        // a package of Raye's own APT repo (Raye Community): apt installs it
+        // a package of Slate's own APT repo (Slate Community): apt installs it
         const QString repo = o.value(QStringLiteral("apt")).toString();
         const bool fromRepo = !deb && isPackageName(repo);
         if (!deb && !appImage && !fromRepo)
@@ -862,10 +862,10 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         App image = app;
         image.source = QStringLiteral("appimage");
         image.ref = QStringLiteral("appimage:") + appKey(app.id);
-        // the launcher raye-store-appimage writes for it
-        image.desktopId = QStringLiteral("raye-appimage-") + appKey(app.id) + QStringLiteral(".desktop");
+        // the launcher slate-store-appimage writes for it
+        image.desktopId = QStringLiteral("slate-appimage-") + appKey(app.id) + QStringLiteral(".desktop");
         if (deb) {
-            app.source = QStringLiteral("raye");
+            app.source = QStringLiteral("slate");
             app.ref = pkg;
             if (appImage)
                 mergeFormats(app, image);
@@ -907,7 +907,7 @@ bool preferOver(const App &candidate, const App &current)
 
 int formatRank(const QString &source)
 {
-    static const QStringList order{QStringLiteral("apt"), QStringLiteral("raye"), QStringLiteral("flatpak"),
+    static const QStringList order{QStringLiteral("apt"), QStringLiteral("slate"), QStringLiteral("flatpak"),
                                    QStringLiteral("appimage")};
     const int rank = int(order.indexOf(source));
     return rank < 0 ? int(order.size()) : rank;
@@ -1112,7 +1112,7 @@ bool desktopEntryHidden(const QByteArray &contents, const QStringList &desktops)
     return false;
 }
 
-QSet<QString> rayesOwnPackages(const QByteArray &dpkgLines)
+QSet<QString> slatesOwnPackages(const QByteArray &dpkgLines)
 {
     // package -> what it needs, each need a list of alternatives
     QHash<QString, QList<QStringList>> needs;
@@ -1148,7 +1148,7 @@ QSet<QString> rayesOwnPackages(const QByteArray &dpkgLines)
     QSet<QString> own;
     QStringList todo;
     for (auto it = needs.cbegin(); it != needs.cend(); ++it) {
-        if (it.key().startsWith(QLatin1String("raye-")))
+        if (it.key().startsWith(QLatin1String("slate-")))
             todo.append(it.key());
     }
     while (!todo.isEmpty()) {
@@ -1201,7 +1201,7 @@ QHash<QString, QString> parseLauncherPackages(const QByteArray &output)
 
 bool neverInLibrary(const QString &package)
 {
-    // the system's own tools: the Store, Raye Update and Raye Settings do
+    // the system's own tools: the Store, Slate Update and Slate Settings do
     // their work, and a person never installs them to use as an app
     static const QSet<QString> never{
         QStringLiteral("synaptic"), QStringLiteral("aptitude"), QStringLiteral("plasma-discover"),
@@ -1210,7 +1210,7 @@ bool neverInLibrary(const QString &package)
         QStringLiteral("update-manager"), QStringLiteral("systemsettings"), QStringLiteral("kwalletmanager"),
         QStringLiteral("kinfocenter"), QStringLiteral("kmenuedit"), QStringLiteral("khelpcenter"),
     };
-    return package.startsWith(QLatin1String("raye-")) || never.contains(package);
+    return package.startsWith(QLatin1String("slate-")) || never.contains(package);
 }
 
 Rating parseRating(const QJsonObject &stars)
@@ -1343,7 +1343,7 @@ bool isListed(const App &app, const QSet<QString> &allow)
         return !app.name.isEmpty() && !app.summary.isEmpty();
     if (app.name.isEmpty() || app.summary.isEmpty() || app.ref.isEmpty() || app.noDisplay || app.icon.isEmpty())
         return false;
-    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows"))
+    if (app.source == QLatin1String("slate") || app.source == QLatin1String("windows"))
         return true; // curated by hand
     const bool remote = app.icon.startsWith(QLatin1String("https://")) || app.icon.startsWith(QLatin1String("http://"));
     // remote icons come at 128 px when AppStream does not say
@@ -1457,10 +1457,10 @@ Catalog::Catalog(QObject *parent)
 
 QString Catalog::cacheFile()
 {
-    const QString env = qEnvironmentVariable("RAYE_STORE_CACHE");
+    const QString env = qEnvironmentVariable("SLATE_STORE_CACHE");
     if (!env.isEmpty())
         return env;
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/raye-store/catalog");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/slate-store/catalog");
 }
 
 void Catalog::reload()
@@ -1542,7 +1542,7 @@ void Catalog::reload()
 
 void Catalog::refreshInstalled()
 {
-    // flatpak, dpkg-query and raye-windows are three processes: never on
+    // flatpak, dpkg-query and slate-windows are three processes: never on
     // the GUI thread
     if (m_installedBusy) {
         m_installedAgain = true;
@@ -1608,7 +1608,7 @@ bool Catalog::libraryShows(const App &app) const
     }
     if (m_installed.contains(app.ref))
         return true;
-    // the system's copy of a listed app: only when Raye did not bring it
+    // the system's copy of a listed app: only when Slate did not bring it
     const QString launcher = m_systemCopies.value(app.ref);
     if (launcher.isEmpty() || m_systemPart.hiddenLaunchers.contains(launcher))
         return false;
@@ -1648,7 +1648,7 @@ void Catalog::findSystemCopies()
     m_systemCopies.clear();
     for (const App &app : std::as_const(m_apps)) {
         if (m_installed.contains(app.ref)) {
-            // shown as its package, and that package is a part of Raye:
+            // shown as its package, and that package is a part of Slate:
             // the system's copy, never the Store's to remove
             if (app.source == QLatin1String("apt") && !app.formats.isEmpty() && m_systemPart.packages.contains(app.ref))
                 m_systemCopies.insert(app.ref, app.desktopId.isEmpty() ? app.ref + QStringLiteral(".desktop") : app.desktopId);
@@ -1667,7 +1667,7 @@ QStringList Catalog::defaultWatchFiles()
     // Flatpak and the Windows tool publish a change marker. Dpkg rewrites its status file.
     return {QStringLiteral("/var/lib/flatpak/.changed"), QStringLiteral("/var/lib/dpkg/status"),
             QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-                + QStringLiteral("/raye/windows/.changed")};
+                + QStringLiteral("/slate/windows/.changed")};
 }
 
 void Catalog::watchInstalled(const QStringList &files)

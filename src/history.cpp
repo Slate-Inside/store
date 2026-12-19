@@ -21,7 +21,7 @@ QString History::defaultPath()
     // the spec wants an absolute path; anything else means "not set"
     if (state.isEmpty() || !QDir::isAbsolutePath(state))
         state = QDir::homePath() + QStringLiteral("/.local/state");
-    return state + QStringLiteral("/raye-store/history.json");
+    return state + QStringLiteral("/slate-store/history.json");
 }
 
 History::History(const QString &path, QObject *parent)

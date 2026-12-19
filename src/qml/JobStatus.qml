@@ -4,7 +4,7 @@
 // Library's downloads.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.store
+import org.slate.store
 
 ColumnLayout {
     id: status

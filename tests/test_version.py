@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Two versions live here and they must not be confused.
 
-The release ("0.5 Beta") belongs to Raye Linux. The Store never writes it
+The release ("0.5 Beta") belongs to SlateOS. The Store never writes it
 down: whoever shows it reads os-release. ./VERSION records which release
 this checkout is for and mirrors iso/VERSION, where the number is decided.
 
 The Store's own version is the package's, taken from debian/changelog by
-CMakeLists.txt, the way raye-settings does it. Spelling it in main.cpp is
+CMakeLists.txt, the way slate-settings does it. Spelling it in main.cpp is
 how About came to say 0.1 while the project said 0.2.
 """
 import pathlib
@@ -64,7 +64,7 @@ class Release(unittest.TestCase):
     def test_the_store_never_spells_the_release_out(self):
         """It has no business claiming the release: os-release says it."""
         number = re.escape(VERSION.split()[0])
-        spelt = re.compile(r"(?:Raye(?: Linux)?[ _-]+)?%s[ _-]+Beta" % number, re.I)
+        spelt = re.compile(r"(?:Slate(?: Linux)?[ _-]+)?%s[ _-]+Beta" % number, re.I)
         for path in sorted(ROOT.rglob("*")):
             rel = path.relative_to(ROOT)
             if (not path.is_file() or rel.name == "VERSION"
@@ -84,24 +84,24 @@ class StoreOwnVersion(unittest.TestCase):
     def test_about_takes_the_package_version(self):
         about = re.search(r"KAboutData about\((.*?)\);", MAIN, re.S)
         self.assertIsNotNone(about, "main.cpp has no KAboutData")
-        self.assertIn("QStringLiteral(RAYE_STORE_VERSION)", about.group(1))
+        self.assertIn("QStringLiteral(SLATE_STORE_VERSION)", about.group(1))
         # no literal number in there: that is the bug this replaced
         self.assertNotRegex(about.group(1), r'QStringLiteral\("\d')
 
     def test_cmake_reads_the_changelog(self):
-        block = re.search(r"set\(RAYE_STORE_VERSION \$\{PROJECT_VERSION\}\)(.*?)endif\(\)",
+        block = re.search(r"set\(SLATE_STORE_VERSION \$\{PROJECT_VERSION\}\)(.*?)endif\(\)",
                           CMAKE, re.S)
-        self.assertIsNotNone(block, "CMakeLists.txt does not derive RAYE_STORE_VERSION")
+        self.assertIsNotNone(block, "CMakeLists.txt does not derive SLATE_STORE_VERSION")
         self.assertIn("debian/changelog", block.group(1))
         # a short message: a failure that prints the whole file is unreadable
-        define = 'RAYE_STORE_VERSION="${RAYE_STORE_VERSION}"'
+        define = 'SLATE_STORE_VERSION="${SLATE_STORE_VERSION}"'
         self.assertTrue(define in CMAKE,
-                        f"CMakeLists.txt never defines {define} for raye-store")
+                        f"CMakeLists.txt never defines {define} for slate-store")
 
     def test_project_version_matches_the_release_number(self):
         """The fallback when there is no changelog must not contradict the
         release: project 0.2 against a 0.1 Beta release is what happened."""
-        found = re.search(r"project\(raye-store VERSION (\S+)", CMAKE)
+        found = re.search(r"project\(slate-store VERSION (\S+)", CMAKE)
         self.assertIsNotNone(found)
         self.assertEqual(found.group(1), VERSION.split()[0])
 

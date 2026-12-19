@@ -14,7 +14,7 @@
 
 #include <sys/stat.h>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 namespace {
 
@@ -53,7 +53,7 @@ void addUsage(const std::filesystem::path &p, int depth, std::set<std::pair<dev_
 
 QString defaultSpacesRoot()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/windows");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/slate/windows");
 }
 
 bool isValidSlug(const QString &slug)
@@ -228,8 +228,8 @@ bool isSharedSpace(const Space &space, const QString &root)
     if (space.slug == QLatin1String("default") || spacePrograms(space, root).size() > 1)
         return true;
     // Some installer profiles deliberately put add-ons in another program's space.
-    const QDir profiles(qEnvironmentVariable("RAYE_WINDOWS_PROFILES_PATH",
-                                             QStringLiteral("/usr/share/raye/windows-profiles")));
+    const QDir profiles(qEnvironmentVariable("SLATE_WINDOWS_PROFILES_PATH",
+                                             QStringLiteral("/usr/share/slate/windows-profiles")));
     const QByteArray host = "space=\"" + space.slug.toUtf8() + "\"";
     for (const QString &name : profiles.entryList({QStringLiteral("*.profile")}, QDir::Files)) {
         QFile profile(profiles.filePath(name));
@@ -257,4 +257,4 @@ bool removeSpaceFolder(const QString &root, const QString &slug)
     return !ec && !QFileInfo::exists(path);
 }
 
-} // namespace RayeWindows
+} // namespace SlateWindows

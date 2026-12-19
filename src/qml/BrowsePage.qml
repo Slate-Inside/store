@@ -3,7 +3,7 @@
 // many rows, each made only when the page scrolls near it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.store
+import org.slate.store
 import "ui/rows.js" as Rows
 import "ui/hero.js" as Hero
 
@@ -24,7 +24,7 @@ PageScroll {
 
     function fill() {
         const popular = catalog.feed("popular")
-        // apps: Raye's own list; games: the popular ones
+        // apps: Slate's own list; games: the popular ones
         featured = Rows.pick(catalog, games ? popular.slice(0, 150) : Hero.today(new Date()),
                              app => app.kind === kind && Rows.hasScreenshot(app), 5)
         feedRevision++

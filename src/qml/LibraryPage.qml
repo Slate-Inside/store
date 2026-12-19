@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
-import org.raye.store
+import org.slate.store
 
 PageScroll {
     id: lib
@@ -13,7 +13,7 @@ PageScroll {
     signal open(var app)
     signal browseApps()
 
-    // the Raye account; "Your devices" stays hidden until there is one
+    // the Slate account; "Your devices" stays hidden until there is one
     property bool accountAvailable: false
 
     // an installed row as the installer and the pages want it
@@ -62,7 +62,7 @@ PageScroll {
         Layout.topMargin: -Theme.s5
         visible: lib.accountAvailable
         iconSource: Qt.resolvedUrl("icons/devices.svg")
-        title: i18nc("@title the PCs of the Raye account", "Your devices")
+        title: i18nc("@title the PCs of the Slate account", "Your devices")
         subtitle: i18n("The apps on your other PCs")
         Glyph { name: "chevron-right"; size: 14; color: Theme.textSecondary }
     }

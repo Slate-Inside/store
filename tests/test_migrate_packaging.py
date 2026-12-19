@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def postinst_block(state):
-    text = (ROOT / "debian/raye-store.postinst").read_text()
-    block = text[text.index("    state=/var/lib/raye-store"):text.index("\nfi\n#DEBHELPER#")]
-    return block.replace("state=/var/lib/raye-store", f"state={state}")
+    text = (ROOT / "debian/slate-store.postinst").read_text()
+    block = text[text.index("    state=/var/lib/slate-store"):text.index("\nfi\n#DEBHELPER#")]
+    return block.replace("state=/var/lib/slate-store", f"state={state}")
 
 
 class TestPackaging(unittest.TestCase):
@@ -43,20 +43,20 @@ class TestPackaging(unittest.TestCase):
     def test_the_service_runs_only_while_pending(self):
         unit = configparser.ConfigParser(strict=False, interpolation=None)
         unit.optionxform = str
-        unit.read(ROOT / "data/raye-store-migrate.service")
-        conditions = (ROOT / "data/raye-store-migrate.service").read_text()
-        self.assertIn("ConditionPathExists=/var/lib/raye-store/flatpak-to-apt.pending", conditions)
+        unit.read(ROOT / "data/slate-store-migrate.service")
+        conditions = (ROOT / "data/slate-store-migrate.service").read_text()
+        self.assertIn("ConditionPathExists=/var/lib/slate-store/flatpak-to-apt.pending", conditions)
         self.assertIn("ConditionPathExists=!/system-update", conditions)
-        self.assertEqual(unit["Service"]["ExecStart"], "/usr/libexec/raye-store-migrate run")
+        self.assertEqual(unit["Service"]["ExecStart"], "/usr/libexec/slate-store-migrate run")
         self.assertEqual(unit["Install"]["WantedBy"], "multi-user.target")
 
     def test_the_note_is_said_at_sign_in(self):
         entry = configparser.ConfigParser(strict=False, interpolation=None)
         entry.optionxform = str
-        entry.read(ROOT / "data/autostart/raye-store-migration-note.desktop")
-        self.assertEqual(entry["Desktop Entry"]["Exec"], "/usr/libexec/raye-store-migrate note")
+        entry.read(ROOT / "data/autostart/slate-store-migration-note.desktop")
+        self.assertEqual(entry["Desktop Entry"]["Exec"], "/usr/libexec/slate-store-migrate note")
         self.assertTrue(entry["Desktop Entry"]["Name[fr]"])
-        self.assertIn("etc/xdg/autostart/raye-store-", (ROOT / "debian/raye-store.install").read_text())
+        self.assertIn("etc/xdg/autostart/slate-store-", (ROOT / "debian/slate-store.install").read_text())
 
 
 if __name__ == "__main__":

@@ -42,9 +42,9 @@ WHAT THIS TEST CANNOT SEE, said plainly rather than left to be assumed:
   * A key built while the program runs -- i18n(prefix + suffix) -- is
     invisible to any reader of the source. Nothing here can follow it.
   * Text that arrives from outside: AppStream and Flathub (translated
-    upstream, per language), and Raye's own data/extras.json, which is
+    upstream, per language), and Slate's own data/extras.json, which is
     NOT translated. extras.json carries name, summary and description
-    of the apps Raye offers itself; src/catalog.cpp (parseExtras) reads
+    of the apps Slate offers itself; src/catalog.cpp (parseExtras) reads
     those keys flat. Giving them French needs language variants in the
     file AND a reader that picks the user's language -- a catalogue
     cannot help, and translating the file alone would show nothing.
@@ -53,7 +53,7 @@ WHAT THIS TEST CANNOT SEE, said plainly rather than left to be assumed:
     Store can tell.
   * The Windows plumbing, on purpose: windows/lib parses PE files, .lnk
     and the registry, and windows/cli/main.cpp prints English for
-    whoever runs raye-windows at a terminal while Settings and the
+    whoever runs slate-windows at a terminal while Settings and the
     Start menu read it with --json. Neither links KF6::I18n. The part
     of the Windows layer a person looks at is windows/ui/, which does
     not exist yet; INTERFACE_DIRS already names it, so it is covered
@@ -68,8 +68,8 @@ ADOPTING THIS TEST IN ANOTHER REPOSITORY
     DATA_GLOBS      the .desktop/.notifyrc/.policy files it installs
     FLOORS          lower bounds, so an empty scan cannot pass
   Then make sure debian/control Build-Depends on gettext: a2 needs
-  xgettext. raye-store does. raye-settings does NOT, although it
-  already ships po/fr/raye-settings.po -- adopting this test there
+  xgettext. slate-store does. slate-settings does NOT, although it
+  already ships po/fr/slate-settings.po -- adopting this test there
   means adding gettext first.
 
 🚨 WHY THE FLOORS AND THE POOL GUARDS EXIST. A test that walks a list
@@ -92,7 +92,7 @@ import unittest
 
 # --------------------------------------------------------------- CONFIG
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOMAIN = "raye-store"
+DOMAIN = "slate-store"
 # everything gettext reads (defect a)
 SOURCE_DIRS = ("src", "runner", "windows")
 # what a person looks at (defect b); windows/ui does not exist yet
@@ -145,10 +145,10 @@ ALLOWED_UNMARKED = {
         "goes into JobResult::detail, documented in installer.h as \"the "
         "backend's own words, for the logs\": classify() and qWarning read "
         "it, nobody shows it",
-    ("src/catalog.cpp", "raye-appimage-"):
-        "the start of a launcher file name (raye-appimage-<id>.desktop), "
+    ("src/catalog.cpp", "slate-appimage-"):
+        "the start of a launcher file name (slate-appimage-<id>.desktop), "
         "never shown to anyone",
-    ("src/softwaresources.cpp", "Raye Linux"):
+    ("src/softwaresources.cpp", "SlateOS"):
         "the name of a software source, the same in every language "
         "(Ubuntu and Flathub next to it are not prose)",
 }
@@ -539,15 +539,15 @@ class VisibleButNeverMarked(unittest.TestCase):
 
 class Reachable(unittest.TestCase):
     """A test the package build never runs is a test the image can ship
-    without respecting. Measured on another Raye repository this week:
+    without respecting. Measured on another Slate repository this week:
     debian/rules listed the test folders by hand, missed two, and 346
     tests were never run by the build -- green, with nothing executed.
     So the chain that reaches this very file is asserted, not assumed.
 
     ⚠️ One link is outside this repository and cannot be asserted from
-    here: iso/tools/raye_tests_suites.py names the store python tests by
+    here: iso/tools/slate_tests_suites.py names the store python tests by
     hand -- ("extra", "feeds", "plasma_discover", "version") -- instead
-    of reading the glob below. Until "i18n" is added there, `raye-tests
+    of reading the glob below. Until "i18n" is added there, `slate-tests
     --repo store` does not run this file, although the package build
     does."""
 

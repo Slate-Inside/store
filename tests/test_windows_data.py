@@ -17,10 +17,10 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "windows-programs.json"
 ICONS = ROOT / "data" / "icons"
-PROFILE_DIRS = [ROOT.parent / "iso" / "packages" / "raye-base" / "release" / "windows" / "profiles",
+PROFILE_DIRS = [ROOT.parent / "iso" / "packages" / "slate-base" / "release" / "windows" / "profiles",
                 ROOT.parent / "wine" / "release" / "windows" / "profiles"]
 TITLES = ROOT.parent / "wine" / "release" / "windows" / "titles"
-VISIBLE = [ROOT / "data", ROOT / "src" / "qml", ROOT / "po", ROOT / "src" / "raye-store-windows"]
+VISIBLE = [ROOT / "data", ROOT / "src" / "qml", ROOT / "po", ROOT / "src" / "slate-store-windows"]
 
 
 def programs():
@@ -28,7 +28,7 @@ def programs():
 
 
 def profiles():
-    """{name: {key: value}}; raye-wine's file replaces raye-base's of the same name."""
+    """{name: {key: value}}; slate-wine's file replaces slate-base's of the same name."""
     out = {}
     for d in PROFILE_DIRS:
         for p in sorted(d.glob("*.profile")) if d.is_dir() else []:

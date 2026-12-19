@@ -143,7 +143,7 @@ QString defaultStatePath()
     QString state = qEnvironmentVariable("XDG_STATE_HOME");
     if (state.isEmpty() || !QDir::isAbsolutePath(state))
         state = QDir::homePath() + QStringLiteral("/.local/state");
-    return state + QStringLiteral("/raye-store/web-app-access");
+    return state + QStringLiteral("/slate-store/web-app-access");
 }
 
 bool grant(const QString &appId, const QString &flatpakUserDir, const QString &statePath)

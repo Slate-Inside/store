@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: raye-store
-Source: https://github.com/Raye-Linux/store
+Upstream-Name: slate-store
+Source: https://github.com/Slate-Inside/store
 
 Files: data/icons/windows/winrar.png data/icons/windows/7-zip.png
  data/icons/windows/notepad-plus-plus.png data/icons/windows/fl-studio.png

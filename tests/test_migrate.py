@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for raye-store-migrate: the one-time move of the Store's Flatpaks
+"""Tests for slate-store-migrate: the one-time move of the Store's Flatpaks
 to their packages, in throwaway homes, without root, network or apt."""
 import importlib.machinery
 import importlib.util
@@ -10,9 +10,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-migrate"
-loader = importlib.machinery.SourceFileLoader("raye_store_migrate", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_migrate", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-migrate"
+loader = importlib.machinery.SourceFileLoader("slate_store_migrate", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_migrate", loader)
 rsm = importlib.util.module_from_spec(spec)
 loader.exec_module(rsm)
 
@@ -23,12 +23,12 @@ GAME = b"\x00game data that must survive\xff" * 100
 
 
 class FakeSystem:
-    def __init__(self, homes, flatpaks, archive=None, raye=None, foreign=None, candidates=None,
+    def __init__(self, homes, flatpaks, archive=None, slate=None, foreign=None, candidates=None,
                  install_ok=True, running=()):
         self.homes = homes
         self._flatpaks = list(flatpaks)
         self._archive = archive or {}
-        self._raye = raye or {}
+        self._slate = slate or {}
         self._foreign = foreign if foreign is not None else {"steam-installer": STEAM}
         self._candidates = candidates or {}
         self.install_ok = install_ok
@@ -42,8 +42,8 @@ class FakeSystem:
     def archive(self):
         return self._archive
 
-    def raye(self):
-        return self._raye
+    def slate(self):
+        return self._slate
 
     def foreign(self):
         return self._foreign
@@ -138,7 +138,7 @@ class TestMigrate(unittest.TestCase):
         self.assertFalse(pathlib.Path(self.home, ".config/kdeglobals").exists())
         self.assertTrue((root / "config/kdeglobals").exists())
         self.assertTrue((root / "cache/thumbs").exists())
-        # 32-bit Steam goes through Raye's helper
+        # 32-bit Steam goes through Slate's helper
         self.assertEqual(system.installs, [("steam-installer", True)])
         self.assertEqual(system.uninstalled, [STEAM_REF])
         state = json.loads(pathlib.Path(self.state).read_text())
@@ -268,7 +268,7 @@ class TestMigrate(unittest.TestCase):
               json.dumps({"defaultSettings": {"wineVersion": {"bin": f"{old}/config/heroic/tools/proton/GE/proton"},
                                               "defaultInstallPath": f"{self.home}/Games/Heroic"}}).encode())
         write(pathlib.Path(old, "config/heroic/tools/proton/GE/proton"), b"#!/bin/sh\n")
-        system = FakeSystem([self.home], [(HEROIC, f"app/{HEROIC}/x86_64/stable", "2.22.4")], raye={HEROIC: "heroic"})
+        system = FakeSystem([self.home], [(HEROIC, f"app/{HEROIC}/x86_64/stable", "2.22.4")], slate={HEROIC: "heroic"})
         self.run_once(system)
         self.assertEqual(system.installs, [("heroic", True)])
         config = json.loads(pathlib.Path(self.home, ".config/heroic/config.json").read_text())

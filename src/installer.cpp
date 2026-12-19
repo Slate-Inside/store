@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The queue and its models first, then the backends: libflatpak (and the
-// flatpak command behind the same interface), PackageKit, and Raye's own
+// flatpak command behind the same interface), PackageKit, and Slate's own
 // helper. This file is longer than most in the Store because every way an
 // app gets installed lives here, behind the one JobBackend interface.
 
@@ -82,7 +82,7 @@ bool Installer::validRef(const QString &source, const QString &ref)
     static const QRegularExpression package(QStringLiteral("^[a-z0-9][a-z0-9+.-]+$"));
     if (source == QLatin1String("flatpak"))
         return flatpakRef.match(ref).hasMatch() && !ref.contains(QLatin1String(".."));
-    if (source == QLatin1String("apt") || source == QLatin1String("raye"))
+    if (source == QLatin1String("apt") || source == QLatin1String("slate"))
         return package.match(ref).hasMatch() && !ref.contains(QLatin1String(".."));
     if (source == QLatin1String("windows"))
         return isWindowsRef(ref);
@@ -107,7 +107,7 @@ QSet<QString> Installer::foreignArchitecturePackages(const QByteArray &json)
 bool Installer::needsForeignArchitecture(const QString &package)
 {
     // read at each install, a few lines: the tests name their own
-    QFile f(qEnvironmentVariable("RAYE_STORE_APT_FOREIGN", QStringLiteral("/usr/share/raye-store/apt-foreign.json")));
+    QFile f(qEnvironmentVariable("SLATE_STORE_APT_FOREIGN", QStringLiteral("/usr/share/slate-store/apt-foreign.json")));
     return f.open(QIODevice::ReadOnly) && foreignArchitecturePackages(f.read(1 << 16)).contains(package);
 }
 
@@ -133,7 +133,7 @@ Installer::Reason Installer::classify(const QString &detail)
              "could not connect", "couldn't connect", "connection refused", "name resolution", "urlopen error",
              "network"}))
         return ReasonNoNetwork;
-    if (any({"nothing matches", "no remote refs", "not found", "not offered by raye", "no such ref", "unable to find"}))
+    if (any({"nothing matches", "no remote refs", "not found", "not offered by slate", "no such ref", "unable to find"}))
         return ReasonNotFound;
     return ReasonUnknown;
 }
@@ -148,7 +148,7 @@ QString Installer::reasonText(Reason reason)
     case ReasonNotAllowed: return i18n("You need root access to do this.");
     case ReasonBusy: return i18n("Another install or update is running. Try again when it's done.");
     case ReasonNotFound: return i18n("This app isn't available right now.");
-    case ReasonNeeded: return i18n("Other apps or Raye itself need this, so it can't be removed.");
+    case ReasonNeeded: return i18n("Other apps or Slate itself need this, so it can't be removed.");
     case ReasonDamaged: return i18n("The download was damaged or isn't the expected file, so nothing was installed. Try again.");
     case ReasonSetupStopped: return i18n("The program's setup stopped before the end. Try again.");
     case ReasonSetupClosed: return i18n("The program's setup closed before the program was installed. Try again.");
@@ -192,13 +192,13 @@ QString Installer::progressText(qint64 done, qint64 total)
 QString Installer::protectedPackageRemoved(const QString &aptSimulateOutput)
 {
     static const QSet<QString> protectedPkgs{
-        QStringLiteral("raye-desktop"),      QStringLiteral("raye-system"),
-        QStringLiteral("raye-release"),      QStringLiteral("raye-archive-keyring"),
-        QStringLiteral("raye-settings"),     QStringLiteral("raye-store"),
-        QStringLiteral("raye-update"),       QStringLiteral("raye-theme"),
-        QStringLiteral("raye-shell"),        QStringLiteral("raye-style"),
-        QStringLiteral("raye-files"),        QStringLiteral("raye-first-run"),
-        QStringLiteral("raye-polkit-agent"), QStringLiteral("raye-account"),
+        QStringLiteral("slate-desktop"),      QStringLiteral("slate-system"),
+        QStringLiteral("slate-release"),      QStringLiteral("slate-archive-keyring"),
+        QStringLiteral("slate-settings"),     QStringLiteral("slate-store"),
+        QStringLiteral("slate-update"),       QStringLiteral("slate-theme"),
+        QStringLiteral("slate-shell"),        QStringLiteral("slate-style"),
+        QStringLiteral("slate-files"),        QStringLiteral("slate-first-run"),
+        QStringLiteral("slate-polkit-agent"), QStringLiteral("slate-account"),
         QStringLiteral("plasma-desktop"),    QStringLiteral("plasma-workspace"),
         QStringLiteral("plasma-session-wayland"), QStringLiteral("kwin-wayland"),
         QStringLiteral("sddm"),              QStringLiteral("xwayland"),
@@ -207,7 +207,7 @@ QString Installer::protectedPackageRemoved(const QString &aptSimulateOutput)
         QStringLiteral("network-manager"),   QStringLiteral("pipewire"),
         QStringLiteral("grub-efi-amd64-signed"), QStringLiteral("shim-signed"),
     };
-    // `apt-get --simulate remove <pkg>` prints lines like: "Remv raye-desktop [1.0.13]"
+    // `apt-get --simulate remove <pkg>` prints lines like: "Remv slate-desktop [1.0.13]"
     static const QRegularExpression remvRe(QStringLiteral("^Remv\\s+([^\\s:]+)"));
     for (const QString &line : aptSimulateOutput.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
         const QRegularExpressionMatch m = remvRe.match(line.trimmed());
@@ -219,16 +219,16 @@ QString Installer::protectedPackageRemoved(const QString &aptSimulateOutput)
 
 QStringList Installer::command(const QString &verb, const QString &source, const QString &ref)
 {
-    // Raye's own entries: the helper downloads, checks the SHA-256 and
+    // Slate's own entries: the helper downloads, checks the SHA-256 and
     // installs; the sudo group may run it without a password
-    if (source == QLatin1String("raye") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
-        return {QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra"), verb, ref};
+    if (source == QLatin1String("slate") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
+        return {QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra"), verb, ref};
     // Windows programs go in the user's own spaces: no root needed
     if (source == QLatin1String("windows") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
-        return {QStringLiteral("/usr/libexec/raye-store-windows"), verb, ref};
+        return {QStringLiteral("/usr/libexec/slate-store-windows"), verb, ref};
     // an AppImage goes in the person's own folder: no root needed
     if (source == QLatin1String("appimage") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
-        return {QStringLiteral("/usr/libexec/raye-store-appimage"), verb, ref};
+        return {QStringLiteral("/usr/libexec/slate-store-appimage"), verb, ref};
     const bool flatpak = source == QLatin1String("flatpak");
     if (verb == QLatin1String("install"))
         return flatpak ? QStringList{QStringLiteral("flatpak"), QStringLiteral("install"), QStringLiteral("--system"),
@@ -485,8 +485,8 @@ public:
         g_variant_builder_init(&props, G_VARIANT_TYPE("a{sv}"));
         g_variant_builder_add(&props, "{sv}", "progress", g_variant_new_double(std::clamp(percent, 0, 100) / 100.0));
         g_variant_builder_add(&props, "{sv}", "progress-visible", g_variant_new_boolean(percent >= 0));
-        g_dbus_connection_emit_signal(m_bus, nullptr, "/org/raye/store/launcherentry", "com.canonical.Unity.LauncherEntry",
-                                      "Update", g_variant_new("(sa{sv})", "application://org.raye.store.desktop", &props),
+        g_dbus_connection_emit_signal(m_bus, nullptr, "/org/slate/store/launcherentry", "com.canonical.Unity.LauncherEntry",
+                                      "Update", g_variant_new("(sa{sv})", "application://org.slate.store.desktop", &props),
                                       nullptr);
     }
 
@@ -508,9 +508,9 @@ Installer::Installer(QObject *parent)
 {
     m_backends = {{QStringLiteral("flatpak"), Backends::flatpak(this)},
                   {QStringLiteral("apt"), Backends::packageKit(this)},
-                  {QStringLiteral("raye"), Backends::extras({}, this)},
-                  {QStringLiteral("windows"), Backends::extras({QStringLiteral("/usr/libexec/raye-store-windows")}, this)},
-                  {QStringLiteral("appimage"), Backends::extras({QStringLiteral("/usr/libexec/raye-store-appimage")}, this)}};
+                  {QStringLiteral("slate"), Backends::extras({}, this)},
+                  {QStringLiteral("windows"), Backends::extras({QStringLiteral("/usr/libexec/slate-store-windows")}, this)},
+                  {QStringLiteral("appimage"), Backends::extras({QStringLiteral("/usr/libexec/slate-store-appimage")}, this)}};
     m_history = new History(History::defaultPath(), this);
     m_launcher = new LauncherEntry;
     m_runningApps = [] {
@@ -528,11 +528,11 @@ Installer::Installer(QObject *parent)
     m_stillInstalled = [](const JobSpec &job) { return presence(job); };
     m_webAppAccess = [](const QString &id, bool installed) {
         if (!(installed ? WebAppAccess::grant(id) : WebAppAccess::revoke(id)))
-            qWarning("raye-store: could not change the folders %s may write in", qPrintable(id));
+            qWarning("slate-store: could not change the folders %s may write in", qPrintable(id));
     };
     m_gameSetup = [](const QString &id) {
         if (gameLaunchers().contains(id))
-            QProcess::startDetached(QStringLiteral("/usr/libexec/raye-store-games"), {QStringLiteral("setup"), id});
+            QProcess::startDetached(QStringLiteral("/usr/libexec/slate-store-games"), {QStringLiteral("setup"), id});
     };
     // off the main thread: it looks through /proc
     m_cleanup = [this] {
@@ -544,7 +544,7 @@ Installer::Installer(QObject *parent)
                 return;
             const int removed = Cleanup::removeFolders(watcher->result());
             if (removed > 0)
-                qInfo("raye-store: removed %d download folder(s) left by installs", removed);
+                qInfo("slate-store: removed %d download folder(s) left by installs", removed);
         });
         watcher->setFuture(QtConcurrent::run([] { return Cleanup::findFlatpakCaches(); }));
     };
@@ -590,7 +590,7 @@ Installer::Presence Installer::presence(const JobSpec &job, int timeoutMs)
     const bool flatpak = job.source == QLatin1String("flatpak");
     if (job.source == QLatin1String("windows")) {
         // a space with no program left in it is as good as gone
-        list.start(QStringLiteral("raye-windows"), {QStringLiteral("list"), windowsSpace(job.ref), QStringLiteral("--json")});
+        list.start(QStringLiteral("slate-windows"), {QStringLiteral("list"), windowsSpace(job.ref), QStringLiteral("--json")});
         if (!list.waitForStarted(timeoutMs) || !list.waitForFinished(timeoutMs) || list.exitStatus() != QProcess::NormalExit) {
             list.kill();
             return Unknown;
@@ -712,15 +712,15 @@ int Installer::queue(const QString &action, const QVariantMap &app)
     if (!actions.contains(action) || !m_backends.contains(spec.source) || !validRef(spec.source, spec.ref))
         return 0;
     // an archive package that needs another architecture first (Steam
-    // needs 32-bit libraries): Raye's own helper sets it up, PackageKit can't
+    // needs 32-bit libraries): Slate's own helper sets it up, PackageKit can't
     if (spec.source == QLatin1String("apt") && action != QLatin1String("update") && needsForeignArchitecture(spec.ref)
-        && m_backends.contains(QStringLiteral("raye")))
-        spec.source = QStringLiteral("raye");
+        && m_backends.contains(QStringLiteral("slate")))
+        spec.source = QStringLiteral("slate");
     // the system's copy is not this listing's to remove or update, and
     // Install would be a second copy
     if (m_catalog && !m_catalog->systemCopy(spec.ref).isEmpty())
         return 0;
-    // system packages are updated by Raye Update
+    // system packages are updated by Slate Update
     if (action == QLatin1String("update") && spec.source != QLatin1String("flatpak"))
         return 0;
     spec.appId = app.value(QStringLiteral("appId")).toString();
@@ -836,7 +836,7 @@ void Installer::onFinished(JobBackend *backend, const JobResult &result)
             reason = ReasonCancelled;
         state = reason == ReasonCancelled ? Cancelled : Failed;
         if (state == Failed)
-            qWarning("raye-store: %s %s failed: %s", qPrintable(spec.action), qPrintable(spec.ref), qPrintable(result.detail));
+            qWarning("slate-store: %s %s failed: %s", qPrintable(spec.action), qPrintable(spec.ref), qPrintable(result.detail));
     }
     QString detail = result.detail;
     // a removal is judged by what is on this PC, not by what the last
@@ -1003,7 +1003,7 @@ void Installer::onUpdatesChecked(const QList<UpdateInfo> &apps, const QStringLis
     } else {
         // keep what we knew; say why it is not fresh
         m_updatesError = reasonText(classify(error));
-        qWarning("raye-store: checking for updates failed: %s", qPrintable(error));
+        qWarning("slate-store: checking for updates failed: %s", qPrintable(error));
     }
     syncQueued();
     Q_EMIT updatesChanged();
@@ -1051,7 +1051,7 @@ bool Installer::open(const QVariantMap &app)
     if (command.isEmpty())
         return false;
     const QString program = command.takeFirst();
-    return RayeStdio::startDetached(program, command);
+    return SlateStdio::startDetached(program, command);
 }
 
 QStringList Installer::openCommand(const QVariantMap &app) const
@@ -1068,7 +1068,7 @@ QStringList Installer::openCommand(const QVariantMap &app) const
         if (space.isEmpty())
             return {};
         QProcess list;
-        list.start(QStringLiteral("raye-windows"), {QStringLiteral("list"), space, QStringLiteral("--json")});
+        list.start(QStringLiteral("slate-windows"), {QStringLiteral("list"), space, QStringLiteral("--json")});
         list.waitForFinished(10000);
         const QString file = windowsLauncher(QJsonDocument::fromJson(list.readAllStandardOutput()).array(),
                                              app.value(QStringLiteral("name")).toString());
@@ -1516,10 +1516,10 @@ private:
                 g_free(full);
             }
             if (added > 0 && !flatpak_transaction_run(transaction, nullptr, &error))
-                qWarning("raye-store: could not remove what a stopped install left: %s", error ? error->message : "?");
+                qWarning("slate-store: could not remove what a stopped install left: %s", error ? error->message : "?");
             g_object_unref(transaction);
         } else if (error) {
-            qWarning("raye-store: could not list unused runtimes: %s", error->message);
+            qWarning("slate-store: could not list unused runtimes: %s", error->message);
         }
         if (unused)
             g_ptr_array_unref(unused);
@@ -1632,7 +1632,7 @@ public:
     {
         m_cancelled = false;
         // Defense-in-depth: never let `pkgcli -y remove` cascade-remove core
-        // Raye or desktop system packages ("kaboom" protection).
+        // Slate or desktop system packages ("kaboom" protection).
         if (job.action == QLatin1String("remove") && job.source == QLatin1String("apt")) {
             QProcess sim;
             sim.start(QStringLiteral("apt-get"), {QStringLiteral("--simulate"), QStringLiteral("remove"), job.ref});
@@ -1642,7 +1642,7 @@ public:
                     JobResult r;
                     r.ok = false;
                     r.reason = Installer::ReasonNeeded;
-                    r.detail = i18n("Removing %1 would remove %2, which is needed by Raye Linux.", job.ref, hit);
+                    r.detail = i18n("Removing %1 would remove %2, which is needed by SlateOS.", job.ref, hit);
                     QMetaObject::invokeMethod(this, [this, r] { Q_EMIT finished(r); }, Qt::QueuedConnection);
                     return;
                 }
@@ -1817,14 +1817,14 @@ private:
 };
 
 // ---------------------------------------------------------------------------
-// Apps Raye offers itself: raye-store-extra, as root through pkexec
+// Apps Slate offers itself: slate-store-extra, as root through pkexec
 
 class ExtraBackend : public JobBackend
 {
 public:
     ExtraBackend(const QStringList &helper, QObject *parent)
         : JobBackend(parent)
-        , m_helper(helper.isEmpty() ? QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra")} : helper)
+        , m_helper(helper.isEmpty() ? QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra")} : helper)
     {
         connect(&m_process, &QProcess::readyReadStandardOutput, this, &ExtraBackend::readLines);
         connect(&m_process, &QProcess::finished, this, [this](int code, QProcess::ExitStatus status) {
@@ -1960,14 +1960,14 @@ JobBackend *flatpakCommand(QObject *parent)
 
 JobBackend *flatpak(QObject *parent)
 {
-    if (qEnvironmentVariableIntValue("RAYE_STORE_FLATPAK_CLI") == 1)
+    if (qEnvironmentVariableIntValue("SLATE_STORE_FLATPAK_CLI") == 1)
         return flatpakCommand(parent);
     // the library needs the system installation; without it, the command
     // still says what is wrong in its own words
     GError *error = nullptr;
     FlatpakInstallation *installation = flatpak_installation_new_system(nullptr, &error);
     if (!installation) {
-        qWarning("raye-store: libflatpak cannot open the system installation (%s), using the flatpak command",
+        qWarning("slate-store: libflatpak cannot open the system installation (%s), using the flatpak command",
                  error ? error->message : "?");
         if (error)
             g_error_free(error);

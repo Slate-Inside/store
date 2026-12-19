@@ -46,8 +46,8 @@
                 "fr": "Archiveur léger et rapide, avec son propre format 7z"
             },
             "description": {
-                "en": "<p>7-Zip packs files tighter than most archivers with its 7z format, and opens ZIP, RAR, TAR, ISO and many more. This is the Windows version, with the 7-Zip File Manager you know.</p><p>The Files app already opens these archives on Raye; take 7-Zip if you want its own window and settings.</p>",
-                "fr": "<p>7-Zip compresse mieux que la plupart des archiveurs grâce à son format 7z, et ouvre les ZIP, RAR, TAR, ISO et bien d'autres. C'est la version Windows, avec le gestionnaire de fichiers 7-Zip que vous connaissez.</p><p>Fichiers ouvre déjà ces archives sur Raye ; prenez 7-Zip si vous tenez à sa fenêtre et à ses réglages.</p>"
+                "en": "<p>7-Zip packs files tighter than most archivers with its 7z format, and opens ZIP, RAR, TAR, ISO and many more. This is the Windows version, with the 7-Zip File Manager you know.</p><p>The Files app already opens these archives on Slate; take 7-Zip if you want its own window and settings.</p>",
+                "fr": "<p>7-Zip compresse mieux que la plupart des archiveurs grâce à son format 7z, et ouvre les ZIP, RAR, TAR, ISO et bien d'autres. C'est la version Windows, avec le gestionnaire de fichiers 7-Zip que vous connaissez.</p><p>Fichiers ouvre déjà ces archives sur Slate ; prenez 7-Zip si vous tenez à sa fenêtre et à ses réglages.</p>"
             },
             "installer": {
                 "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
@@ -340,8 +340,8 @@
                 "fr": "Lecteur léger et rapide pour PDF, livres et BD"
             },
             "description": {
-                "en": "<p>SumatraPDF opens PDF, EPUB, MOBI, CBZ and XPS files in a light window with tabs, and starts in an instant. It reads; it doesn't edit.</p><p>Raye already opens PDFs on its own; take SumatraPDF if you're used to it.</p>",
-                "fr": "<p>SumatraPDF ouvre les PDF, EPUB, MOBI, CBZ et XPS dans une fenêtre légère à onglets, et démarre en un instant. Il lit, il ne modifie pas.</p><p>Raye ouvre déjà les PDF tout seul ; prenez SumatraPDF si vous y êtes habitué.</p>"
+                "en": "<p>SumatraPDF opens PDF, EPUB, MOBI, CBZ and XPS files in a light window with tabs, and starts in an instant. It reads; it doesn't edit.</p><p>Slate already opens PDFs on its own; take SumatraPDF if you're used to it.</p>",
+                "fr": "<p>SumatraPDF ouvre les PDF, EPUB, MOBI, CBZ et XPS dans une fenêtre légère à onglets, et démarre en un instant. Il lit, il ne modifie pas.</p><p>Slate ouvre déjà les PDF tout seul ; prenez SumatraPDF si vous y êtes habitué.</p>"
             },
             "installer": {
                 "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
@@ -580,8 +580,8 @@
                 "fr": "Captures d'écran, annotations et envois rapides"
             },
             "description": {
-                "en": "<p>ShareX captures the whole screen, a window or a region, lets you draw on it, and can upload it and copy the link in one go. Its workflows chain those steps on a single key.</p><p>Raye has its own screenshot tool; ShareX is here for its workflows.</p>",
-                "fr": "<p>ShareX capture l'écran entier, une fenêtre ou une zone, vous laisse dessiner dessus, et peut l'envoyer en ligne et copier le lien d'un seul coup. Ses enchaînements regroupent ces étapes sur une seule touche.</p><p>Raye a son propre outil de capture ; ShareX est là pour ses enchaînements.</p>"
+                "en": "<p>ShareX captures the whole screen, a window or a region, lets you draw on it, and can upload it and copy the link in one go. Its workflows chain those steps on a single key.</p><p>Slate has its own screenshot tool; ShareX is here for its workflows.</p>",
+                "fr": "<p>ShareX capture l'écran entier, une fenêtre ou une zone, vous laisse dessiner dessus, et peut l'envoyer en ligne et copier le lien d'un seul coup. Ses enchaînements regroupent ces étapes sur une seule touche.</p><p>Slate a son propre outil de capture ; ShareX est là pour ses enchaînements.</p>"
             },
             "installer": {
                 "url": "https://github.com/ShareX/ShareX/releases/download/v22.4.0/ShareX-22.4.0-setup-x64.exe",
@@ -610,8 +610,8 @@
                 "fr": "Votre bibliothèque musicale et vos achats iTunes"
             },
             "description": {
-                "en": "<p>iTunes plays and organizes your music library, with your playlists and the music you bought from Apple.</p><p>It can't sync or back up an iPhone or iPad here: that needs a driver from Apple that Raye can't load.</p>",
-                "fr": "<p>iTunes lit et range votre bibliothèque musicale, avec vos listes de lecture et la musique achetée chez Apple.</p><p>Il ne peut pas synchroniser ni sauvegarder un iPhone ou un iPad ici : cela demande un pilote d'Apple que Raye ne peut pas charger.</p>"
+                "en": "<p>iTunes plays and organizes your music library, with your playlists and the music you bought from Apple.</p><p>It can't sync or back up an iPhone or iPad here: that needs a driver from Apple that Slate can't load.</p>",
+                "fr": "<p>iTunes lit et range votre bibliothèque musicale, avec vos listes de lecture et la musique achetée chez Apple.</p><p>Il ne peut pas synchroniser ni sauvegarder un iPhone ou un iPad ici : cela demande un pilote d'Apple que Slate ne peut pas charger.</p>"
             },
             "installer": {
                 "url": "https://secure-appldnld.apple.com/itunes12/142-28289-20261026-6acff6c8-72eb-4045-84eb-fd35239ac645/iTunes64Setup.exe",

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The job queue, its states and reasons, updates and the history, with a
 // fake backend; the extras helper protocol with a fake helper; and, when
-// RAYE_STORE_LIVE_FLATPAK names a small Flathub app, one real install and
+// SLATE_STORE_LIVE_FLATPAK names a small Flathub app, one real install and
 // removal through libflatpak.
 #include "catalog.h"
 #include "history.h"
@@ -91,16 +91,16 @@ class TestJobs : public QObject
     QTemporaryDir m_dir;
     FakeBackend *m_flatpak = nullptr;
     FakeBackend *m_apt = nullptr;
-    FakeBackend *m_raye = nullptr;
+    FakeBackend *m_slate = nullptr;
     History *m_history = nullptr;
     Installer *m_installer = nullptr;
 
-    QString historyPath() const { return m_dir.filePath(QStringLiteral("state/raye-store/history.json")); }
+    QString historyPath() const { return m_dir.filePath(QStringLiteral("state/slate-store/history.json")); }
 
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-store");
+        KLocalizedString::setApplicationDomain("slate-store");
     }
 
     void init()
@@ -108,11 +108,11 @@ private Q_SLOTS:
         QFile::remove(historyPath());
         m_flatpak = new FakeBackend;
         m_apt = new FakeBackend;
-        m_raye = new FakeBackend;
+        m_slate = new FakeBackend;
         m_history = new History(historyPath());
         m_installer = new Installer({{QStringLiteral("flatpak"), m_flatpak},
                                      {QStringLiteral("apt"), m_apt},
-                                     {QStringLiteral("raye"), m_raye}},
+                                     {QStringLiteral("slate"), m_slate}},
                                     m_history);
     }
 
@@ -150,8 +150,8 @@ private Q_SLOTS:
         const QString kaboom = QStringLiteral(
             "Reading package lists...\n"
             "Remv konsole [4:25.12.3]\n"
-            "Remv raye-desktop [1.0.13]\n");
-        QCOMPARE(Installer::protectedPackageRemoved(kaboom), QStringLiteral("raye-desktop"));
+            "Remv slate-desktop [1.0.13]\n");
+        QCOMPARE(Installer::protectedPackageRemoved(kaboom), QStringLiteral("slate-desktop"));
         const QString safe = QStringLiteral(
             "Reading package lists...\n"
             "Remv htop [3.3.0]\n");
@@ -232,14 +232,14 @@ private Q_SLOTS:
                           {QStringLiteral("ref"), QStringLiteral("gimp")}});
         QCOMPARE(m_apt->started.size(), 1);
         m_apt->end(true);
-        m_installer->uninstall({{QStringLiteral("source"), QStringLiteral("raye")},
+        m_installer->uninstall({{QStringLiteral("source"), QStringLiteral("slate")},
                                 {QStringLiteral("ref"), QStringLiteral("artcraft-launcher")}});
-        QCOMPARE(m_raye->started.size(), 1);
-        QCOMPARE(m_raye->started.first().action, QStringLiteral("remove"));
+        QCOMPARE(m_slate->started.size(), 1);
+        QCOMPARE(m_slate->started.first().action, QStringLiteral("remove"));
         // a removal shows as Removing from the start
         QCOMPARE(m_installer->job(QStringLiteral("artcraft-launcher")).value(QStringLiteral("state")).toInt(),
                  int(Installer::Removing));
-        m_raye->end(true);
+        m_slate->end(true);
         QCOMPARE(m_flatpak->started.size(), 0);
     }
 
@@ -311,10 +311,10 @@ private Q_SLOTS:
         QCOMPARE(m_installer->get({{QStringLiteral("source"), QStringLiteral("flatpak")}, {QStringLiteral("ref"), QStringLiteral("app/../../etc/x86_64/stable")}}), 0);
         QCOMPARE(m_installer->get({{QStringLiteral("source"), QStringLiteral("flatpak")}, {QStringLiteral("ref"), QStringLiteral("-y")}}), 0);
         QCOMPARE(m_installer->queue(QStringLiteral("explode"), flatpakApp(QStringLiteral("org.videolan.VLC"))), 0);
-        // system packages are updated by Raye Update, not here
+        // system packages are updated by Slate Update, not here
         QCOMPARE(m_installer->update({{QStringLiteral("source"), QStringLiteral("apt")}, {QStringLiteral("ref"), QStringLiteral("gimp")}}), 0);
         QVERIFY(!m_installer->busy());
-        QCOMPARE(m_flatpak->started.size() + m_apt->started.size() + m_raye->started.size(), 0);
+        QCOMPARE(m_flatpak->started.size() + m_apt->started.size() + m_slate->started.size(), 0);
     }
 
     void validRefs()
@@ -328,7 +328,7 @@ private Q_SLOTS:
         QVERIFY(Installer::validRef(QStringLiteral("apt"), QStringLiteral("g++")));
         QVERIFY(!Installer::validRef(QStringLiteral("apt"), QStringLiteral("Gimp")));
         QVERIFY(!Installer::validRef(QStringLiteral("apt"), QStringLiteral("a;rm")));
-        QVERIFY(!Installer::validRef(QStringLiteral("raye"), QStringLiteral("")));
+        QVERIFY(!Installer::validRef(QStringLiteral("slate"), QStringLiteral("")));
         QVERIFY(!Installer::validRef(QStringLiteral("other"), QStringLiteral("gimp")));
     }
 
@@ -638,7 +638,7 @@ private Q_SLOTS:
         QTest::newRow("unreachable") << QStringLiteral("Error: Network is unreachable") << int(Installer::ReasonNoNetwork);
         QTest::newRow("timeout") << QStringLiteral("Timeout was reached") << int(Installer::ReasonNoNetwork);
         QTest::newRow("dns-temp") << QStringLiteral("Temporary failure in name resolution") << int(Installer::ReasonNoNetwork);
-        QTest::newRow("helper-net") << QStringLiteral("raye-store-extra: <urlopen error [Errno -3] Temporary failure in name resolution>")
+        QTest::newRow("helper-net") << QStringLiteral("slate-store-extra: <urlopen error [Errno -3] Temporary failure in name resolution>")
                                     << int(Installer::ReasonNoNetwork);
         QTest::newRow("enospc") << QStringLiteral("Error writing to file: No space left on device") << int(Installer::ReasonNoSpace);
         QTest::newRow("nospace") << QStringLiteral("Not enough disk space to complete this operation") << int(Installer::ReasonNoSpace);
@@ -649,7 +649,7 @@ private Q_SLOTS:
         QTest::newRow("lock") << QStringLiteral("E: Could not get lock /var/lib/dpkg/lock-frontend") << int(Installer::ReasonBusy);
         QTest::newRow("nothing") << QStringLiteral("Nothing matches org.nope in remote flathub") << int(Installer::ReasonNotFound);
         QTest::newRow("noref") << QStringLiteral("No remote refs found for 'org.nope'") << int(Installer::ReasonNotFound);
-        QTest::newRow("helper-lookup") << QStringLiteral("raye-store-extra: foo is not offered by Raye") << int(Installer::ReasonNotFound);
+        QTest::newRow("helper-lookup") << QStringLiteral("slate-store-extra: foo is not offered by Slate") << int(Installer::ReasonNotFound);
         QTest::newRow("odd") << QStringLiteral("Segmentation fault") << int(Installer::ReasonUnknown);
         QTest::newRow("empty") << QStringLiteral("") << int(Installer::ReasonUnknown);
     }
@@ -873,15 +873,15 @@ private Q_SLOTS:
     void historyPathFollowsXdg()
     {
         qputenv("XDG_STATE_HOME", "/somewhere/state");
-        QCOMPARE(History::defaultPath(), QStringLiteral("/somewhere/state/raye-store/history.json"));
+        QCOMPARE(History::defaultPath(), QStringLiteral("/somewhere/state/slate-store/history.json"));
         qputenv("XDG_STATE_HOME", "relative/state");
-        QVERIFY(History::defaultPath().endsWith(QStringLiteral("/.local/state/raye-store/history.json")));
+        QVERIFY(History::defaultPath().endsWith(QStringLiteral("/.local/state/slate-store/history.json")));
         qunsetenv("XDG_STATE_HOME");
-        QVERIFY(History::defaultPath().endsWith(QStringLiteral("/.local/state/raye-store/history.json")));
+        QVERIFY(History::defaultPath().endsWith(QStringLiteral("/.local/state/slate-store/history.json")));
     }
 
     // the real extras backend against a fake helper that speaks the
-    // same lines as raye-store-extra
+    // same lines as slate-store-extra
     void extrasHelperProtocol()
     {
         const QString helper = m_dir.filePath(QStringLiteral("fake-extra"));
@@ -897,7 +897,7 @@ private Q_SLOTS:
                 "        print(f'bytes {i * 1000} 200000', flush=True)\n"
                 "        r, _, _ = select.select([sys.stdin], [], [], 0.05)\n"
                 "        if r and sys.stdin.readline().strip() == 'cancel':\n"
-                "            print('raye-store-extra: cancelled', file=sys.stderr, flush=True)\n"
+                "            print('slate-store-extra: cancelled', file=sys.stderr, flush=True)\n"
                 "            sys.exit(3)\n"
                 "    sys.exit(0)\n"
                 "if pkg == 'own-window':\n"
@@ -906,18 +906,18 @@ private Q_SLOTS:
                 "    print('progress 40', flush=True)\n"
                 "    sys.exit(0)\n"
                 "if pkg == 'broken':\n"
-                "    print('raye-store-extra: the download does not match the SHA-256 in the catalog', file=sys.stderr)\n"
+                "    print('slate-store-extra: the download does not match the SHA-256 in the catalog', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
                 "if pkg == 'damaged':\n"
                 "    print('phase downloading', flush=True)\n"
                 "    print('phase verifying', flush=True)\n"
                 "    print('progress 40', flush=True)\n"
                 "    print('error damaged', flush=True)\n"
-                "    print('raye-store-windows: the download does not match the SHA-256 in the list', file=sys.stderr)\n"
+                "    print('slate-store-windows: the download does not match the SHA-256 in the list', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
                 "if pkg in ('stopped', 'closed', 'offline'):\n"
                 "    print('error ' + {'stopped': 'setup-stopped', 'closed': 'setup-closed', 'offline': 'network'}[pkg], flush=True)\n"
-                "    print('raye-store-windows: something technical', file=sys.stderr)\n"
+                "    print('slate-store-windows: something technical', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
                 "if pkg == 'steps':\n"
                 "    for word, at in (('downloading', 0), ('verifying', 40), ('installing', 45), ('dependencies', 95)):\n"
@@ -941,7 +941,7 @@ private Q_SLOTS:
         connect(backend, &JobBackend::cancellableChanged, this, [&](bool c) { cancellable.append(c); });
         connect(backend, &JobBackend::finished, this, [&](const JobResult &r) { results.append(r); });
 
-        JobSpec job{1, QStringLiteral("install"), QStringLiteral("raye"), QStringLiteral("artcraft-launcher"), {}, {}, {}};
+        JobSpec job{1, QStringLiteral("install"), QStringLiteral("slate"), QStringLiteral("artcraft-launcher"), {}, {}, {}};
         backend->start(job);
         QTRY_COMPARE_WITH_TIMEOUT(results.size(), 1, 10000);
         QVERIFY(results.first().ok);
@@ -1014,13 +1014,13 @@ private Q_SLOTS:
         delete backend;
     }
 
-    // RAYE_STORE_LIVE_FLATPAK=app/<id>/x86_64/stable: a real install and
+    // SLATE_STORE_LIVE_FLATPAK=app/<id>/x86_64/stable: a real install and
     // removal (as root, against Flathub)
     void liveFlatpak()
     {
-        const QString ref = qEnvironmentVariable("RAYE_STORE_LIVE_FLATPAK");
+        const QString ref = qEnvironmentVariable("SLATE_STORE_LIVE_FLATPAK");
         if (ref.isEmpty())
-            QSKIP("set RAYE_STORE_LIVE_FLATPAK to a small Flathub app ref to run");
+            QSKIP("set SLATE_STORE_LIVE_FLATPAK to a small Flathub app ref to run");
         auto *history = new History(m_dir.filePath(QStringLiteral("live/history.json")));
         Installer live({{QStringLiteral("flatpak"), Backends::flatpak()}}, history);
         QList<int> percents;
@@ -1083,9 +1083,9 @@ private Q_SLOTS:
     // progress on the session bus) on the same live app
     void liveStoreInstaller()
     {
-        const QString ref = qEnvironmentVariable("RAYE_STORE_LIVE_FLATPAK");
+        const QString ref = qEnvironmentVariable("SLATE_STORE_LIVE_FLATPAK");
         if (ref.isEmpty())
-            QSKIP("set RAYE_STORE_LIVE_FLATPAK to a small Flathub app ref to run");
+            QSKIP("set SLATE_STORE_LIVE_FLATPAK to a small Flathub app ref to run");
         qputenv("XDG_STATE_HOME", m_dir.filePath(QStringLiteral("store-state")).toUtf8());
         Installer store;
         QSignalSpy finished(&store, &Installer::finished);

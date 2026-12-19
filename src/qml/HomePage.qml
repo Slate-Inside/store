@@ -3,7 +3,7 @@
 // made only when the page scrolls near it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.store
+import org.slate.store
 import "ui/rows.js" as Rows
 import "ui/hero.js" as Hero
 
@@ -23,7 +23,7 @@ PageScroll {
     readonly property bool empty: loadedOnce && !catalog.loading && catalog.rowCount() === 0
 
     function fill() {
-        // what Raye recommends (Raye Community) comes first, until it is installed
+        // what Slate recommends (Slate Community) comes first, until it is installed
         const pinned = Rows.pick(catalog, catalog.featuredIds(), app => !app.installed, 0)
         const ids = pinned.map(app => app.appId)
         featured = pinned.concat(Rows.pick(catalog, Hero.today(new Date()),
@@ -56,9 +56,9 @@ PageScroll {
     readonly property var gameRows: ready([
         { title: i18nc("@title row of apps", "Top free games"), kind: "game" }
     ])
-    // Windows programs: the ones Raye checked one by one, then all of them
+    // Windows programs: the ones Slate checked one by one, then all of them
     readonly property var windowsRows: ready([
-        { title: i18nc("@title row of Windows programs", "Optimized for Raye"), ids: catalog.windowsPrograms("optimized"), minimum: 1, windows: true },
+        { title: i18nc("@title row of Windows programs", "Optimized for Slate"), ids: catalog.windowsPrograms("optimized"), minimum: 1, windows: true },
         { title: i18nc("@title row of Windows programs", "Your Windows favorites"), ids: catalog.windowsPrograms(), windows: true }
     ])
     readonly property var moreRows: ready([
@@ -178,7 +178,7 @@ PageScroll {
         visible: home.empty
         glyph: "cloud-off"
         title: i18nc("@title", "The apps can't be shown right now")
-        message: i18n("Raye couldn't load the list of apps. Check that you're connected to the internet, then try again.")
+        message: i18n("Slate couldn't load the list of apps. Check that you're connected to the internet, then try again.")
         Button {
             accent: true
             text: i18nc("@action:button", "Try again")

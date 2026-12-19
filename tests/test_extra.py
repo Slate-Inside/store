@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for raye-store-extra, without network or root."""
+"""Tests for slate-store-extra, without network or root."""
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -10,9 +10,9 @@ import pathlib
 import tempfile
 import unittest
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-extra"
-loader = importlib.machinery.SourceFileLoader("raye_store_extra", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_extra", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-extra"
+loader = importlib.machinery.SourceFileLoader("slate_store_extra", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_extra", loader)
 rse = importlib.util.module_from_spec(spec)
 loader.exec_module(rse)
 
@@ -147,7 +147,7 @@ class TestExtra(unittest.TestCase):
                 class Done:
                     returncode = code if argv[1] == "install" else 0
                 return Done()
-            self.assertEqual(rse.install_deb("/var/cache/raye-store/x.deb", {}, run=run), code)
+            self.assertEqual(rse.install_deb("/var/cache/slate-store/x.deb", {}, run=run), code)
             self.assertEqual(calls[0][:2], ["apt-get", "install"])
             self.assertEqual(calls[-1], ["apt-get", "clean"])
 
@@ -196,10 +196,10 @@ class TestRepair(unittest.TestCase):
         self.assertEqual(self.calls, [["apt-get", "clean"]])
 
     def test_only_as_root_for_someone(self):
-        self.assertEqual(rse.main(["raye-store-extra", "repair", "extra"]), 2)
+        self.assertEqual(rse.main(["slate-store-extra", "repair", "extra"]), 2)
         if os.geteuid() != 0:
-            self.assertEqual(rse.main(["raye-store-extra", "repair"]), 2)
-            self.assertEqual(rse.main(["raye-store-extra", "clean"]), 2)
+            self.assertEqual(rse.main(["slate-store-extra", "repair"]), 2)
+            self.assertEqual(rse.main(["slate-store-extra", "clean"]), 2)
 
 
 class FakeRun:
@@ -239,7 +239,7 @@ class TestForeign(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.foreign_file(tmp)
             entry = rse.foreign_entry("steam-installer", path)
-            # only architectures Raye knows how to add
+            # only architectures Slate knows how to add
             self.assertEqual(entry, {"architectures": ["i386"], "nvidia_i386": True})
             for name in ("bash", "-oops", "Steam"):
                 with self.assertRaises(LookupError):

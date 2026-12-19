@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.store.data
+import org.slate.store.data
 
 T.AbstractButton {
     id: tile

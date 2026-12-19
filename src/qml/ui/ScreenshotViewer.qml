@@ -27,7 +27,7 @@ T.Popup {
     enter: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Theme.durationFast } }
     exit: Transition { NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Theme.durationFaster } }
 
-    background: Rectangle { color: "#e6050309" }
+    background: Rectangle { color: "#e6040404" }
 
     contentItem: FocusScope {
         focus: true

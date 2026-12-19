@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A .deb file someone opened, for the small install window: what is in
-// it (raye-store-extra info, as the person), then installing it through
-// apt (raye-store-extra install-file, as root through pkexec, which asks
+// it (slate-store-extra info, as the person), then installing it through
+// apt (slate-store-extra install-file, as root through pkexec, which asks
 // for the password).
 #pragma once
 
@@ -135,7 +135,7 @@ private:
     QString m_launcher;
     QStringList m_replaces;
     QString m_storeAppId;
-    QStringList m_storeCommand{QStringLiteral("raye-store"), QStringLiteral("--open")};
+    QStringList m_storeCommand{QStringLiteral("slate-store"), QStringLiteral("--open")};
 
 public:
     // the tests put their own command before the app id

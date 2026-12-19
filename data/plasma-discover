@@ -7,18 +7,18 @@
 #   kcm_feedback      System Settings / User Feedback -- --feedback, a FLAG
 #   gwenview_importer --search <protocol>, and a findExecutable() on this
 #                     very name to decide whether to offer its button
-# Raye has no Discover; the same requests open the Store, on the app when
-# one is named. The update page of Discover is Raye Update, in Settings.
+# Slate has no Discover; the same requests open the Store, on the app when
+# one is named. The update page of Discover is Slate Update, in Settings.
 # An appstream: link does not come through here at all: it is a scheme
-# handler, and org.raye.store.desktop claims it.
+# handler, and org.slate.store.desktop claims it.
 #
 # What it cannot honour, it SAYS, and leaves a code behind. A shim that
 # drops a request and exits 0 is a button that does nothing with no trace
 # anywhere -- the click is the only witness and it is gone. Exit 3 means
 # "I understood none of it and opened the front page instead". Opening
 # something is not optional either: a click must never land on nothing.
-store=${RAYE_STORE:-raye-store}
-settings=${RAYE_SETTINGS:-raye-settings}
+store=${SLATE_STORE:-slate-store}
+settings=${SLATE_SETTINGS:-slate-settings}
 me=${0##*/}
 
 app=

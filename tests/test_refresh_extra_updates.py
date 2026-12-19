@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 refresh = runpy.run_path(str(ROOT / "tools/refresh-extra-updates"))
-feeds = runpy.run_path(str(ROOT / "src/raye-store-feeds"))
-extra = runpy.run_path(str(ROOT / "src/raye-store-extra"))
+feeds = runpy.run_path(str(ROOT / "src/slate-store-feeds"))
+extra = runpy.run_path(str(ROOT / "src/slate-store-extra"))
 
 
 class TestUpdates(unittest.TestCase):
@@ -26,7 +26,7 @@ class TestUpdates(unittest.TestCase):
 
     @unittest.skipUnless(all(map(shutil.which, ("gpg", "gpgv", "gpgconf"))), "GnuPG required")
     def test_publish_and_read_a_real_signature(self):
-        folder = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="raye-key-", dir="/tmp")))
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="slate-key-", dir="/tmp")))
         home = folder / "gpg"
         home.mkdir(mode=0o700)
         self.addCleanup(subprocess.run, ["gpgconf", "--homedir", home, "--kill", "gpg-agent"],

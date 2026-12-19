@@ -18,7 +18,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-namespace RayeStdio {
+namespace SlateStdio {
 
 // Point every closed descriptor among 0, 1 and 2 at /dev/null. An open one is
 // left as it is. Returns how many were mended.
@@ -54,4 +54,4 @@ inline bool startDetached(const QString &program, const QStringList &arguments =
     return process.startDetached();
 }
 
-} // namespace RayeStdio
+} // namespace SlateStdio

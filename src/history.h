@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // What the Store did lately ("Recent activity"): one line per finished
-// job, newest first, kept in ~/.local/state/raye-store/history.json.
+// job, newest first, kept in ~/.local/state/slate-store/history.json.
 #pragma once
 
 #include <QAbstractListModel>
@@ -12,7 +12,7 @@ struct HistoryEntry {
     QString name;
     QString icon;
     QString ref;
-    QString source;   // "flatpak", "apt" or "raye"
+    QString source;   // "flatpak", "apt" or "slate"
     QString action;   // "install", "remove" or "update"
     QString result;   // "done", "failed" or "cancelled"
     QString message;  // why it failed, in plain words
@@ -33,7 +33,7 @@ public:
 
     static constexpr int MaxEntries = 50;
 
-    // the file the Store uses: $XDG_STATE_HOME/raye-store/history.json
+    // the file the Store uses: $XDG_STATE_HOME/slate-store/history.json
     static QString defaultPath();
 
     explicit History(const QString &path = defaultPath(), QObject *parent = nullptr);

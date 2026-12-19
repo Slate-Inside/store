@@ -100,18 +100,18 @@ QtObject {
         if (!app)
             return ""
         return app.source === "flatpak" ? i18nc("@info where the app comes from", "Flathub")
-             : app.source === "raye" ? i18nc("@info where the app comes from", "Raye, from its makers")
-             : app.source === "appimage" ? i18nc("@info where the app comes from", "An AppImage from its makers, checked by Raye")
+             : app.source === "slate" ? i18nc("@info where the app comes from", "Slate, from its makers")
+             : app.source === "appimage" ? i18nc("@info where the app comes from", "An AppImage from its makers, checked by Slate")
              : app.source === "windows" && app.urls && app.urls.download ? i18nc("@info where the app comes from", "Its maker's page")
-             : app.source === "windows" ? i18nc("@info where the app comes from", "Its maker's installer, checked by Raye")
-             : i18nc("@info where the app comes from", "Raye Linux packages")
+             : app.source === "windows" ? i18nc("@info where the app comes from", "Its maker's installer, checked by Slate")
+             : i18nc("@info where the app comes from", "SlateOS packages")
     }
 
     // the formats an app can come in, as the format chooser names them
     function formatName(source) {
         switch (source) {
         case "apt": return i18nc("@item app format", "APT package")
-        case "raye": return i18nc("@item app format, a package file from the app's makers", ".deb package")
+        case "slate": return i18nc("@item app format, a package file from the app's makers", ".deb package")
         case "flatpak": return i18nc("@item app format", "Flatpak")
         case "appimage": return i18nc("@item app format", "AppImage")
         }
@@ -119,21 +119,21 @@ QtObject {
     }
     function formatNote(source) {
         switch (source) {
-        case "apt": return i18n("From Raye Linux's packages: it fits the system and Raye Update keeps it up to date.")
-        case "raye": return i18n("Its makers' own package, checked by Raye before it installs.")
+        case "apt": return i18n("From SlateOS's packages: it fits the system and Slate Update keeps it up to date.")
+        case "slate": return i18n("Its makers' own package, checked by Slate before it installs.")
         case "flatpak": return i18n("From Flathub: it runs in a sandbox, and the Store keeps it up to date.")
         case "appimage": return i18n("One file in your own folder, for you only: no password needed.")
         }
         return ""
     }
 
-    // what Raye says about a Windows program, or its native version
+    // what Slate says about a Windows program, or its native version
     function windowsLabel(app) {
         switch (app ? app.windowsState : "") {
-        case "optimized": return i18nc("@info a Windows program checked one by one", "Optimized for Raye")
-        case "works": return i18nc("@info a Windows program on the standard settings", "Works on Raye")
-        case "partial": return i18nc("@info a Windows program Raye tried: part of it doesn't work", "Partly works on Raye")
-        case "blocked": return i18nc("@info a game whose anti-cheat refuses this system", "Doesn't work on Raye")
+        case "optimized": return i18nc("@info a Windows program checked one by one", "Optimized for Slate")
+        case "works": return i18nc("@info a Windows program on the standard settings", "Works on Slate")
+        case "partial": return i18nc("@info a Windows program Slate tried: part of it doesn't work", "Partly works on Slate")
+        case "blocked": return i18nc("@info a game whose anti-cheat refuses this system", "Doesn't work on Slate")
         case "native": return i18nc("@info the version made for this system, not the Windows one", "Native app")
         }
         return ""
@@ -149,13 +149,13 @@ QtObject {
     }
     function windowsExplained(app) {
         switch (app ? app.windowsState : "") {
-        case "optimized": return i18n("Raye installed and tried this program itself, and runs it with settings made for it.")
-        case "works": return i18n("Runs with Raye's standard settings for Windows programs. It hasn't been checked one by one yet.")
-        case "partial": return i18n("Raye tried it: it opens and does most of its job, but not everything works here.")
+        case "optimized": return i18n("Slate installed and tried this program itself, and runs it with settings made for it.")
+        case "works": return i18n("Runs with Slate's standard settings for Windows programs. It hasn't been checked one by one yet.")
+        case "partial": return i18n("Slate tried it: it opens and does most of its job, but not everything works here.")
         case "blocked": return app.windowsAntiCheat
-                               ? i18n("Its anti-cheat refuses this system. Raye won't try to get around it: that gets accounts banned.")
-                               : i18n("This one can't run on Raye for now, for the reason given with it.")
-        case "native": return i18n("This is the native version, not the Windows one. It starts faster and fits in better on Raye.")
+                               ? i18n("Its anti-cheat refuses this system. Slate won't try to get around it: that gets accounts banned.")
+                               : i18n("This one can't run on Slate for now, for the reason given with it.")
+        case "native": return i18n("This is the native version, not the Windows one. It starts faster and fits in better on Slate.")
         }
         return ""
     }
@@ -170,16 +170,16 @@ QtObject {
     }
     function replacesExplained(app) {
         const names = app && app.replaces ? app.replaces : []
-        return names.length === 1 ? i18n("%1 has no version for Raye. This app does the same kind of work.", names[0])
-             : names.length > 1 ? i18n("These Windows programs have no version for Raye. This app does the same kind of work.")
+        return names.length === 1 ? i18n("%1 has no version for Slate. This app does the same kind of work.", names[0])
+             : names.length > 1 ? i18n("These Windows programs have no version for Slate. This app does the same kind of work.")
              : ""
     }
-    // what Raye does for a game launcher, on its page
+    // what Slate does for a game launcher, on its page
     function launcherNote(app) {
         switch (app ? app.appId : "") {
         case "com.valvesoftware.Steam":
         case "com.valvesoftware.Steam.desktop":
-            return i18n("Raye turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start.")
+            return i18n("Slate turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start.")
         case "com.heroicgameslauncher.hgl":
         case "com.heroicgameslauncher.hgl.desktop":
             return i18n("Sign in to Epic Games, GOG and Amazon from Heroic to see all your games. The first time it starts, Heroic downloads what Windows games need to run.")
@@ -195,12 +195,12 @@ QtObject {
              : when.toLocaleDateString(Qt.locale(), i18nc("@info date format, Qt syntax", "MMMM d, yyyy"))
     }
 
-    // a branding colour for a card's tile, or the Raye violet
+    // a branding colour for a card's tile, or the Slate grey
     function brand(app) {
         if (app && app.brandDark && app.brandDark !== "")
             return app.brandDark
         if (app && app.brandLight && app.brandLight !== "")
             return app.brandLight
-        return "#7b3cff"
+        return "#666b77"
     }
 }

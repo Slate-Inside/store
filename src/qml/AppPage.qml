@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import QtQuick.Effects
 import org.kde.kirigami as Kirigami
-import org.raye.store
-import org.raye.store.data
+import org.slate.store
+import org.slate.store.data
 
 Flickable {
     id: page
@@ -31,7 +31,7 @@ Flickable {
     readonly property bool blocked: app !== null && app !== undefined && app.windowsState === "blocked"
     // a Windows program its maker hands out on its own page, after sign-in
     readonly property string makerPage: app && app.source === "windows" && app.urls ? app.urls.download || "" : ""
-    // the system's own copy: it opens from here, Raye Update looks after it
+    // the system's own copy: it opens from here, Slate Update looks after it
     property bool systemCopy: false
     function refresh() {
         // installed some other way than the one picked: show that one
@@ -72,7 +72,7 @@ Flickable {
     }
 
     property bool descriptionExpanded: false
-    // a Windows program is Raye's own listing: nobody reviews it on the
+    // a Windows program is Slate's own listing: nobody reviews it on the
     // ratings service
     readonly property bool reviewable: app !== null && app !== undefined && app.source !== "windows" && (app.appId || "") !== ""
     property int reviewsShown: 6
@@ -689,7 +689,7 @@ Flickable {
             Text {
                 Layout.fillWidth: true
                 visible: page.makerPage !== "" && !page.installed && !page.blocked
-                text: i18n("%1 gives its installer only to people signed in to their account. Sign in on the page that opens, download it, then open the file from your Downloads folder: Raye sets it up from there.",
+                text: i18n("%1 gives its installer only to people signed in to their account. Sign in on the page that opens, download it, then open the file from your Downloads folder: Slate sets it up from there.",
                            page.app ? page.app.developer : "")
                 font: Theme.caption
                 color: Theme.textSecondary
@@ -707,7 +707,7 @@ Flickable {
                 text: page.job.reasonText || ""
                 onClosed: if (page.target) installer.dismiss(page.target.ref)
             }
-            // what Raye knows about a Windows program, before anything downloads
+            // what Slate knows about a Windows program, before anything downloads
             Rectangle {
                 Layout.fillWidth: true
                 visible: windowsText.text !== ""
@@ -746,7 +746,7 @@ Flickable {
                     }
                 }
             }
-            // a launcher Raye sets up, or an app that does the job of a
+            // a launcher Slate sets up, or an app that does the job of a
             // Windows program with no version here
             Rectangle {
                 Layout.fillWidth: true
@@ -802,14 +802,14 @@ Flickable {
                 Layout.topMargin: Theme.s2
                 visible: !page.blocked
                 text: page.systemCopy ? i18n("Installed on this PC · system")
-                      : page.makerPage !== "" ? i18n("Its maker's own installer, from its maker's page, not checked by Raye")
+                      : page.makerPage !== "" ? i18n("Its maker's own installer, from its maker's page, not checked by Slate")
                       : page.app && page.app.source === "windows"
-                        ? (page.app.downloadSize > 0 ? i18n("Its maker's own installer, checked by Raye · %1", Format.size(page.app.downloadSize))
-                                                     : i18n("Its maker's own installer, checked by Raye"))
+                        ? (page.app.downloadSize > 0 ? i18n("Its maker's own installer, checked by Slate · %1", Format.size(page.app.downloadSize))
+                                                     : i18n("Its maker's own installer, checked by Slate"))
                       : page.target ? (page.target.source === "flatpak" ? i18n("Free · from Flathub")
-                                  : page.target.source === "raye" ? i18n("Free · offered by Raye, from its makers")
-                                  : page.target.source === "appimage" ? i18n("Free · an AppImage from its makers, checked by Raye")
-                                  : i18n("Free · a Raye Linux package")) : ""
+                                  : page.target.source === "slate" ? i18n("Free · offered by Slate, from its makers")
+                                  : page.target.source === "appimage" ? i18n("Free · an AppImage from its makers, checked by Slate")
+                                  : i18n("Free · a SlateOS package")) : ""
                 font: Theme.caption
                 color: Theme.textTertiary
                 wrapMode: Text.Wrap
@@ -829,7 +829,7 @@ Flickable {
         add(i18nc("@label", "Version"), release ? release.version : "")
         add(i18nc("@label", "Last update"), Format.date(app.updatedAt || (release ? release.date : null)))
         add(i18nc("@label", "Category"), Format.categoryName(app.categories))
-        // nobody rated a Windows program's age for Raye: say nothing rather than "Everyone"
+        // nobody rated a Windows program's age for Slate: say nothing rather than "Everyone"
         if (app.source !== "windows")
             add(i18nc("@label", "Age rating"), app.minimumAge > 0 ? i18nc("@info age rating", "Ages %1+", app.minimumAge)
                                                              : i18nc("@info age rating", "Everyone"))

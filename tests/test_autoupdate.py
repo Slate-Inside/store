@@ -10,9 +10,9 @@ import tempfile
 import unittest
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
-latest = runpy.run_path(str(SRC / "raye-store-latest"))
-appimage = runpy.run_path(str(SRC / "raye-store-appimage"))
-auto = runpy.run_path(str(SRC / "raye-store-autoupdate"))
+latest = runpy.run_path(str(SRC / "slate-store-latest"))
+appimage = runpy.run_path(str(SRC / "slate-store-appimage"))
+auto = runpy.run_path(str(SRC / "slate-store-autoupdate"))
 
 NEW = b"new AppImage"
 NEW_SHA = hashlib.sha256(NEW).hexdigest()
@@ -149,7 +149,7 @@ if __name__ == "__main__":
 
 
 class TestDebFollowsGithub(unittest.TestCase):
-    extra = runpy.run_path(str(SRC / "raye-store-extra"))
+    extra = runpy.run_path(str(SRC / "slate-store-extra"))
 
     def app(self):
         return {"package": "artcraft-launcher", "version": "0.9.0", "url": "https://x/old.deb", "sha256": "1" * 64,
@@ -167,7 +167,7 @@ class TestDebFollowsGithub(unittest.TestCase):
 
 
 class TestDebRevision(unittest.TestCase):
-    extra = runpy.run_path(str(SRC / "raye-store-extra"))
+    extra = runpy.run_path(str(SRC / "slate-store-extra"))
 
     def check(self, found):
         class R:

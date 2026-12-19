@@ -69,6 +69,6 @@ QStringList alternativePicks(const QList<Alternative> &list)
 
 QString alternativesFile()
 {
-    const QString env = qEnvironmentVariable("RAYE_STORE_ALTERNATIVES");
-    return env.isEmpty() ? QStringLiteral("/usr/share/raye-store/windows-alternatives.json") : env;
+    const QString env = qEnvironmentVariable("SLATE_STORE_ALTERNATIVES");
+    return env.isEmpty() ? QStringLiteral("/usr/share/slate-store/windows-alternatives.json") : env;
 }

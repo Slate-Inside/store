@@ -7,7 +7,7 @@
 #include <QList>
 #include <QString>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 struct RegValue {
     enum Type { String, ExpandString, MultiString, Dword, Binary, Other };
@@ -46,7 +46,7 @@ private:
 };
 
 struct UninstallEntry {
-    QString key;         // the subkey name, what "raye-windows uninstall" takes
+    QString key;         // the subkey name, what "slate-windows uninstall" takes
     QString view;        // "64", "32" (both machine-wide) or "user"
     QString name;
     QString publisher;
@@ -68,4 +68,4 @@ QList<UninstallEntry> uninstallEntries(const RegFile &system, const RegFile &use
 // the command that removes it: the quiet one when there is one
 QString uninstallCommand(const UninstallEntry &e);
 
-} // namespace RayeWindows
+} // namespace SlateWindows

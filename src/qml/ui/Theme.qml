@@ -3,8 +3,8 @@
 // Every component under ui/ and every page reads from here and never
 // writes a colour of its own.
 //
-// Colours are the Raye tokens (theme/tokens/raye-tokens.json, the same
-// values Raye Settings uses): Night or Day follows the colour scheme in
+// Colours are the Slate tokens (theme/tokens/slate-tokens.json, the same
+// values Slate Settings uses): Night or Day follows the colour scheme in
 // use and the accent follows the user's accent colour. Values with alpha
 // are drawn over the window; the *Solid ones are what they look like on
 // an opaque window. Durations are the Fluent ones, scaled by the user's
@@ -33,11 +33,11 @@ QtObject {
 
     // --- accent -------------------------------------------------------
     readonly property color accent: _scheme.accent
-    readonly property bool defaultAccent: Qt.colorEqual(accent, "#7b3cff")
+    readonly property bool defaultAccent: Qt.colorEqual(accent, "#666b77")
     readonly property var _accent: defaultAccent ? (night ? _nightAccent : _dayAccent)
                                                  : deriveAccent(accent, night)
-    readonly property var _nightAccent: ({ hover: "#8950ff", pressed: "#6a2fe6", text: "#b48cff", disabled: "#3a2a5e", onAccent: "#ffffff" })
-    readonly property var _dayAccent: ({ hover: "#6c2ff0", pressed: "#5f27d6", text: "#6a2fe6", disabled: "#c9b8f2", onAccent: "#ffffff" })
+    readonly property var _nightAccent: ({ hover: "#707682", pressed: "#585d67", text: "#9da1ab", disabled: "#323337", onAccent: "#ffffff" })
+    readonly property var _dayAccent: ({ hover: "#5b5f6a", pressed: "#50545d", text: "#585d67", disabled: "#bec1c7", onAccent: "#ffffff" })
     readonly property color accentHover: _accent.hover
     readonly property color accentPressed: _accent.pressed
     // links and accent text on the page
@@ -53,52 +53,52 @@ QtObject {
     // --- surfaces ------------------------------------------------------
     // The window: bg.base, see-through over the blurred wallpaper when
     // the window gets blur (90 % Night, 88 % Day), opaque otherwise.
-    readonly property color backdrop: night ? "#e6141318" : "#e0f5f4f7"
-    readonly property color backdropSolid: night ? "#141318" : "#f5f4f7"
+    readonly property color backdrop: night ? "#e6131414" : "#e0f4f4f4"
+    readonly property color backdropSolid: night ? "#131414" : "#f4f4f4"
     // nav pane and side areas
-    readonly property color paneSolid: night ? "#100f13" : "#eeedf1"
+    readonly property color paneSolid: night ? "#0f1010" : "#edeeee"
     // the content area beside the nav pane (bg.layer)
     readonly property color layer: night ? "#08ffffff" : "#99ffffff"
-    readonly property color layerSolid: night ? "#1b1a1f" : "#fbfbfc"
+    readonly property color layerSolid: night ? "#1a1b1b" : "#fbfbfc"
     // settings cards (bg.card, bg.card.hover; pressed one step back)
     readonly property color card: night ? "#0dffffff" : "#d9ffffff"
-    readonly property color cardSolid: night ? "#212026" : "#ffffff"
-    readonly property color cardHover: night ? "#14ffffff" : "#f7f7f9"
-    readonly property color cardSolidHover: night ? "#28272d" : "#f7f7f9"
-    readonly property color cardPressed: night ? "#09ffffff" : "#f2f1f4"
-    readonly property color cardBorder: night ? "#33000000" : "#1217151c"
+    readonly property color cardSolid: night ? "#202121" : "#ffffff"
+    readonly property color cardHover: night ? "#14ffffff" : "#f7f7f7"
+    readonly property color cardSolidHover: night ? "#272828" : "#f7f7f7"
+    readonly property color cardPressed: night ? "#09ffffff" : "#f1f1f1"
+    readonly property color cardBorder: night ? "#33000000" : "#12161617"
     // the 1 px lit top edge of a card, Night only (Day has its shadow)
     readonly property color cardTopEdge: night ? "#0fffffff" : "transparent"
     // popups, combo lists, dialogs: the highest solid layer
-    readonly property color flyout: night ? "#211f26" : "#ffffff"
-    readonly property color flyoutFooter: night ? "#1a191f" : "#f5f4f7"
+    readonly property color flyout: night ? "#202021" : "#ffffff"
+    readonly property color flyoutFooter: night ? "#191a1a" : "#f4f4f4"
     // behind a dialog
-    readonly property color smoke: night ? "#66000000" : "#4c17151c"
+    readonly property color smoke: night ? "#66000000" : "#4c161617"
 
     // --- controls ------------------------------------------------------
     readonly property color control: night ? "#12ffffff" : "#d9ffffff"
-    readonly property color controlHover: night ? "#1affffff" : "#f7f7f9"
-    readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
-    readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
-    readonly property color inputActive: night ? "#100f13" : "#ffffff"
-    readonly property color subtleHover: night ? "#0fffffff" : "#0a17151c"
-    readonly property color subtlePressed: night ? "#0affffff" : "#0617151c"
-    readonly property color subtleSelected: night ? "#17ffffff" : "#0f17151c"
-    readonly property color strokeControl: night ? "#12ffffff" : "#1417151c"
-    readonly property color strokeControlBottom: night ? "#0affffff" : "#2917151c"
+    readonly property color controlHover: night ? "#1affffff" : "#f7f7f7"
+    readonly property color controlPressed: night ? "#0affffff" : "#f1f1f1"
+    readonly property color controlDisabled: night ? "#1b1c1c" : "#f1f1f1"
+    readonly property color inputActive: night ? "#0f1010" : "#ffffff"
+    readonly property color subtleHover: night ? "#0fffffff" : "#0a161617"
+    readonly property color subtlePressed: night ? "#0affffff" : "#06161617"
+    readonly property color subtleSelected: night ? "#17ffffff" : "#0f161617"
+    readonly property color strokeControl: night ? "#12ffffff" : "#14161617"
+    readonly property color strokeControlBottom: night ? "#0affffff" : "#29161617"
     // checkbox, radio, toggle and slider rails at rest: 3:1 on any layer
-    readonly property color strokeStrong: night ? "#8b8893" : "#85828d"
-    readonly property color strokeSurface: night ? "#17ffffff" : "#1a17151c"
-    readonly property color divider: night ? "#14ffffff" : "#1417151c"
+    readonly property color strokeStrong: night ? "#89898a" : "#838384"
+    readonly property color strokeSurface: night ? "#17ffffff" : "#1a161617"
+    readonly property color divider: night ? "#14ffffff" : "#14161617"
 
     // --- text ----------------------------------------------------------
-    readonly property color text: night ? "#f1f0f4" : "#17151c"
-    readonly property color textSecondary: night ? "#b5b3bc" : "#54525b"
-    readonly property color textTertiary: night ? "#97949f" : "#6c6975"
-    readonly property color textDisabled: night ? "#5d5b64" : "#aaa8b0"
+    readonly property color text: night ? "#f0f1f1" : "#161617"
+    readonly property color textSecondary: night ? "#b4b4b5" : "#535354"
+    readonly property color textTertiary: night ? "#959596" : "#6a6b6c"
+    readonly property color textDisabled: night ? "#5c5c5d" : "#a9a9aa"
 
     // --- focus (keyboard only) -----------------------------------------
-    readonly property color focusOuter: night ? "#f1f0f4" : "#17151c"
+    readonly property color focusOuter: night ? "#f0f1f1" : "#161617"
     readonly property color focusInner: night ? "#b2000000" : "#b2ffffff"
 
     // --- status ----------------------------------------------------------
@@ -106,13 +106,13 @@ QtObject {
     readonly property color caution: night ? "#ffc857" : "#9a6200"
     readonly property color success: night ? "#5fe0a1" : "#0e7c48"
     readonly property color info: night ? "#8fb8ff" : "#2f5fc9"
-    readonly property color shadow: night ? "#000000" : "#17151c"
+    readonly property color shadow: night ? "#000000" : "#161617"
 
     // --- brand, the same in both modes ----------------------------------
-    readonly property color brandViolet: "#7b3cff"
-    readonly property color brandMagenta: "#c040ff"
+    readonly property color brandViolet: "#666b77"
+    readonly property color brandMagenta: "#7c828e"
 
-    // --- type (Inter; Raye's body is 10 pt, Segoe's 14 px optically) ----
+    // --- type (Inter; Slate's body is 10 pt, Segoe's 14 px optically) ----
     readonly property font caption: Qt.font({ family: "Inter", pointSize: 9, weight: Font.Normal })
     readonly property font captionStrong: Qt.font({ family: "Inter", pointSize: 9, weight: Font.DemiBold })
     readonly property font body: Qt.font({ family: "Inter", pointSize: 10, weight: Font.Normal })
@@ -189,11 +189,11 @@ QtObject {
     // Night or Day and the accent, from a window background, its text
     // and the highlight. Before the platform theme is loaded every role
     // is black; Qt's own palette and Plasma's built-in one are what a
-    // program gets with no colour scheme at all. Raye never ships those,
-    // so all three paint Raye Night with the Raye accent.
+    // program gets with no colour scheme at all. Slate never ships those,
+    // so all three paint Slate Night with the Slate accent.
     function readScheme(background, text, highlight) {
         if (contrast(background, text) <= 1.5 || isFallbackPalette(background, highlight))
-            return { night: true, accent: Qt.color("#7b3cff") }
+            return { night: true, accent: Qt.color("#666b77") }
         return { night: luminance(background) < 0.5, accent: Qt.color(highlight) }
     }
 
@@ -224,13 +224,13 @@ QtObject {
     }
 
     // The shades of any accent: hover and pressed a step lighter or
-    // darker, text on it white or Raye ink (whichever reads), and an
+    // darker, text on it white or Slate ink (whichever reads), and an
     // accent text colour lightened (Night) or darkened (Day) until it
     // reads on the window. The Qt style derives them the same way.
     function deriveAccent(accent, isNight) {
         accent = Qt.color(accent)
-        const base = Qt.color(isNight ? "#141318" : "#f5f4f7")
-        const light = Qt.color("#ffffff"), dark = Qt.color("#17151c")
+        const base = Qt.color(isNight ? "#131414" : "#f4f4f4")
+        const light = Qt.color("#ffffff"), dark = Qt.color("#161617")
         const onAccent = contrast(light, accent) >= 4.5 ? light
                        : contrast(dark, accent) >= 4.5 ? dark
                        : contrast(light, accent) >= contrast(dark, accent) ? light : dark

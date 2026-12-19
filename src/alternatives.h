@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Windows programs people look for that have no version for Raye, and
+// Windows programs people look for that have no version for Slate, and
 // the apps that do the same job here (data/windows-alternatives.json).
 // Searching for the Windows name finds those apps, their page says which
 // program they stand in for, and Home has a row of the first picks.
@@ -27,5 +27,5 @@ void applyAlternatives(QHash<QString, App> &byKey, const QList<Alternative> &lis
 // The ids for the row: every first choice, then every second one...
 QStringList alternativePicks(const QList<Alternative> &list);
 
-// RAYE_STORE_ALTERNATIVES, or the file the package installs
+// SLATE_STORE_ALTERNATIVES, or the file the package installs
 QString alternativesFile();

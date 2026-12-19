@@ -12,7 +12,7 @@ only_british = re.compile(r"licence|colour|cancell|favourite|centre|behaviour|pr
 
 bad = []
 # 1. every msgid of the French catalogue (the English the person reads)
-for n, line in enumerate((root / "po/fr/raye-store.po").read_text(encoding="utf-8").splitlines(), 1):
+for n, line in enumerate((root / "po/fr/slate-store.po").read_text(encoding="utf-8").splitlines(), 1):
     if line.startswith(("msgid ", "msgctxt ")) and only_british.search(line):
         bad.append(f"po:{n}: {line}")
 # 2. every literal inside an i18n call
@@ -23,7 +23,7 @@ for path in list((root / "src").rglob("*.qml")) + list((root / "src").rglob("*.c
         for lit in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(0)):
             if only_british.search(lit):
                 bad.append(f"{path.relative_to(root)}: {lit}")
-assert (root / "po/fr/raye-store.po").read_text(encoding="utf-8").count("msgid ") > 100, "the check does not read the catalogue"
+assert (root / "po/fr/slate-store.po").read_text(encoding="utf-8").count("msgid ") > 100, "the check does not read the catalogue"
 if bad:
     print("British spelling shown to people:\n" + "\n".join(bad))
     sys.exit(1)

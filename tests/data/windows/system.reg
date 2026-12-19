@@ -17,7 +17,7 @@ WINE REGISTRY Version 2
 "DisplayVersion"="14.40"
 "SystemComponent"=dword:00000000
 
-[Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\RayeTestTool] 1793300000
+[Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SlateTestTool] 1793300000
 #time=6ae3962000000000
 "DisplayName"="Raye Test Tool"
 "Publisher"="Raye Test Publisher"
@@ -39,7 +39,7 @@ WINE REGISTRY Version 2
 
 [Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{11111111-2222-3333-4444-555555555555}] 1793320000
 #time=6ae3e44000000000
-"DisplayName"="Raye MSI Thing"
+"DisplayName"="Slate MSI Thing"
 "Publisher"="Raye Test Publisher"
 "DisplayVersion"="3.0"
 "WindowsInstaller"=dword:00000001
@@ -53,7 +53,7 @@ WINE REGISTRY Version 2
 [Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\KB123456] 1793320000
 #time=6ae3e44000000000
 "DisplayName"="Update for Raye Test Tool"
-"ParentKeyName"="RayeTestTool"
+"ParentKeyName"="SlateTestTool"
 
 [Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NoName] 1793320000
 #time=6ae3e44000000000
@@ -69,7 +69,7 @@ WINE REGISTRY Version 2
 #time=6ae3962000000000
 "Thing"="C:\\thing.exe"
 
-[Software\\Raye\\Binary] 1793300000
+[Software\\Slate\\Binary] 1793300000
 "Blob"=hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,\
   10,11,12
 "After"="ok"

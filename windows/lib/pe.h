@@ -8,7 +8,7 @@
 #include <QList>
 #include <QString>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 struct PeVersion {
     QString productName;
@@ -85,4 +85,4 @@ QList<QImage> iconsFromFile(const QString &path, int index = 0);
 // root. False when it does not, or when osslsigncode is missing.
 bool signatureVerified(const QString &path);
 
-} // namespace RayeWindows
+} // namespace SlateWindows

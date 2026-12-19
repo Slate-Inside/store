@@ -1,8 +1,8 @@
 #!/usr/bin/python3 -I
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generate extras-updates.json and its Raye signature on the release machine.
+"""Generate extras-updates.json and its Slate signature on the release machine.
 
-Upload both files to dl.rayelinux.com/store/, signature first.
+Upload both files to dl.slateos.invalid/store/, signature first.
 """
 import argparse
 import hashlib
@@ -24,7 +24,7 @@ VERSION = re.compile(r"^[0-9][A-Za-z0-9.+~-]{0,127}$")
 PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 MAX_SIZE = 1024 * 1024 * 1024
-USER_AGENT = "raye-store-refresh-extra-updates/1.0"
+USER_AGENT = "slate-store-refresh-extra-updates/1.0"
 
 
 class RefreshError(Exception):
@@ -134,7 +134,7 @@ def build(catalog, workdir, get_json=get_json, download=download, compare=compar
 
 def write_signed(feed, out, gnupghome, key, keyring):
     """extras-updates.json and its .sig in out, once gpgv accepts them."""
-    feeds = runpy.run_path(str(Path(__file__).resolve().parents[1] / "src/raye-store-feeds"))
+    feeds = runpy.run_path(str(Path(__file__).resolve().parents[1] / "src/slate-store-feeds"))
     os.makedirs(out, exist_ok=True)
     data = (json.dumps(feed, indent=1, sort_keys=True) + "\n").encode()
     with tempfile.TemporaryDirectory() as tmp:
@@ -158,7 +158,7 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--gnupghome", required=True)
     p.add_argument("--key", required=True, help="fingerprint of the signing (sub)key")
-    p.add_argument("--keyring", default="/usr/share/keyrings/raye-archive-keyring.gpg")
+    p.add_argument("--keyring", default="/usr/share/keyrings/slate-archive-keyring.gpg")
     args = p.parse_args(argv)
     if not os.path.isdir(args.gnupghome):
         print(f"refresh-extra-updates: no {args.gnupghome}", file=sys.stderr)

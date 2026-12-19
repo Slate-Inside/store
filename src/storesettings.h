@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The Store's settings page. They live in raye-storerc, where the daily
+// The Store's settings page. They live in slate-storerc, where the daily
 // update timer reads them with kreadconfig6.
 #pragma once
 
@@ -34,12 +34,12 @@ public:
     Q_INVOKABLE void readSources();
     QString maintenance() const { return m_maintenance; }
     // finish half-done installs, let apt fix what is missing, drop partial
-    // downloads (raye-store-extra repair, with the password)
+    // downloads (slate-store-extra repair, with the password)
     Q_INVOKABLE void repair();
-    // empty apt's download cache (raye-store-extra clean)
+    // empty apt's download cache (slate-store-extra clean)
     Q_INVOKABLE void cleanDownloads();
-    // System updates are Raye Update's, in Settings
-    Q_INVOKABLE void openRayeUpdate();
+    // System updates are Slate Update's, in Settings
+    Q_INVOKABLE void openSlateUpdate();
     // the command the verb is added to: pkexec and the helper, but in the tests
     void setHelper(const QStringList &helper) { m_helper = helper; }
 

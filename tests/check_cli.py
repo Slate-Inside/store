@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""What Settings > Apps starts: raye-store --uninstall, the real program.
+"""What Settings > Apps starts: slate-store --uninstall, the real program.
 
 Settings ran it for months while the program did not know the option: it
 said "Unknown option" and every Uninstall failed. So this runs the binary.
@@ -28,7 +28,7 @@ help_text = run("--help").stdout
 for option in ("--open", "--uninstall", "--install-file"):
     check(option in help_text, f"--help lists {option}")
 
-for target in ("org.raye.not.installed.anywhere", "../../etc/passwd", "app/../x/y"):
+for target in ("org.slate.not.installed.anywhere", "../../etc/passwd", "app/../x/y"):
     done = run("--uninstall", target)
     check(done.returncode == 1, f"--uninstall {target} exits 1 (got {done.returncode}: {done.stderr[-200:]})")
     lines = [json.loads(line) for line in done.stdout.splitlines()]

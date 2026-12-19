@@ -280,7 +280,7 @@ T.Popup {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: i18n("Your review is public. It's sent to the Open Desktop Ratings Service, which other app stores show too, with the app's version and your language. Apart from the name above, Raye sends nothing that says who you are.")
+                        text: i18n("Your review is public. It's sent to the Open Desktop Ratings Service, which other app stores show too, with the app's version and your language. Apart from the name above, Slate sends nothing that says who you are.")
                         font: Theme.caption
                         color: Theme.textSecondary
                         wrapMode: Text.Wrap

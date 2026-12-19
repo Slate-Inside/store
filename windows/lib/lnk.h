@@ -5,7 +5,7 @@
 #include <QByteArray>
 #include <QString>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 struct Lnk {
     bool valid = false;
@@ -21,4 +21,4 @@ struct Lnk {
 Lnk readLnk(const QByteArray &data);
 Lnk readLnkFile(const QString &path);
 
-} // namespace RayeWindows
+} // namespace SlateWindows

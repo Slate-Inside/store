@@ -1,5 +1,5 @@
 // Start menu entries and icons for the programs in a space: written after an
-// installer ran ("raye-windows scan"), removed when their shortcut is gone.
+// installer ran ("slate-windows scan"), removed when their shortcut is gone.
 #pragma once
 
 #include "lnk.h"
@@ -10,19 +10,19 @@
 #include <QString>
 #include <QStringList>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 struct EntryPaths {
     QString applications;  // ~/.local/share/applications
     QString icons;         // ~/.local/share/icons/hicolor
     QString desktop;       // the user's desktop folder
-    QString cache;         // ~/.cache/raye-windows
-    QString runner = QStringLiteral("raye-run-windows");
+    QString cache;         // ~/.cache/slate-windows
+    QString runner = QStringLiteral("slate-run-windows");
 };
 EntryPaths defaultEntryPaths();
 
 struct Entry {
-    QString id;            // raye-win-<space>-<name>
+    QString id;            // slate-win-<space>-<name>
     QString name;
     QString target;        // C:\...
     QString link;          // the shortcut, relative to the space
@@ -43,7 +43,7 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths);
 // what scanSpace wrote for a space, read back from the .desktop files
 QList<Entry> spaceEntries(const QString &slug, const EntryPaths &paths);
 // removes every entry, launcher and icon of a space
-// the hidden desktop file raye-run-windows writes for a space
+// the hidden desktop file slate-run-windows writes for a space
 QString runnerAppId(const QString &slug);
 bool removeSpaceEntries(const QString &slug, const EntryPaths &paths);
 
@@ -53,7 +53,7 @@ QString desktopExecArg(const QString &arg);
 QString guessCategories(const QString &folderAndName);
 // the largest PNG written for an entry id (64 px when there is one)
 QString entryIconPath(const QString &id, const EntryPaths &paths, int preferred = 64);
-// writes the icon sizes Raye uses (256, 64, 48, 32) under hicolor
+// writes the icon sizes Slate uses (256, 64, 48, 32) under hicolor
 bool writeIcons(const QList<QImage> &images, const QString &name, const QString &iconsDir);
 
 // A program installed in a space, as Settings lists it
@@ -88,4 +88,4 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
 QString programName(const PeVersion &version, const QString &fileName);
 QString nameFromFileName(const QString &fileName);
 
-} // namespace RayeWindows
+} // namespace SlateWindows

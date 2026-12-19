@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
-import org.raye.store
+import org.slate.store
 
 Window {
     id: window
@@ -155,13 +155,13 @@ Window {
             Layout.topMargin: Theme.s7
             spacing: Theme.s3
 
-            // the Store has its own copy, set up for Raye: advised, never forced
+            // the Store has its own copy, set up for Slate: advised, never forced
             InfoBar {
                 Layout.fillWidth: true
                 visible: deb.storeAppId !== "" && (window.canInstall || deb.state === failed)
                 severity: "info"
                 closable: false
-                text: i18n("%1 is also in the Store, and that's the one we recommend: it updates by itself and is set up for Raye.", deb.name)
+                text: i18n("%1 is also in the Store, and that's the one we recommend: it updates by itself and is set up for Slate.", deb.name)
                 Button {
                     subtle: true
                     text: i18n("Get it from the Store")
@@ -186,7 +186,7 @@ Window {
                 visible: window.canInstall
                 severity: "warning"
                 closable: false
-                text: i18n("This app doesn't come from the Store, so Raye can't check it. Install it only if you trust where you got it.")
+                text: i18n("This app doesn't come from the Store, so Slate can't check it. Install it only if you trust where you got it.")
             }
 
             RowLayout {
@@ -296,7 +296,7 @@ Window {
             }
         }
 
-        // the buttons, on the footer band of a Raye dialog
+        // the buttons, on the footer band of a Slate dialog
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: footer.implicitHeight + 2 * Theme.s7

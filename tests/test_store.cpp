@@ -43,7 +43,7 @@ App listed(const QString &id, const QString &name, qint64 popularity = 0, const 
 
 QString fixture(const char *name)
 {
-    return QStringLiteral(RAYE_TESTS_DIR "/fixtures/") + QLatin1String(name);
+    return QStringLiteral(SLATE_TESTS_DIR "/fixtures/") + QLatin1String(name);
 }
 
 QStringList names(const QAbstractItemModel &m)
@@ -108,8 +108,8 @@ private Q_SLOTS:
     {
         QTemporaryDir tmp;
         const QString file = tmp.filePath(QStringLiteral("catalog"));
-        qputenv("RAYE_STORE_CACHE", file.toUtf8());
-        qputenv("RAYE_STORE_FEEDS", tmp.filePath(QStringLiteral("none")).toUtf8());
+        qputenv("SLATE_STORE_CACHE", file.toUtf8());
+        qputenv("SLATE_STORE_FEEDS", tmp.filePath(QStringLiteral("none")).toUtf8());
         const QList<App> old{listed(QStringLiteral("a.One"), QStringLiteral("One")), listed(QStringLiteral("b.Two"), QStringLiteral("Two")),
                              listed(QStringLiteral("c.Three"), QStringLiteral("Three"))};
         QFile f(file);
@@ -134,8 +134,8 @@ private Q_SLOTS:
         QStringList order;
         QVERIFY(decodeCatalog(f.readAll(), catalogCacheStamp(), apps, feeds, order));
         QCOMPARE(apps.size(), catalog.rowCount());
-        qunsetenv("RAYE_STORE_CACHE");
-        qunsetenv("RAYE_STORE_FEEDS");
+        qunsetenv("SLATE_STORE_CACHE");
+        qunsetenv("SLATE_STORE_FEEDS");
     }
 
     void fingerprintFollowsTheSources()
@@ -195,8 +195,8 @@ private Q_SLOTS:
         const QString file = tmp.filePath(QStringLiteral("catalog"));
         const QString feeds = tmp.filePath(QStringLiteral("feeds"));
         QVERIFY(QDir().mkpath(feeds));
-        qputenv("RAYE_STORE_CACHE", file.toUtf8());
-        qputenv("RAYE_STORE_FEEDS", feeds.toUtf8());
+        qputenv("SLATE_STORE_CACHE", file.toUtf8());
+        qputenv("SLATE_STORE_FEEDS", feeds.toUtf8());
         // no read of AppStream gives these three
         const QList<App> old{listed(QStringLiteral("a.One"), QStringLiteral("One")), listed(QStringLiteral("b.Two"), QStringLiteral("Two")),
                              listed(QStringLiteral("c.Three"), QStringLiteral("Three"))};
@@ -252,8 +252,8 @@ private Q_SLOTS:
         catalog.reload();
         QTRY_VERIFY_WITH_TIMEOUT(catalog.settled(), 60000);
         QVERIFY(shown(catalog) != three);
-        qunsetenv("RAYE_STORE_CACHE");
-        qunsetenv("RAYE_STORE_FEEDS");
+        qunsetenv("SLATE_STORE_CACHE");
+        qunsetenv("SLATE_STORE_FEEDS");
     }
 
     void installedIsReadOffTheGuiThread()
@@ -357,8 +357,8 @@ private Q_SLOTS:
 
     void formatRanks()
     {
-        QVERIFY(formatRank(QStringLiteral("apt")) < formatRank(QStringLiteral("raye")));
-        QVERIFY(formatRank(QStringLiteral("raye")) < formatRank(QStringLiteral("flatpak")));
+        QVERIFY(formatRank(QStringLiteral("apt")) < formatRank(QStringLiteral("slate")));
+        QVERIFY(formatRank(QStringLiteral("slate")) < formatRank(QStringLiteral("flatpak")));
         QVERIFY(formatRank(QStringLiteral("flatpak")) < formatRank(QStringLiteral("appimage")));
         QVERIFY(formatRank(QStringLiteral("appimage")) < formatRank(QStringLiteral("windows")));
     }
@@ -378,11 +378,11 @@ private Q_SLOTS:
         const QList<App> apps = parseExtras(json);
         QCOMPARE(apps.size(), 2);
         const App heroic = apps.at(0);
-        QCOMPARE(heroic.source, QStringLiteral("raye"));
+        QCOMPARE(heroic.source, QStringLiteral("slate"));
         QCOMPARE(heroic.formats.size(), 2);
         QCOMPARE(heroic.formats.at(1).source, QStringLiteral("appimage"));
         QCOMPARE(heroic.formats.at(1).ref, QStringLiteral("appimage:com.heroicgameslauncher.hgl"));
-        QCOMPARE(heroic.formats.at(1).desktopId, QStringLiteral("raye-appimage-com.heroicgameslauncher.hgl.desktop"));
+        QCOMPARE(heroic.formats.at(1).desktopId, QStringLiteral("slate-appimage-com.heroicgameslauncher.hgl.desktop"));
         QCOMPARE(apps.at(1).source, QStringLiteral("appimage"));
         QCOMPARE(apps.at(1).ref, QStringLiteral("appimage:org.example.OnlyImage"));
 
@@ -390,7 +390,7 @@ private Q_SLOTS:
         App fp = listed(QStringLiteral("com.heroicgameslauncher.hgl"), QStringLiteral("Heroic Games Launcher"));
         mergeFormats(fp, heroic);
         QCOMPARE(fp.formats.size(), 3);
-        QCOMPARE(fp.formats.at(0).source, QStringLiteral("raye"));
+        QCOMPARE(fp.formats.at(0).source, QStringLiteral("slate"));
         QCOMPARE(fp.formats.at(1).source, QStringLiteral("flatpak"));
         QCOMPARE(fp.formats.at(2).source, QStringLiteral("appimage"));
         QCOMPARE(fp.name, QStringLiteral("Heroic Games Launcher"));
@@ -431,9 +431,9 @@ private Q_SLOTS:
                  QStringLiteral("apt"));
     }
 
-    // Kate is both on Flathub and a part of Raye: shown as the system's
+    // Kate is both on Flathub and a part of Slate: shown as the system's
     // copy, which the Store never offers to remove
-    void rayesOwnPackageIsTheSystemCopy()
+    void slatesOwnPackageIsTheSystemCopy()
     {
         App fp = listed(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"));
         App deb = make(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"), QStringLiteral("apt"), QStringLiteral("kate"));
@@ -485,7 +485,7 @@ private Q_SLOTS:
     void appImageAndForeignCommands()
     {
         QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("appimage"), QStringLiteral("appimage:org.x.Y")),
-                 (QStringList{QStringLiteral("/usr/libexec/raye-store-appimage"), QStringLiteral("install"), QStringLiteral("appimage:org.x.Y")}));
+                 (QStringList{QStringLiteral("/usr/libexec/slate-store-appimage"), QStringLiteral("install"), QStringLiteral("appimage:org.x.Y")}));
         QVERIFY(Installer::validRef(QStringLiteral("appimage"), QStringLiteral("appimage:com.heroicgameslauncher.hgl")));
         QVERIFY(!Installer::validRef(QStringLiteral("appimage"), QStringLiteral("appimage:../x")));
         QVERIFY(!Installer::validRef(QStringLiteral("appimage"), QStringLiteral("--help")));
@@ -496,10 +496,10 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write("{\"packages\":{\"steam-installer\":{\"architectures\":[\"i386\"]}}}");
         f.close();
-        qputenv("RAYE_STORE_APT_FOREIGN", f.fileName().toUtf8());
+        qputenv("SLATE_STORE_APT_FOREIGN", f.fileName().toUtf8());
         QVERIFY(Installer::needsForeignArchitecture(QStringLiteral("steam-installer")));
         QVERIFY(!Installer::needsForeignArchitecture(QStringLiteral("gimp")));
-        qunsetenv("RAYE_STORE_APT_FOREIGN");
+        qunsetenv("SLATE_STORE_APT_FOREIGN");
     }
 
     void archiveTwinLeavesTheListing()
@@ -567,11 +567,11 @@ private Q_SLOTS:
         deb.screenshots = {Screenshot{QStringLiteral("t"), QStringLiteral("f"), {}}};
         QVERIFY(isListed(deb, allow));
 
-        // Raye's own apps are curated: a name and an icon are enough
-        App raye = make(QStringLiteral("org.artcraft.Launcher"), QStringLiteral("ArtCraft"), QStringLiteral("raye"), QStringLiteral("artcraft-launcher"),
+        // Slate's own apps are curated: a name and an icon are enough
+        App slate = make(QStringLiteral("org.artcraft.Launcher"), QStringLiteral("ArtCraft"), QStringLiteral("slate"), QStringLiteral("artcraft-launcher"),
                         {}, QStringLiteral("Creative apps"));
-        raye.icon = QStringLiteral("/usr/share/raye-store/icons/a.png");
-        QVERIFY(isListed(raye, allow));
+        slate.icon = QStringLiteral("/usr/share/slate-store/icons/a.png");
+        QVERIFY(isListed(slate, allow));
     }
 
     void hiddenLaunchers()
@@ -592,14 +592,14 @@ private Q_SLOTS:
         QVERIFY(!desktopEntryHidden("[Desktop Entry]\nName=Indicator\nNotShowIn=KDE;\n", {QStringLiteral("Hyprland")}));
     }
 
-    // --- the Library: what a person installed, never Raye's own parts
+    // --- the Library: what a person installed, never Slate's own parts
 
     void ownPackagesFromDpkg()
     {
         // ${Package} ${db:Status-Abbrev} ${Pre-Depends} ${Depends} ${Recommends} ${Provides}, tab separated
         const QByteArray dpkg =
-            "raye-desktop\tii \t\traye-system (>= 1.0), systemsettings, kdeconnect | gsconnect, firefox\tkwalletmanager\t\n"
-            "raye-system\tii \tdpkg (>= 1.19)\twww-browser, libc6\t\t\n"
+            "slate-desktop\tii \t\tslate-system (>= 1.0), systemsettings, kdeconnect | gsconnect, firefox\tkwalletmanager\t\n"
+            "slate-system\tii \tdpkg (>= 1.19)\twww-browser, libc6\t\t\n"
             "systemsettings\tii \t\tlibkf6kcmutils6 (>= 6.0)\t\t\n"
             "kdeconnect\tii \t\t\t\t\n"
             "kwalletmanager\tii \t\t\t\t\n"
@@ -611,9 +611,9 @@ private Q_SLOTS:
             "synaptic\tii \t\tlibc6\t\t\n"
             // removed, its files gone: not a part of anything
             "old-tool\trc \t\t\t\t\n"
-            "raye-gaming\tii \t\tgamemode\t\t\n";
-        const QSet<QString> own = rayesOwnPackages(dpkg);
-        for (const char *name : {"raye-desktop", "raye-system", "raye-gaming", "systemsettings", "kdeconnect",
+            "slate-gaming\tii \t\tgamemode\t\t\n";
+        const QSet<QString> own = slatesOwnPackages(dpkg);
+        for (const char *name : {"slate-desktop", "slate-system", "slate-gaming", "systemsettings", "kdeconnect",
                                  "kwalletmanager", "firefox", "libkf6kcmutils6", "libc6", "dpkg"})
             QVERIFY2(own.contains(QLatin1String(name)), name);
         // what a person put there, and a dependency nobody installed
@@ -622,7 +622,7 @@ private Q_SLOTS:
         QVERIFY(!own.contains(QStringLiteral("old-tool")));
         QVERIFY(!own.contains(QStringLiteral("gsconnect")));
         QVERIFY(!own.contains(QStringLiteral("gamemode")));
-        QVERIFY(rayesOwnPackages("").isEmpty());
+        QVERIFY(slatesOwnPackages("").isEmpty());
     }
 
     void identityLaunchersHidden()
@@ -630,8 +630,8 @@ private Q_SLOTS:
         const QByteArray json = R"({"apps": {
             "org.kde.kate.desktop": {"name": {"en": "Text Editor", "fr": "x"}},
             "org.kde.kwalletmanager.desktop": {"hidden": true},
-            "systemsettings.desktop": {"replaced_by": "org.raye.settings.desktop"},
-            "org.kde.kclock.desktop": {"name": {"en": "Clock"}, "replaced_by": "org.raye.clock.desktop"}}})";
+            "systemsettings.desktop": {"replaced_by": "org.slate.settings.desktop"},
+            "org.kde.kclock.desktop": {"name": {"en": "Clock"}, "replaced_by": "org.slate.clock.desktop"}}})";
         const QSet<QString> hidden = identityHiddenLaunchers(json);
         QCOMPARE(hidden, (QSet<QString>{QStringLiteral("org.kde.kwalletmanager.desktop"), QStringLiteral("systemsettings.desktop"),
                                         QStringLiteral("org.kde.kclock.desktop")}));
@@ -641,21 +641,21 @@ private Q_SLOTS:
     void launcherPackagesFromDpkg()
     {
         const QByteArray out =
-            "diversion by raye-desktop from: /usr/share/applications/org.kde.kdeconnect.app.desktop\n"
-            "diversion by raye-desktop to: /usr/share/applications/org.kde.kdeconnect.app.desktop.ubuntu\n"
-            "raye-desktop: /usr/share/applications/org.kde.kdeconnect.app.desktop\n"
+            "diversion by slate-desktop from: /usr/share/applications/org.kde.kdeconnect.app.desktop\n"
+            "diversion by slate-desktop to: /usr/share/applications/org.kde.kdeconnect.app.desktop.ubuntu\n"
+            "slate-desktop: /usr/share/applications/org.kde.kdeconnect.app.desktop\n"
             "firefox: /usr/share/applications/firefox.desktop\n"
             "vlc, vlc-bin: /usr/share/applications/vlc.desktop\n";
         const QHash<QString, QString> found = parseLauncherPackages(out);
         QCOMPARE(found.value(QStringLiteral("firefox")), QStringLiteral("firefox"));
         QCOMPARE(found.value(QStringLiteral("vlc")), QStringLiteral("vlc"));
-        QCOMPARE(found.value(QStringLiteral("org.kde.kdeconnect.app")), QStringLiteral("raye-desktop"));
+        QCOMPARE(found.value(QStringLiteral("org.kde.kdeconnect.app")), QStringLiteral("slate-desktop"));
         QCOMPARE(found.size(), 3);
     }
 
     // the owner's Library on a Beta 1 PC: Synaptic, KDE's System Settings,
     // KDE Connect and its helpers, KWalletManager next to his apps
-    void libraryLeavesRayeOut()
+    void libraryLeavesSlateOut()
     {
         App discord = listed(QStringLiteral("com.discordapp.Discord"), QStringLiteral("Discord"));
         App synaptic = listed(QStringLiteral("synaptic"), QStringLiteral("Synaptic Package Manager"));
@@ -691,11 +691,11 @@ private Q_SLOTS:
         vlc.ref = QStringLiteral("vlc");
         vlc.desktopId = QStringLiteral("vlc.desktop");
         // a Flathub listing whose app the system has: Firefox comes with
-        // Raye, GIMP was installed from the archive by hand
+        // Slate, GIMP was installed from the archive by hand
         App firefox = listed(QStringLiteral("org.mozilla.firefox"), QStringLiteral("Firefox"));
         App gimp = listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"));
         App extra = listed(QStringLiteral("com.teamviewer.TeamViewer"), QStringLiteral("TeamViewer"));
-        extra.source = QStringLiteral("raye");
+        extra.source = QStringLiteral("slate");
         extra.ref = QStringLiteral("teamviewer");
         App windows = listed(QStringLiteral("windows.winrar"), QStringLiteral("WinRAR"));
         windows.source = QStringLiteral("windows");
@@ -705,7 +705,7 @@ private Q_SLOTS:
         catalog.setApps({discord, synaptic, settings, connect, wallet, helper, vlc, firefox, gimp, extra, windows});
         SystemPart part;
         part.packages = {QStringLiteral("systemsettings"), QStringLiteral("kdeconnect"), QStringLiteral("firefox"),
-                         QStringLiteral("raye-desktop")};
+                         QStringLiteral("slate-desktop")};
         part.hiddenLaunchers = {QStringLiteral("org.kde.kwalletmanager.desktop")};
         part.launcherPackages = {{QStringLiteral("firefox"), QStringLiteral("firefox")}, {QStringLiteral("gimp"), QStringLiteral("gimp")}};
         catalog.setSystemPart(part);
@@ -726,7 +726,7 @@ private Q_SLOTS:
         QVERIFY(!catalog.inLibrary(firefox.ref));
         QVERIFY(catalog.inLibrary(gimp.ref));
 
-        // the part read again: a package Raye no longer pulls in is the person's
+        // the part read again: a package Slate no longer pulls in is the person's
         part.packages.remove(QStringLiteral("kdeconnect"));
         catalog.setSystemPart(part);
         QTRY_VERIFY(names(lib).contains(QStringLiteral("KDE Connect")));
@@ -816,7 +816,7 @@ private Q_SLOTS:
 
     void feedCacheMissingOrGarbled()
     {
-        const Feeds none = loadFeeds(QStringLiteral("/nonexistent/raye-store/feeds"));
+        const Feeds none = loadFeeds(QStringLiteral("/nonexistent/slate-store/feeds"));
         QVERIFY(none.apps.isEmpty());
         QVERIFY(none.ratings.isEmpty());
         QVERIFY(none.pickOfTheDay.isEmpty());
@@ -1200,11 +1200,11 @@ private Q_SLOTS:
         QVERIFY(!s.shown());
     }
 
-    // raye-storerc: the update timer reads it with kreadconfig6
+    // slate-storerc: the update timer reads it with kreadconfig6
     void settingsFile()
     {
         QTemporaryDir config;
-        const QString path = config.filePath(QStringLiteral("raye-storerc"));
+        const QString path = config.filePath(QStringLiteral("slate-storerc"));
         {
             StoreSettings settings(path);
             QVERIFY(settings.autoUpdate());
@@ -1244,20 +1244,20 @@ private Q_SLOTS:
         QVERIFY(Installer::command(QStringLiteral("explode"), QStringLiteral("apt"), QStringLiteral("x")).isEmpty());
     }
 
-    // apps Raye offers itself (not on Flathub), from extras.json
+    // apps Slate offers itself (not on Flathub), from extras.json
     void extrasCatalog()
     {
         // plain string literals: moc does not read raw strings well
         const QByteArray json =
             "{\"apps\":["
-            "{\"id\":\"ai.storyteller.artcraft-launcher\",\"name\":\"ArtCraft\",\"summary\":\"Creative apps\",\"package\":\"artcraft-launcher\",\"url\":\"https://example.org/a.deb\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\",\"icon\":\"/usr/share/raye-store/icons/a.png\",\"categories\":[\"Graphics\"],\"preview\":true},"
+            "{\"id\":\"ai.storyteller.artcraft-launcher\",\"name\":\"ArtCraft\",\"summary\":\"Creative apps\",\"package\":\"artcraft-launcher\",\"url\":\"https://example.org/a.deb\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\",\"icon\":\"/usr/share/slate-store/icons/a.png\",\"categories\":[\"Graphics\"],\"preview\":true},"
             "{\"id\":\"bad.http\",\"name\":\"Plain\",\"package\":\"p\",\"url\":\"http://example.org/p.deb\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"},"
             "{\"id\":\"bad.hash\",\"name\":\"NoHash\",\"package\":\"q\",\"url\":\"https://example.org/q.deb\",\"sha256\":\"1234\"},"
             "{\"id\":\"bad.package\",\"name\":\"Odd\",\"package\":\"rm -rf\",\"url\":\"https://example.org/r.deb\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"}"
             "]}";
         const QList<App> apps = parseExtras(json);
         QCOMPARE(apps.size(), 1);
-        QCOMPARE(apps.first().source, QStringLiteral("raye"));
+        QCOMPARE(apps.first().source, QStringLiteral("slate"));
         QCOMPARE(apps.first().ref, QStringLiteral("artcraft-launcher"));
         QVERIFY(apps.first().preview);
         QCOMPARE(apps.first().categories, QStringList{QStringLiteral("Graphics")});
@@ -1265,21 +1265,21 @@ private Q_SLOTS:
     }
 
     // an entry can say things in both languages; plain text is for both
-    // a package of Raye's own repo (Raye Community), installed by apt, and
+    // a package of Slate's own repo (Slate Community), installed by apt, and
     // pinned first in the Home banner when "featured"
-    void extrasFromRayeRepo()
+    void extrasFromSlateRepo()
     {
         const QByteArray json =
             "{\"apps\":["
-            "{\"id\":\"com.rayelinux.Community\",\"name\":\"Raye Community\",\"summary\":\"Chat\",\"apt\":\"raye-community\",\"featured\":true},"
+            "{\"id\":\"com.slateos.Community\",\"name\":\"Slate Community\",\"summary\":\"Chat\",\"apt\":\"slate-community\",\"featured\":true},"
             "{\"id\":\"org.example.Bad\",\"name\":\"Bad\",\"summary\":\"x\",\"apt\":\"Bad Name;rm\",\"featured\":true},"
             "{\"id\":\"org.example.Plain\",\"name\":\"Plain\",\"summary\":\"x\",\"apt\":\"plain-app\"}"
             "]}";
         const QList<App> apps = parseExtras(json);
         QCOMPARE(apps.size(), 2);
         QCOMPARE(apps.at(0).source, QStringLiteral("apt"));
-        QCOMPARE(apps.at(0).ref, QStringLiteral("raye-community"));
-        QCOMPARE(parseFeatured(json), QStringList{QStringLiteral("com.rayelinux.Community")});
+        QCOMPARE(apps.at(0).ref, QStringLiteral("slate-community"));
+        QCOMPARE(parseFeatured(json), QStringList{QStringLiteral("com.slateos.Community")});
         QVERIFY(parseFeatured("not json").isEmpty());
     }
 
@@ -1306,11 +1306,11 @@ private Q_SLOTS:
 
     void extraCommands()
     {
-        QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("raye"), QStringLiteral("artcraft-launcher")),
-                 (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra"), QStringLiteral("install"),
+        QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("slate"), QStringLiteral("artcraft-launcher")),
+                 (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra"), QStringLiteral("install"),
                               QStringLiteral("artcraft-launcher")}));
-        QCOMPARE(Installer::command(QStringLiteral("remove"), QStringLiteral("raye"), QStringLiteral("artcraft-launcher")),
-                 (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra"), QStringLiteral("remove"),
+        QCOMPARE(Installer::command(QStringLiteral("remove"), QStringLiteral("slate"), QStringLiteral("artcraft-launcher")),
+                 (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra"), QStringLiteral("remove"),
                               QStringLiteral("artcraft-launcher")}));
     }
 };

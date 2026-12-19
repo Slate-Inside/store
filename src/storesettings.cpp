@@ -17,14 +17,14 @@ const QString systemPackagesKey = QStringLiteral("Search/ShowSystemPackages");
 }
 
 StoreSettings::StoreSettings(QObject *parent)
-    : StoreSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/raye-storerc"), parent)
+    : StoreSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/slate-storerc"), parent)
 {
 }
 
 StoreSettings::StoreSettings(const QString &path, QObject *parent)
     : QObject(parent)
     , m_file(path, QSettings::IniFormat)
-    , m_helper({QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra")})
+    , m_helper({QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra")})
 {
 }
 
@@ -33,7 +33,7 @@ bool StoreSettings::autoUpdate() const { return m_file.value(autoUpdateKey, true
 void StoreSettings::setAutoUpdate(bool on) { set(autoUpdateKey, on); }
 QString StoreSettings::lastRun() const
 {
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/raye-store/autoupdate.json"));
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/slate-store/autoupdate.json"));
     if (!file.open(QIODevice::ReadOnly))
         return {};
     const QJsonObject run = QJsonDocument::fromJson(file.read(1 << 20)).object();
@@ -80,9 +80,9 @@ void StoreSettings::cleanDownloads()
     runHelper(QStringLiteral("clean"), QStringLiteral("cleaning"), QStringLiteral("cleaned"), QStringLiteral("cleanFailed"));
 }
 
-void StoreSettings::openRayeUpdate()
+void StoreSettings::openSlateUpdate()
 {
-    QProcess::startDetached(QStringLiteral("raye-settings"), {QStringLiteral("update")});
+    QProcess::startDetached(QStringLiteral("slate-settings"), {QStringLiteral("update")});
 }
 
 void StoreSettings::runHelper(const QString &verb, const QString &busy, const QString &done, const QString &failed)

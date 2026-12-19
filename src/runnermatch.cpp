@@ -195,11 +195,11 @@ QStringList defaultSourceRoots()
         QStringLiteral("/usr/share/applications"),
         QStringLiteral("/var/lib/flatpak/exports/share/applications"),
         QDir::homePath() + QStringLiteral("/.local/share/applications"),
-        // popularity, ratings and picks; Raye's own entries
-        QStringLiteral("/var/cache/raye-store/feeds"),
-        QStringLiteral("/usr/share/raye-store/extras.json"),
-        QStringLiteral("/usr/share/raye-store/windows-alternatives.json"),
-        QStringLiteral("/usr/share/raye-store/curation.json"),
-        QStringLiteral("/usr/share/raye-store/apt-rank.tsv"),
+        // popularity, ratings and picks; Slate's own entries
+        QStringLiteral("/var/cache/slate-store/feeds"),
+        QStringLiteral("/usr/share/slate-store/extras.json"),
+        QStringLiteral("/usr/share/slate-store/windows-alternatives.json"),
+        QStringLiteral("/usr/share/slate-store/curation.json"),
+        QStringLiteral("/usr/share/slate-store/apt-rank.tsv"),
     };
 }

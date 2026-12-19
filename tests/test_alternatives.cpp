@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Windows programs with no version for Raye, and the apps that do their
+// Windows programs with no version for Slate, and the apps that do their
 // job here: found by the Windows name, said on the app's page, and a row
 // of first picks.
 #include "alternatives.h"
@@ -80,9 +80,9 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write(kJson);
         f.close();
-        qputenv("RAYE_STORE_ALTERNATIVES", f.fileName().toUtf8());
+        qputenv("SLATE_STORE_ALTERNATIVES", f.fileName().toUtf8());
         QCOMPARE(catalog.fromWindows(), QStringList{QStringLiteral("org.gimp.gimp.desktop")});
-        qunsetenv("RAYE_STORE_ALTERNATIVES");
+        qunsetenv("SLATE_STORE_ALTERNATIVES");
     }
 
     void searchFindsTheWindowsName()
@@ -118,13 +118,13 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write(kJson);
         f.close();
-        qputenv("RAYE_STORE_ALTERNATIVES", path.toUtf8());
+        qputenv("SLATE_STORE_ALTERNATIVES", path.toUtf8());
         Catalog catalog;
         catalog.setApps({app(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP")),
                          app(QStringLiteral("org.kde.krita"), QStringLiteral("Krita")),
                          app(QStringLiteral("org.libreoffice.LibreOffice"), QStringLiteral("LibreOffice"), false)});
         QCOMPARE(catalog.fromWindows(), (QStringList{QStringLiteral("org.gimp.GIMP"), QStringLiteral("org.kde.krita")}));
-        qunsetenv("RAYE_STORE_ALTERNATIVES");
+        qunsetenv("SLATE_STORE_ALTERNATIVES");
     }
 
     void replacesInTheModelAndCache()

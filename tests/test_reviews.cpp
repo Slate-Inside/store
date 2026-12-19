@@ -102,7 +102,7 @@ QByteArray review(qint64 id, const QString &locale, const QString &summary, int 
                   {QStringLiteral("user_hash"), hash}, {QStringLiteral("user_skey"), QStringLiteral("k%1").arg(id).leftJustified(40, QLatin1Char('0'))},
                   {QStringLiteral("karma_up"), 3}, {QStringLiteral("karma_down"), 1}, {QStringLiteral("score"), 50},
                   {QStringLiteral("date_created"), 1767225600.0}, {QStringLiteral("version"), QStringLiteral("2.0")},
-                  {QStringLiteral("distro"), QStringLiteral("Raye Linux")}};
+                  {QStringLiteral("distro"), QStringLiteral("SlateOS")}};
     o.insert(QStringLiteral("user_display"), author.isEmpty() ? QJsonValue(QJsonValue::Null) : QJsonValue(author));
     return QJsonDocument(o).toJson(QJsonDocument::Compact);
 }
@@ -118,7 +118,7 @@ Reviews *reviews(const FakeOdrs &server, const QString &cache, QObject *parent)
     r->setProperty("apiUrl", server.url());
     r->setProperty("cacheDir", cache);
     r->setProperty("locale", QStringLiteral("fr_FR"));
-    r->setProperty("distro", QStringLiteral("Raye Linux"));
+    r->setProperty("distro", QStringLiteral("SlateOS"));
     r->setProperty("userHash", Me);
     r->setProperty("version", QStringLiteral("2.1"));
     return r;
@@ -138,7 +138,7 @@ class TestReviews : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-store");
+        KLocalizedString::setApplicationDomain("slate-store");
         KLocalizedString::setLanguages({QStringLiteral("en_US")});
     }
 
@@ -155,7 +155,7 @@ private Q_SLOTS:
 
     void test_os_name()
     {
-        QCOMPARE(Odrs::osName("ID=raye\nNAME=\"Raye Linux\"\nVERSION=\"1.0 Beta\"\n"), QStringLiteral("Raye Linux"));
+        QCOMPARE(Odrs::osName("ID=slate\nNAME=\"SlateOS\"\nVERSION=\"1.0 Beta\"\n"), QStringLiteral("SlateOS"));
         QCOMPARE(Odrs::osName("NAME=Plain\n"), QStringLiteral("Plain"));
         QVERIFY(Odrs::osName("ID=x\n").isEmpty());
     }
@@ -229,13 +229,13 @@ private Q_SLOTS:
 
     void test_submit_query()
     {
-        const QJsonObject q = Odrs::submitQuery(QStringLiteral("org.example.App"), QStringLiteral("fr_FR"), QStringLiteral("Raye Linux"),
+        const QJsonObject q = Odrs::submitQuery(QStringLiteral("org.example.App"), QStringLiteral("fr_FR"), QStringLiteral("SlateOS"),
                                                 QStringLiteral("2.1"), Me, 4, QStringLiteral("  Nice  "), QStringLiteral(" Good. "), QString());
         QCOMPARE(q.value(QStringLiteral("rating")).toInt(), 80);
         QCOMPARE(q.value(QStringLiteral("summary")).toString(), QStringLiteral("Nice"));
         QCOMPARE(q.value(QStringLiteral("description")).toString(), QStringLiteral("Good."));
         QCOMPARE(q.value(QStringLiteral("user_hash")).toString(), Me);
-        QCOMPARE(q.value(QStringLiteral("distro")).toString(), QStringLiteral("Raye Linux"));
+        QCOMPARE(q.value(QStringLiteral("distro")).toString(), QStringLiteral("SlateOS"));
         QCOMPARE(q.value(QStringLiteral("locale")).toString(), QStringLiteral("fr_FR"));
         // no name: a word the server stores as none
         QCOMPARE(q.value(QStringLiteral("user_display")).toString(), QStringLiteral("Unknown"));
@@ -290,7 +290,7 @@ private Q_SLOTS:
         QCOMPARE(q.value(QStringLiteral("app_id")).toString(), QStringLiteral("org.example.App"));
         QCOMPARE(q.value(QStringLiteral("user_hash")).toString(), Me);
         QCOMPARE(q.value(QStringLiteral("version")).toString(), QStringLiteral("2.1"));
-        QCOMPARE(q.value(QStringLiteral("distro")).toString(), QStringLiteral("Raye Linux"));
+        QCOMPARE(q.value(QStringLiteral("distro")).toString(), QStringLiteral("SlateOS"));
         QVERIFY(q.value(QStringLiteral("limit")).toInt() > 0);
         QCOMPARE(q.value(QStringLiteral("compat_ids")).toArray().first().toString(), QStringLiteral("org.example.App.desktop"));
 

@@ -121,7 +121,7 @@ int removeFolders(const QStringList &folders)
         if (QDir(path).removeRecursively())
             ++removed;
         else
-            qWarning("raye-store: could not remove %s", qPrintable(path));
+            qWarning("slate-store: could not remove %s", qPrintable(path));
     }
     return removed;
 }

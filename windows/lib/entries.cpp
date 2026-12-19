@@ -14,15 +14,15 @@
 #include <QSet>
 #include <QStandardPaths>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 namespace {
 
 constexpr int kIconSizes[] = {256, 64, 48, 32};
 constexpr int kMaxLinks = 500;
 constexpr qint64 kMaxDesktopFile = 64 * 1024;
-const QString kState = QStringLiteral("/.raye-entries.json");
-const QString kFallbackIcon = QStringLiteral("raye-windows-program");
+const QString kState = QStringLiteral("/.slate-entries.json");
+const QString kFallbackIcon = QStringLiteral("slate-windows-program");
 
 QString slugify(const QString &text)
 {
@@ -139,17 +139,17 @@ bool unredirectedDirectory(const QString &path)
     return directory.isDir() && directory.canonicalFilePath() == directory.absoluteFilePath();
 }
 
-// our files in a folder: raye-win-<slug>-*.desktop that say so inside
+// our files in a folder: slate-win-<slug>-*.desktop that say so inside
 QStringList ownFiles(const QString &dir, const QString &slug)
 {
     QStringList out;
     if (dir.isEmpty())
         return out;
-    const QString prefix = QStringLiteral("raye-win-") + slug + QLatin1Char('-');
+    const QString prefix = QStringLiteral("slate-win-") + slug + QLatin1Char('-');
     const QStringList names = QDir(dir).entryList({prefix + QStringLiteral("*.desktop")}, QDir::Files | QDir::Hidden, QDir::Name);
     for (const QString &n : names) {
         const QString path = dir + QLatin1Char('/') + n;
-        if (!QFileInfo(path).isSymLink() && readDesktopFile(path).value(QStringLiteral("X-Raye-Windows-Space")) == slug)
+        if (!QFileInfo(path).isSymLink() && readDesktopFile(path).value(QStringLiteral("X-Slate-Windows-Space")) == slug)
             out.append(path);
     }
     return out;
@@ -267,7 +267,7 @@ EntryPaths defaultEntryPaths()
     p.applications = data + QStringLiteral("/applications");
     p.icons = data + QStringLiteral("/icons/hicolor");
     p.desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-    p.cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/raye-windows");
+    p.cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/slate-windows");
     return p;
 }
 
@@ -369,7 +369,7 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths)
 
         QString id = idForTarget.value(sameKey);
         if (id.isEmpty()) {
-            const QString base = QStringLiteral("raye-win-%1-%2").arg(space.slug, slugify(name));
+            const QString base = QStringLiteral("slate-win-%1-%2").arg(space.slug, slugify(name));
             id = base;
             for (int n = 2; usedIds.contains(id); ++n)
                 id = base + QLatin1Char('-') + QString::number(n);
@@ -411,9 +411,9 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths)
         const QString folder = programs >= 0 ? link.rel.mid(programs + 10) : QString();
         content += QStringLiteral("Categories=") + guessCategories(folder.section(QLatin1Char('/'), 0, -2) + QLatin1Char(' ') + name)
             + QLatin1Char('\n');
-        content += QStringLiteral("X-Raye-Windows-Space=") + space.slug + QLatin1Char('\n');
-        content += QStringLiteral("X-Raye-Windows-Target=") + escapeValue(target) + QLatin1Char('\n');
-        content += QStringLiteral("X-Raye-Windows-Link=") + escapeValue(link.rel) + QLatin1Char('\n');
+        content += QStringLiteral("X-Slate-Windows-Space=") + space.slug + QLatin1Char('\n');
+        content += QStringLiteral("X-Slate-Windows-Target=") + escapeValue(target) + QLatin1Char('\n');
+        content += QStringLiteral("X-Slate-Windows-Link=") + escapeValue(link.rel) + QLatin1Char('\n');
 
         Entry entry;
         entry.id = id;
@@ -454,7 +454,7 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths)
         result.removed.append(e);
     }
     for (const QString &file : ownFiles(paths.desktop, space.slug)) {
-        const QString link = readDesktopFile(file).value(QStringLiteral("X-Raye-Windows-Link"));
+        const QString link = readDesktopFile(file).value(QStringLiteral("X-Slate-Windows-Link"));
         if (madeNow.contains(link) && wantedDesktop.contains(file))
             continue;
         const QString id = QFileInfo(file).completeBaseName();
@@ -483,8 +483,8 @@ QList<Entry> spaceEntries(const QString &slug, const EntryPaths &paths)
         Entry e;
         e.id = QFileInfo(file).completeBaseName();
         e.name = keys.value(QStringLiteral("Name"));
-        e.target = keys.value(QStringLiteral("X-Raye-Windows-Target"));
-        e.link = keys.value(QStringLiteral("X-Raye-Windows-Link"));
+        e.target = keys.value(QStringLiteral("X-Slate-Windows-Target"));
+        e.link = keys.value(QStringLiteral("X-Slate-Windows-Link"));
         e.desktopFile = file;
         e.icon = entryIconPath(e.id, paths);
         out.append(e);
@@ -494,14 +494,14 @@ QList<Entry> spaceEntries(const QString &slug, const EntryPaths &paths)
 
 QString runnerAppId(const QString &slug)
 {
-    // what raye-run-windows names a space for the share picker: anything
+    // what slate-run-windows names a space for the share picker: anything
     // but a-z and 0-9 becomes "_", and a part cannot start with a digit
     QString id;
     for (const QChar c : slug)
         id += (c >= QLatin1Char('a') && c <= QLatin1Char('z')) || c.isDigit() ? c : QLatin1Char('_');
     if (!id.isEmpty() && id.at(0).isDigit())
         id.prepend(QLatin1Char('_'));
-    return QStringLiteral("org.raye.windows.") + id;
+    return QStringLiteral("org.slate.windows.") + id;
 }
 
 bool removeSpaceEntries(const QString &slug, const EntryPaths &paths)
@@ -786,4 +786,4 @@ QString programName(const PeVersion &version, const QString &fileName)
     return nameFromFileName(fileName);
 }
 
-} // namespace RayeWindows
+} // namespace SlateWindows

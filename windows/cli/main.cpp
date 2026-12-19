@@ -1,14 +1,14 @@
-// raye-windows: the Windows programs in the user's spaces, for the runner,
+// slate-windows: the Windows programs in the user's spaces, for the runner,
 // Settings and the Start menu.
 //
-//   raye-windows scan <space> [--json]       Start menu entries after an installer
-//   raye-windows list [<space>] [--json]     every installed program
-//   raye-windows remove-space <space>       remove a dedicated space
-//   raye-windows uninstall <space> <key>     remove one, with the Removing window
-//   raye-windows info <file.exe> [--icon-size N]
+//   slate-windows scan <space> [--json]       Start menu entries after an installer
+//   slate-windows list [<space>] [--json]     every installed program
+//   slate-windows remove-space <space>       remove a dedicated space
+//   slate-windows uninstall <space> <key>     remove one, with the Removing window
+//   slate-windows info <file.exe> [--icon-size N]
 //                                            name, publisher, icon (JSON)
 //
-// RAYE_WINDOWS_SPACES overrides the scan/list root. RAYE_RUN_WINDOWS
+// SLATE_WINDOWS_SPACES overrides the scan/list root. SLATE_RUN_WINDOWS
 // overrides the runner in tests.
 #include "entries.h"
 #include "pe.h"
@@ -30,7 +30,7 @@
 
 #include <cstdio>
 
-using namespace RayeWindows;
+using namespace SlateWindows;
 
 namespace {
 
@@ -43,7 +43,7 @@ void out(const QString &text)
 
 void err(const QString &text)
 {
-    QTextStream(stderr) << "raye-windows: " << text << '\n';
+    QTextStream(stderr) << "slate-windows: " << text << '\n';
 }
 
 void printJson(const QJsonValue &v)
@@ -54,7 +54,7 @@ void printJson(const QJsonValue &v)
 
 int usage()
 {
-    err(QStringLiteral("usage: raye-windows scan <space> [--json] | list [<space>] [--json] | "
+    err(QStringLiteral("usage: slate-windows scan <space> [--json] | list [<space>] [--json] | "
                        "remove-space <space> | uninstall <space> <key> [--json] | info <file> [--icon-size N]"));
     return Usage;
 }
@@ -146,7 +146,7 @@ void removed(const QString &root)
         change.write("windows\n");
         change.commit();
     }
-    const QString programs = QStandardPaths::findExecutable(QStringLiteral("raye-windows-programs"));
+    const QString programs = QStandardPaths::findExecutable(QStringLiteral("slate-windows-programs"));
     if (!programs.isEmpty())
         QProcess::execute(programs, {});
 }
@@ -259,7 +259,7 @@ int info(const EntryPaths &paths, const QString &file, int iconSize)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("raye-windows"));
+    QCoreApplication::setApplicationName(QStringLiteral("slate-windows"));
     QStringList args = app.arguments().mid(1);
     const bool json = args.removeAll(QStringLiteral("--json")) > 0;
     int iconSize = 64;
@@ -274,11 +274,11 @@ int main(int argc, char **argv)
     if (args.isEmpty())
         return usage();
 
-    const QString root = qEnvironmentVariableIsEmpty("RAYE_WINDOWS_SPACES")
-        ? defaultSpacesRoot() : qEnvironmentVariable("RAYE_WINDOWS_SPACES");
+    const QString root = qEnvironmentVariableIsEmpty("SLATE_WINDOWS_SPACES")
+        ? defaultSpacesRoot() : qEnvironmentVariable("SLATE_WINDOWS_SPACES");
     EntryPaths paths = defaultEntryPaths();
-    if (!qEnvironmentVariableIsEmpty("RAYE_RUN_WINDOWS"))
-        paths.runner = qEnvironmentVariable("RAYE_RUN_WINDOWS");
+    if (!qEnvironmentVariableIsEmpty("SLATE_RUN_WINDOWS"))
+        paths.runner = qEnvironmentVariable("SLATE_RUN_WINDOWS");
 
     const QString command = args.takeFirst();
     if (command == QLatin1String("scan") && args.size() == 1)

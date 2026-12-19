@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// raye-store-runner: answers the Start menu's search with apps to get
-// from the Store, "Get Discord…" under "Raye Store" (org.kde.krunner1 on
-// the session bus, name org.raye.store.runner, path /runner). Started by
+// slate-store-runner: answers the Start menu's search with apps to get
+// from the Store, "Get Discord…" under "Slate Store" (org.kde.krunner1 on
+// the session bus, name org.slate.store.runner, path /runner). Started by
 // D-Bus on the first search; quits after two quiet minutes.
 //
 // It keeps only what the search reads (searchEntries), and keeps that on
@@ -44,7 +44,7 @@ constexpr int maxCachedIcons = 48;
 
 QString indexFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/raye-store/search-index");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/slate-store/search-index");
 }
 
 // AppStream gives names in the user's language: another language, another index
@@ -174,7 +174,7 @@ public:
                 return;
             QList<App> entries = searchEntries(catalog->apps());
             if (!writeSearchIndex(indexFile(), stamp, entries))
-                qWarning("raye-store-runner: cannot write %s", qPrintable(indexFile()));
+                qWarning("slate-store-runner: cannot write %s", qPrintable(indexFile()));
             // read back what was written: the strings then live in fresh memory of
             // their own, not scattered over the pages AppStream used, which can then
             // all go back to the system
@@ -224,7 +224,7 @@ public Q_SLOTS:
         const auto known = std::find_if(m_apps.cbegin(), m_apps.cend(), [&matchId](const App &a) { return a.id == matchId; });
         if (known == m_apps.cend())
             return;
-        QProcess::startDetached(QStringLiteral("raye-store"), storeLinkArguments(known->id));
+        QProcess::startDetached(QStringLiteral("slate-store"), storeLinkArguments(known->id));
     }
 
     void Teardown()
@@ -296,8 +296,8 @@ private:
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("raye-store-runner"));
-    KLocalizedString::setApplicationDomain("raye-store");
+    QCoreApplication::setApplicationName(QStringLiteral("slate-store-runner"));
+    KLocalizedString::setApplicationDomain("slate-store");
 
     qDBusRegisterMetaType<RemoteAction>();
     qDBusRegisterMetaType<RemoteActions>();
@@ -308,11 +308,11 @@ int main(int argc, char *argv[])
     Runner runner;
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.registerObject(QStringLiteral("/runner"), &runner, QDBusConnection::ExportAllSlots)) {
-        qCritical("raye-store-runner: cannot put /runner on the session bus");
+        qCritical("slate-store-runner: cannot put /runner on the session bus");
         return 1;
     }
-    if (!bus.registerService(QStringLiteral("org.raye.store.runner"))) {
-        qCritical("raye-store-runner: org.raye.store.runner is taken");
+    if (!bus.registerService(QStringLiteral("org.slate.store.runner"))) {
+        qCritical("slate-store-runner: org.slate.store.runner is taken");
         return 1;
     }
     return app.exec();

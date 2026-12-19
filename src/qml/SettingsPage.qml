@@ -3,7 +3,7 @@
 // the installed packages, what search shows, and which Store this is.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.store
+import org.slate.store
 
 PageScroll {
     id: page
@@ -23,15 +23,15 @@ PageScroll {
         SectionHeader { Layout.fillWidth: true; title: i18nc("@title", "App updates") }
         Choice {
             title: i18n("Update apps automatically")
-            description: storeSettings.lastRun.length ? i18n("Once a day, when this PC is plugged in and idle. Raye Update looks after the system. Last run: %1", storeSettings.lastRun) : i18n("Once a day, when this PC is plugged in and idle. Raye Update looks after the system.")
+            description: storeSettings.lastRun.length ? i18n("Once a day, when this PC is plugged in and idle. Slate Update looks after the system. Last run: %1", storeSettings.lastRun) : i18n("Once a day, when this PC is plugged in and idle. Slate Update looks after the system.")
             checked: storeSettings.autoUpdate
             onToggled: on => storeSettings.autoUpdate = on
         }
         Action {
-            title: i18n("Updates for Raye Linux")
-            description: i18n("Raye Update installs them, with the security fixes and the drivers.")
-            buttonText: i18nc("@action:button", "Open Raye Update")
-            onClicked: storeSettings.openRayeUpdate()
+            title: i18n("Updates for SlateOS")
+            description: i18n("Slate Update installs them, with the security fixes and the drivers.")
+            buttonText: i18nc("@action:button", "Open Slate Update")
+            onClicked: storeSettings.openSlateUpdate()
         }
     }
 
@@ -44,7 +44,7 @@ PageScroll {
             delegate: SourceRow {
                 required property var modelData
                 name: modelData.name
-                detail: modelData.kind === "ubuntu" || modelData.kind === "raye"
+                detail: modelData.kind === "ubuntu" || modelData.kind === "slate"
                         ? modelData.components.join(", ")
                         : modelData.address
                 on: modelData.enabled

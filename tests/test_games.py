@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-store-games: Steam Play on for every game once the Store has
+"""slate-store-games: Steam Play on for every game once the Store has
 installed Steam, and nothing the person chose ever changed."""
 import importlib.machinery
 import importlib.util
@@ -8,9 +8,9 @@ import pathlib
 import tempfile
 import unittest
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-games"
-loader = importlib.machinery.SourceFileLoader("raye_store_games", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_games", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-games"
+loader = importlib.machinery.SourceFileLoader("slate_store_games", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_games", loader)
 rsg = importlib.util.module_from_spec(spec)
 loader.exec_module(rsg)
 

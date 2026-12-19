@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for raye-store-windows, without network or a Windows program."""
+"""Tests for slate-store-windows, without network or a Windows program."""
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -13,9 +13,9 @@ import unittest
 import urllib.request
 import zipfile
 
-HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-windows"
-loader = importlib.machinery.SourceFileLoader("raye_store_windows", str(HELPER))
-spec = importlib.util.spec_from_loader("raye_store_windows", loader)
+HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "slate-store-windows"
+loader = importlib.machinery.SourceFileLoader("slate_store_windows", str(HELPER))
+spec = importlib.util.spec_from_loader("slate_store_windows", loader)
 rsw = importlib.util.module_from_spec(spec)
 loader.exec_module(rsw)
 
@@ -63,7 +63,7 @@ def zipped(members, inner="Install_tool_1_0.exe", payload=PAYLOAD):
 
 
 class Runner:
-    """Stands in for the runner and raye-windows: records what was run,
+    """Stands in for the runner and slate-windows: records what was run,
     and has the space hold a program once the setup ran."""
 
     def __init__(self, installs=True, rc=0, prepare_rc=0, writes=None, sizes=(1000,)):
@@ -233,14 +233,14 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertEqual(setup[0], rsw.RUNNER)
         self.assertEqual(setup[2:], ["--args", "/S"])
         # what is left once it ends is stopped, so the registry is written
-        self.assertEqual(run.env.get("RAYE_WINDOWS_SETTLE_END"), "stop")
-        self.assertLessEqual(int(run.env["RAYE_WINDOWS_SETTLE"]), 5)
+        self.assertEqual(run.env.get("SLATE_WINDOWS_SETTLE_END"), "stop")
+        self.assertLessEqual(int(run.env["SLATE_WINDOWS_SETTLE"]), 5)
         self.assertIn("phase installing", lines)
         self.assertNotIn("phase setup", lines)
         self.assertEqual(lines[-1], "progress 100")
 
     def inspector(self, answer):
-        """A raye-windows-inspect that prints this JSON."""
+        """A slate-windows-inspect that prints this JSON."""
         path = os.path.join(self.tmp.name, "inspect")
         with open(path, "w") as f:
             f.write("#!/bin/sh\ncat <<'END'\n%s\nEND\n" % answer)
@@ -258,7 +258,7 @@ class TestWindowsHelper(unittest.TestCase):
             rsw.say, rsw.INSPECT = old, oldi
         return run, lines
 
-    # a setup the list gives no switches for: raye-windows-inspect reads
+    # a setup the list gives no switches for: slate-windows-inspect reads
     # which installer made it (NSIS, Inno...) and the switches it takes
     def test_setup_without_listed_switches_takes_the_ones_inspect_reads(self):
         run, lines = self.install_with_inspector('{"kind": "installer", "installer": "nsis", "quiet": ["/S"]}')
@@ -287,7 +287,7 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertEqual(len(run.calls[0]), 2)
         self.assertIn("phase setup", lines)
         # a program a setup starts at the end is not stopped
-        self.assertNotIn("RAYE_WINDOWS_SETTLE_END", run.env)
+        self.assertNotIn("SLATE_WINDOWS_SETTLE_END", run.env)
 
     def test_odd_switches_or_folders_are_refused(self):
         path = os.path.join(self.tmp.name, "w.json")
@@ -347,7 +347,7 @@ class TestWindowsHelper(unittest.TestCase):
     def entry(self, name, target):
         desktop = pathlib.Path(self.tmp.name, "apps", name + ".desktop")
         desktop.parent.mkdir(parents=True, exist_ok=True)
-        desktop.write_text("[Desktop Entry]\nIcon=%s\nExec=raye-run-windows --space s --run "
+        desktop.write_text("[Desktop Entry]\nIcon=%s\nExec=slate-run-windows --space s --run "
                            "\"C:\\\\Program Files\\\\7-Zip\\\\%s\"\n" % (name, target))
         return str(desktop)
 
@@ -356,16 +356,16 @@ class TestWindowsHelper(unittest.TestCase):
         picture = pathlib.Path(self.tmp.name, "7-zip.png")
         self.png(picture, 128)
         for size in (48, 32):
-            self.png(icons / ("%dx%d" % (size, size)) / "apps" / "raye-win-7-zip-fm.png", size)
-            self.png(icons / ("%dx%d" % (size, size)) / "apps" / "raye-win-7-zip-help.png", size)
-        found = [{"desktopFiles": [self.entry("raye-win-7-zip-fm", "7zFM.exe"),
-                                   self.entry("raye-win-7-zip-help", "7-zip.chm")]}]
+            self.png(icons / ("%dx%d" % (size, size)) / "apps" / "slate-win-7-zip-fm.png", size)
+            self.png(icons / ("%dx%d" % (size, size)) / "apps" / "slate-win-7-zip-help.png", size)
+        found = [{"desktopFiles": [self.entry("slate-win-7-zip-fm", "7zFM.exe"),
+                                   self.entry("slate-win-7-zip-help", "7-zip.chm")]}]
         program = {"main": "7zFM.exe", "icon": str(picture)}
         placed = rsw.sharpen_icons(program, found, icons=str(icons))
-        self.assertEqual(placed, [str(icons / "128x128" / "apps" / "raye-win-7-zip-fm.png")])
+        self.assertEqual(placed, [str(icons / "128x128" / "apps" / "slate-win-7-zip-fm.png")])
         self.assertEqual(rsw.png_size(placed[0]), 128)
         # a program whose own icons are big enough keeps them
-        self.png(icons / "256x256" / "apps" / "raye-win-7-zip-help.png", 256)
+        self.png(icons / "256x256" / "apps" / "slate-win-7-zip-help.png", 256)
         program["main"] = "7-zip.chm"
         self.assertEqual(rsw.sharpen_icons(program, found, icons=str(icons)), [])
         # without a main program named, nothing is touched
@@ -595,7 +595,7 @@ class Sweep(unittest.TestCase):
     def test_install_sweeps_first_and_hands_the_lock_to_the_setup(self):
         from unittest import mock
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"XDG_CACHE_HOME": tmp}):
-            cache = pathlib.Path(tmp) / "raye-store" / "windows"
+            cache = pathlib.Path(tmp) / "slate-store" / "windows"
             cache.mkdir(parents=True)
             (cache / "tmpold").mkdir()
             seen = {}

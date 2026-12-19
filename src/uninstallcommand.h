@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// raye-store --uninstall <app id|ref>: removes one app with no window and
+// slate-store --uninstall <app id|ref>: removes one app with no window and
 // tells whoever started it how it goes, one JSON object per line. Settings
 // > Apps > Installed apps reads this.
 #pragma once

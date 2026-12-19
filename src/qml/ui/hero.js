@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The big picture on top of Home and Apps: apps most people know, picked
-// by Raye. Never a feed's pick: Flathub's picks of the week can be any
+// by Slate. Never a feed's pick: Flathub's picks of the week can be any
 // app, a password cracker included. Another one leads each day.
 .pragma library
 

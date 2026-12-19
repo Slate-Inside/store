@@ -1,5 +1,5 @@
 {
-    "_comment": "Archive packages the Store installs through raye-store-extra: they need another architecture first, which PackageKit cannot add. Read by the Store (which helper) and by raye-store-extra (what to set up).",
+    "_comment": "Archive packages the Store installs through slate-store-extra: they need another architecture first, which PackageKit cannot add. Read by the Store (which helper) and by slate-store-extra (what to set up).",
     "packages": {
         "steam-installer": {
             "architectures": [

@@ -1,23 +1,23 @@
 {
     "apps": [
         {
-            "id": "com.rayelinux.Community",
-            "name": "Raye Community",
+            "id": "com.slateos.Community",
+            "name": "Slate Community",
             "featured": true,
-            "apt": "raye-community",
+            "apt": "slate-community",
             "summary": {
-                "en": "Chat with other Raye users, with your Raye account",
-                "fr": "Discuter avec les autres utilisateurs de Raye, avec votre compte Raye"
+                "en": "Chat with other Slate users, with your Slate account",
+                "fr": "Discuter avec les autres utilisateurs de Slate, avec votre compte Slate"
             },
             "description": {
-                "en": "<p>Raye Community is where Raye users talk: help, ideas, news from the team and the bugs you find. You sign in with your Raye account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
-                "fr": "<p>Raye Community, c'est là où les utilisateurs de Raye se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Raye, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
+                "en": "<p>Slate Community is where Slate users talk: help, ideas, news from the team and the bugs you find. You sign in with your Slate account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
+                "fr": "<p>Slate Community, c'est là où les utilisateurs de Slate se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Slate, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/raye-community.png",
-            "developer": "Raye Linux",
+            "icon": "/usr/share/slate-store/icons/slate-community.png",
+            "developer": "SlateOS",
             "license": "GPL-3.0-or-later",
-            "homepage": "https://community.rayelinux.com",
-            "desktop": "raye-community.desktop",
+            "homepage": "https://community.slateos.invalid",
+            "desktop": "slate-community.desktop",
             "keywords": [
                 "chat",
                 "community",
@@ -37,7 +37,7 @@
             "name": "ArtCraft",
             "summary": "Open-source creative suite: photos, vector art, video, PDF, layout and more",
             "description": "<p>ArtCraft is a family of free, open-source creative apps written in Rust: PhotoCraft for photo editing, VectorCraft for illustration, FilmCraft for video, LightCraft for raw photos, PdfCraft for PDF files, DesignCraft for page layout, and more.</p><p>This installs the ArtCraft Launcher, which installs and updates each app. Most apps are early versions.</p>",
-            "icon": "/usr/share/raye-store/icons/artcraft-launcher.png",
+            "icon": "/usr/share/slate-store/icons/artcraft-launcher.png",
             "developer": "Storytold",
             "license": "Apache-2.0",
             "package": "artcraft-launcher",
@@ -66,7 +66,7 @@
                 "en": "<p>TeamViewer shows another computer's screen and lets you work on it, or lets someone you trust work on yours. It talks to TeamViewer on Windows, Mac and phones, so family and support desks can reach you the way they always did.</p><p>Free for personal use. Companies need a license. Its setup adds TeamViewer's own source of updates.</p>",
                 "fr": "<p>TeamViewer affiche l'écran d'un autre ordinateur et vous permet d'y travailler, ou permet à une personne de confiance de travailler sur le vôtre. Il communique avec TeamViewer sur Windows, Mac et téléphone : votre famille ou un service d'assistance peut vous joindre comme avant.</p><p>Gratuit pour un usage personnel. Les entreprises ont besoin d'une licence. Son installation ajoute la source de mises à jour de TeamViewer.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/teamviewer.png",
+            "icon": "/usr/share/slate-store/icons/teamviewer.png",
             "developer": "TeamViewer",
             "license": "LicenseRef-proprietary",
             "homepage": "https://www.teamviewer.com/",
@@ -98,7 +98,7 @@
                 "en": "<p>balenaEtcher writes an .iso or .img file to a USB stick or an SD card, then checks the copy. It only lists removable drives, so your own disk stays out of reach.</p><p>Use it the way you used Rufus on Windows, to make a stick that starts another system.</p>",
                 "fr": "<p>balenaEtcher écrit un fichier .iso ou .img sur une clé USB ou une carte SD, puis vérifie la copie. Il ne montre que les supports amovibles : votre propre disque reste hors d'atteinte.</p><p>Servez-vous-en comme de Rufus sur Windows, pour faire une clé qui démarre un autre système.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/balena-etcher.png",
+            "icon": "/usr/share/slate-store/icons/balena-etcher.png",
             "developer": "Balena",
             "license": "Apache-2.0",
             "homepage": "https://etcher.balena.io/",
@@ -131,7 +131,7 @@
                 "en": "<p>Mullvad VPN sends your connection through Mullvad's servers, over WireGuard, so the network you're on and the sites you visit see less of you. You get an account number instead of signing up with an email.</p><p>Mullvad is paid by the month.</p>",
                 "fr": "<p>Mullvad VPN fait passer votre connexion par les serveurs de Mullvad, avec WireGuard : le réseau où vous êtes et les sites que vous visitez en voient moins sur vous. On vous donne un numéro de compte, sans inscription par e-mail.</p><p>Mullvad se paie au mois.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/mullvad-vpn.png",
+            "icon": "/usr/share/slate-store/icons/mullvad-vpn.png",
             "developer": "Mullvad VPN AB",
             "license": "GPL-3.0-only",
             "homepage": "https://mullvad.net/",
@@ -162,7 +162,7 @@
                 "en": "<p>Heroic signs in to your Epic Games, GOG and Amazon Prime Gaming accounts, then downloads, installs and starts your games, Windows games included.</p><p>It keeps your saves in the cloud where the store does, and can add your games to Steam.</p>",
                 "fr": "<p>Heroic se connecte à vos comptes Epic Games, GOG et Amazon Prime Gaming, puis télécharge, installe et lance vos jeux, y compris ceux faits pour Windows.</p><p>Il garde vos sauvegardes dans le nuage quand la boutique le fait, et peut ajouter vos jeux à Steam.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/heroic.png",
+            "icon": "/usr/share/slate-store/icons/heroic.png",
             "developer": "Heroic Games Launcher",
             "license": "GPL-3.0-only",
             "homepage": "https://heroicgameslauncher.com/",
@@ -198,14 +198,14 @@
             "id": "org.quadrahq.Quadra",
             "name": "Quadra",
             "summary": {
-                "en": "Play Roblox on Raye",
-                "fr": "Jouez à Roblox sur Raye"
+                "en": "Play Roblox on Slate",
+                "fr": "Jouez à Roblox sur Slate"
             },
             "description": {
-                "en": "<p>Quadra installs Roblox's own player and runs it through Rosemary, then keeps both up to date. Sign in with your Roblox account and join your games; Raye turns on Game Mode while Roblox runs.</p><p>Quadra is made by its own small team, not by Roblox. Roblox can change its player at any time, so a game may stop starting until Quadra catches up.</p>",
-                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Raye active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>"
+                "en": "<p>Quadra installs Roblox's own player and runs it through Rosemary, then keeps both up to date. Sign in with your Roblox account and join your games; Slate turns on Game Mode while Roblox runs.</p><p>Quadra is made by its own small team, not by Roblox. Roblox can change its player at any time, so a game may stop starting until Quadra catches up.</p>",
+                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Slate active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/quadra.png",
+            "icon": "/usr/share/slate-store/icons/quadra.png",
             "developer": "QuadraHQ",
             "license": "GPL-3.0-only",
             "homepage": "https://github.com/QuadraHQ/Quadra",
@@ -245,7 +245,7 @@
                 "en": "<p>OpenCode is an AI coding agent. Open a project folder, say what you want in plain words, and it reads your code, makes the changes and runs your tests, showing each step so you can keep or undo it.</p><p>It works with the AI service you pick, from paid ones to free models, and with your own account where it has one.</p>",
                 "fr": "<p>OpenCode est un agent de programmation par IA. Ouvrez le dossier d'un projet, dites ce que vous voulez avec vos mots, et il lit votre code, fait les changements et lance vos tests, en montrant chaque étape pour que vous la gardiez ou l'annuliez.</p><p>Il fonctionne avec le service d'IA de votre choix, des services payants aux modèles gratuits, et avec votre propre compte quand vous en avez un.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/opencode.png",
+            "icon": "/usr/share/slate-store/icons/opencode.png",
             "developer": "Anomaly Innovations",
             "license": "MIT",
             "homepage": "https://opencode.ai/",
@@ -278,10 +278,10 @@
                 "fr": "Jouez à Minecraft: Java Edition avec un client réécrit en Rust"
             },
             "description": {
-                "en": "<p>Horizon is a Rust rewrite of the Minecraft: Java Edition 26.3 client. You need a Microsoft account that owns Minecraft: Java Edition. Install the game with the official launcher and play version 26.3 once before using Horizon. Raye turns on Game Mode while you play.</p><p>Horizon is made independently of Mojang and Microsoft and contains no Minecraft code or assets. Fabric and NeoForge mods do not work. You need Vulkan-capable graphics.</p>",
-                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Raye active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>"
+                "en": "<p>Horizon is a Rust rewrite of the Minecraft: Java Edition 26.3 client. You need a Microsoft account that owns Minecraft: Java Edition. Install the game with the official launcher and play version 26.3 once before using Horizon. Slate turns on Game Mode while you play.</p><p>Horizon is made independently of Mojang and Microsoft and contains no Minecraft code or assets. Fabric and NeoForge mods do not work. You need Vulkan-capable graphics.</p>",
+                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Slate active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>"
             },
-            "icon": "/usr/share/raye-store/icons/horizon.png",
+            "icon": "/usr/share/slate-store/icons/horizon.png",
             "developer": "Horizon",
             "license": "LGPL-3.0-or-later",
             "homepage": "https://playhorizon.dev/",

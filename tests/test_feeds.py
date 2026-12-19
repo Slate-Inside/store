@@ -1,4 +1,4 @@
-"""raye-store-feeds against a fake Flathub and ODRS on 127.0.0.1.
+"""slate-store-feeds against a fake Flathub and ODRS on 127.0.0.1.
 
 Run: python3 -I -B tests/test_feeds.py
 """
@@ -20,12 +20,12 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SCRIPT = os.path.join(ROOT, "src", "raye-store-feeds")
+SCRIPT = os.path.join(ROOT, "src", "slate-store-feeds")
 DATA = os.path.join(HERE, "data", "feeds")
 # what the Store's own tests read (written to match src/catalog.cpp)
 STORE_FIXTURES = os.path.join(HERE, "fixtures", "feeds")
 
-loader = importlib.machinery.SourceFileLoader("raye_store_feeds", SCRIPT)
+loader = importlib.machinery.SourceFileLoader("slate_store_feeds", SCRIPT)
 spec = importlib.util.spec_from_loader(loader.name, loader)
 feeds = importlib.util.module_from_spec(spec)
 loader.exec_module(feeds)
@@ -126,7 +126,7 @@ class FeedsTest(unittest.TestCase):
     def setUp(self):
         self.server.broken = {}
         self.server.requests = []
-        self.tmp = tempfile.mkdtemp(prefix="raye-feeds-test-")
+        self.tmp = tempfile.mkdtemp(prefix="slate-feeds-test-")
         self.out = os.path.join(self.tmp, "out")
 
     def tearDown(self):
@@ -385,22 +385,22 @@ class UnitsTest(unittest.TestCase):
             return [line.strip() for line in f if line.strip() and not line.startswith("#")]
 
     def test_service(self):
-        lines = self.read("raye-store-catalog.service")
+        lines = self.read("slate-store-catalog.service")
         self.assertIn("DynamicUser=yes", lines)
-        self.assertIn("CacheDirectory=raye-store-feeds", lines)
+        self.assertIn("CacheDirectory=slate-store-feeds", lines)
         exec_lines = [l for l in lines if l.startswith(("ExecStart=", "ExecStartPost="))]
         self.assertEqual(exec_lines[0],
                          "ExecStart=+-/usr/bin/flatpak update --appstream --system --noninteractive")
         self.assertEqual(exec_lines[1],
-                         "ExecStart=/usr/libexec/raye-store-feeds fetch --out /var/cache/raye-store-feeds")
+                         "ExecStart=/usr/libexec/slate-store-feeds fetch --out /var/cache/slate-store-feeds")
         # only the copy runs as root, and it writes where the Store reads
-        self.assertEqual(exec_lines[2], "ExecStartPost=+/usr/libexec/raye-store-feeds publish "
-                         "/var/cache/raye-store-feeds /var/cache/raye-store/feeds")
+        self.assertEqual(exec_lines[2], "ExecStartPost=+/usr/libexec/slate-store-feeds publish "
+                         "/var/cache/slate-store-feeds /var/cache/slate-store/feeds")
         self.assertIn("After=network-online.target", lines)
         self.assertIn("CapabilityBoundingSet=", lines)
 
     def test_timer(self):
-        lines = self.read("raye-store-catalog.timer")
+        lines = self.read("slate-store-catalog.timer")
         self.assertIn("OnBootSec=2min", lines)
         self.assertIn("OnUnitActiveSec=12h", lines)
         self.assertIn("WantedBy=timers.target", lines)

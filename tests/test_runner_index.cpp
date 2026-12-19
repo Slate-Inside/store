@@ -176,9 +176,9 @@ private Q_SLOTS:
         const QStringList roots = defaultSourceRoots();
         QVERIFY(roots.contains(QStringLiteral("/var/lib/flatpak/appstream")));
         QVERIFY(roots.contains(QStringLiteral("/var/lib/swcatalog")));
-        QVERIFY(roots.contains(QStringLiteral("/var/cache/raye-store/feeds")));
-        QVERIFY(roots.contains(QStringLiteral("/usr/share/raye-store/extras.json")));
-        QVERIFY(roots.contains(QStringLiteral("/usr/share/raye-store/windows-alternatives.json")));
+        QVERIFY(roots.contains(QStringLiteral("/var/cache/slate-store/feeds")));
+        QVERIFY(roots.contains(QStringLiteral("/usr/share/slate-store/extras.json")));
+        QVERIFY(roots.contains(QStringLiteral("/usr/share/slate-store/windows-alternatives.json")));
         QVERIFY(roots.contains(QStringLiteral("/usr/share/applications")));
     }
 };

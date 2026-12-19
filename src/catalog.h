@@ -31,8 +31,8 @@ struct Release {
 };
 
 // One way to install an app. The same app can come as a package of the
-// system's archive ("apt"), a .deb from its makers that Raye offers
-// ("raye"), a Flatpak from Flathub ("flatpak") or an AppImage
+// system's archive ("apt"), a .deb from its makers that Slate offers
+// ("slate"), a Flatpak from Flathub ("flatpak") or an AppImage
 // ("appimage"); each has its own ref and launcher.
 struct AppFormat {
     QString source;
@@ -53,7 +53,7 @@ struct App {
     QStringList videos;
     QString developer;
     QString license;
-    QString source;      // "flatpak", "apt", or "raye" (offered by Raye itself)
+    QString source;      // "flatpak", "apt", or "slate" (offered by Slate itself)
     QString ref;         // flatpak ref or package name
     // every way this app installs, best first, when there is more than
     // one; source, ref and desktopId are those of the one in use
@@ -76,7 +76,7 @@ struct App {
     // Windows programs (see windowsprograms.h): optimized, works, blocked,
     // or native for the native version of a Windows program; else empty
     QString windowsState;
-    QString windowsNote;     // what Raye says about it, in the user's language
+    QString windowsNote;     // what Slate says about it, in the user's language
     bool windowsAntiCheat = false; // blocked by an anti-cheat, not by something missing
     qint64 downloadSize = 0; // the installer's size, when known
     QString downloadPage;    // the maker's page that hands out its setup, when the Store can't
@@ -98,7 +98,7 @@ struct App {
     QString kind() const; // "game" or "app"
 };
 
-// Apps Raye offers itself, from extras.json. An entry without an https
+// Apps Slate offers itself, from extras.json. An entry without an https
 // URL, a full SHA-256 or a plain package name is left out. Summary and
 // description are plain text or {"en": ..., "fr": ...}.
 QList<App> parseExtras(const QByteArray &json, bool french = false);
@@ -151,23 +151,23 @@ QStringList currentDesktops();
 // (OnlyShowIn without this one, NotShowIn with it).
 bool desktopEntryHidden(const QByteArray &contents, const QStringList &desktops = currentDesktops());
 
-// What Raye itself put on this PC, which the Library leaves out: it is
-// not the person's to manage, and removing it would take Raye apart.
+// What Slate itself put on this PC, which the Library leaves out: it is
+// not the person's to manage, and removing it would take Slate apart.
 struct SystemPart {
-    // installed Raye packages (raye-*) and everything they pull in
+    // installed Slate packages (slate-*) and everything they pull in
     QSet<QString> packages;
-    // launchers Raye hides or replaces (identity.json)
+    // launchers Slate hides or replaces (identity.json)
     QSet<QString> hiddenLaunchers;
     // the package of each system launcher ("firefox" -> "firefox"); a
     // launcher no package owns (one under /usr/local) maps to ""
     QHash<QString, QString> launcherPackages;
 };
-// The installed raye-* packages and what they need, through Depends,
+// The installed slate-* packages and what they need, through Depends,
 // Pre-Depends, Recommends, alternatives and virtual packages. Reads lines
 // of dpkg-query -f '${Package}\t${db:Status-Abbrev}\t${Pre-Depends}\t
 // ${Depends}\t${Recommends}\t${Provides}\n'.
-QSet<QString> rayesOwnPackages(const QByteArray &dpkgLines);
-// The launchers identity.json hides ("hidden") or gives to a Raye app
+QSet<QString> slatesOwnPackages(const QByteArray &dpkgLines);
+// The launchers identity.json hides ("hidden") or gives to a Slate app
 // ("replaced_by"); empty when the file cannot be read.
 QSet<QString> identityHiddenLaunchers(const QByteArray &json);
 // Launcher id -> package from `dpkg-query -S <files>`.
@@ -202,7 +202,7 @@ struct Rating {
     int count = 0;
     QList<int> histogram{0, 0, 0, 0, 0};
 };
-// The files the catalog timer writes under /var/cache/raye-store/feeds.
+// The files the catalog timer writes under /var/cache/slate-store/feeds.
 // Every file is optional; a broken file reads as missing.
 struct Feeds {
     QHash<QString, FeedEntry> apps;          // by app key, all lists merged
@@ -297,11 +297,11 @@ public:
     // on this PC, else empty
     Q_INVOKABLE QString systemCopy(const QString &ref) const { return m_systemCopies.value(ref); }
     // shown in the Library: installed by the person (or a system app a
-    // person added), never one of Raye's own parts
+    // person added), never one of Slate's own parts
     Q_INVOKABLE bool inLibrary(const QString &ref) const;
     // the app with this id, as the pages want it, or an empty map
     Q_INVOKABLE QVariantMap find(const QString &appId) const;
-    // the apps Raye recommends first (extras.json "featured")
+    // the apps Slate recommends first (extras.json "featured")
     Q_INVOKABLE QStringList featuredIds() const;
     // ids of a feed in its own order: popular, trending, recently-updated,
     // recently-added, picks-of-the-week
@@ -314,7 +314,7 @@ public:
     Q_INVOKABLE QStringList fromWindows() const;
     bool loading() const { return m_loading; }
     bool settled() const { return m_settled; }
-    // where the last list is kept between runs; RAYE_STORE_CACHE names another
+    // where the last list is kept between runs; SLATE_STORE_CACHE names another
     static QString cacheFile();
     QString pickOfTheDay() const { return m_feeds.pickOfTheDay; }
 
@@ -328,7 +328,7 @@ public:
     void setApps(QList<App> apps);
     void setFeeds(Feeds feeds);
     void setInstalled(QSet<QString> refs);
-    // what came with Raye (read with what is installed)
+    // what came with Slate (read with what is installed)
     void setSystemPart(SystemPart part);
     // a job the installer just saw through: shown at once, before the
     // next read of what is installed says the same

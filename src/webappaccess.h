@@ -24,7 +24,7 @@ QStringList entries();
 // flatpak's user folder: $FLATPAK_USER_DIR, else $XDG_DATA_HOME/flatpak
 QString userDir();
 
-// where the Store notes what it added: ~/.local/state/raye-store/web-app-access
+// where the Store notes what it added: ~/.local/state/slate-store/web-app-access
 QString defaultStatePath();
 
 // Adds the entries the browser does not have yet to its override file

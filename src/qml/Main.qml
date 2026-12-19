@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
-import org.raye.store
-import org.raye.store.data
+import org.slate.store
+import org.slate.store.data
 import "ui/keys.js" as KeyNav
 
 Kirigami.ApplicationWindow {
@@ -14,7 +14,7 @@ Kirigami.ApplicationWindow {
     height: 820
     minimumWidth: 640
     minimumHeight: 500
-    // the same colour as the Raye title bar, so the two read as one bar
+    // the same colour as the Slate title bar, so the two read as one bar
     color: Theme.backdropSolid
     pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.None
 
@@ -24,7 +24,7 @@ Kirigami.ApplicationWindow {
     // | "app" | "list" | "search", ... }, and how we got here
     property var route: ({ page: "home" })
     property var history: []
-    // the Raye account: its button and "Your devices" wait, hidden, for
+    // the Slate account: its button and "Your devices" wait, hidden, for
     // an account service; there is none yet
     readonly property bool accountAvailable: false
     // the rail place a page belongs to
@@ -86,7 +86,7 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    // raye-store <app id> or an appstream:// link opens straight on that
+    // slate-store <app id> or an appstream:// link opens straight on that
     // app, once the list is in; also when the Store was already running
     property string pendingApp: startApp
     function openPending() {
@@ -425,7 +425,7 @@ Kirigami.ApplicationWindow {
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.s4
                     anchors.verticalCenter: parent.verticalCenter
-                    Accessible.name: i18nc("@action:button the Raye account", "Account")
+                    Accessible.name: i18nc("@action:button the Slate account", "Account")
                 }
             }
 

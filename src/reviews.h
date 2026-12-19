@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Reviews of one app from the Open Desktop Ratings Service, the one
 // Discover and GNOME Software use: reading them, writing one, and the
-// "was this helpful" votes. Raye runs no server of its own.
+// "was this helpful" votes. Slate runs no server of its own.
 #pragma once
 
 #include <QJsonObject>

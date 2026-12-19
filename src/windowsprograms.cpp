@@ -11,9 +11,9 @@
 
 namespace {
 
-const QString kTitlesShipped = QStringLiteral("/usr/share/raye/windows-titles");
-const QString kTitlesLocal = QStringLiteral("/var/lib/raye/windows-titles");
-const QString kProfiles = QStringLiteral("/usr/share/raye/windows-profiles");
+const QString kTitlesShipped = QStringLiteral("/usr/share/slate/windows-titles");
+const QString kTitlesLocal = QStringLiteral("/var/lib/slate/windows-titles");
+const QString kProfiles = QStringLiteral("/usr/share/slate/windows-profiles");
 constexpr qint64 kMaxDataFile = 4 * 1024 * 1024;
 
 QByteArray readText(const QString &path)
@@ -49,7 +49,7 @@ QString noteFor(const WindowsTitle &t, bool french)
 
 QStringList windowsTitleDirs()
 {
-    const QString env = qEnvironmentVariable("RAYE_WINDOWS_TITLES_PATH");
+    const QString env = qEnvironmentVariable("SLATE_WINDOWS_TITLES_PATH");
     if (!env.isEmpty())
         return env.split(QLatin1Char(':'), Qt::SkipEmptyParts);
     return {kTitlesShipped, kTitlesLocal};
@@ -57,7 +57,7 @@ QStringList windowsTitleDirs()
 
 QString windowsProfileDir()
 {
-    const QString env = qEnvironmentVariable("RAYE_WINDOWS_PROFILES_PATH");
+    const QString env = qEnvironmentVariable("SLATE_WINDOWS_PROFILES_PATH");
     return env.isEmpty() ? kProfiles : env;
 }
 
@@ -142,10 +142,10 @@ QString windowsStateFor(const WindowsProfile &profile, const QHash<QString, Wind
     const QString state = profile.title.isEmpty() ? QString() : titles.value(profile.title).state;
     if (state == QLatin1String("blocked"))
         return QStringLiteral("blocked");
-    // a profile of its own, checked by Raye on a real machine
+    // a profile of its own, checked by Slate on a real machine
     if (profile.found && state == QLatin1String("works"))
         return QStringLiteral("optimized");
-    // tried by Raye: it opens, part of it does not work (the note says what)
+    // tried by Slate: it opens, part of it does not work (the note says what)
     if (state == QLatin1String("partial"))
         return QStringLiteral("partial");
     return QStringLiteral("works");

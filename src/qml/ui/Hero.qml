@@ -149,15 +149,15 @@ FocusScope {
 
         TapHandler { onTapped: hero.open(slide.app) }
 
-        // the backdrop: the app's colour fading into Raye Night
+        // the backdrop: the app's colour fading into Slate Night
         Rectangle {
             anchors.fill: parent
             radius: Theme.radiusHero
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.mix("#141318", slide.brand, Theme.night ? 0.55 : 0.75) }
-                GradientStop { position: 0.55; color: Theme.mix("#141318", slide.brand, 0.22) }
-                GradientStop { position: 1; color: "#141318" }
+                GradientStop { position: 0; color: Theme.mix("#131414", slide.brand, Theme.night ? 0.55 : 0.75) }
+                GradientStop { position: 0.55; color: Theme.mix("#131414", slide.brand, 0.22) }
+                GradientStop { position: 1; color: "#131414" }
             }
             border.width: 1
             border.color: "#1affffff"

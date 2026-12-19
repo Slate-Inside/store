@@ -2,7 +2,7 @@
 """Tests for data/plasma-discover: Discover's command line, sent to the Store.
 
 The forms below are not guessed. They were read out of the image of
-2026-11-06 (var/tmp/raye-build/chroot), caller by caller, and every one of
+2026-11-06 (var/tmp/slate-build/chroot), caller by caller, and every one of
 them is a *measured* command line, not a plausible one:
 
   libKF6KIOWidgets.so.6.24.0  the "Get more Apps from Discover" button of
@@ -69,10 +69,10 @@ class PlasmaDiscover(unittest.TestCase):
             fake.write_text('#!/bin/sh\nprintf "%s" "$(basename "$0")" >> "$LOG"\n'
                             'for a in "$@"; do printf " %s" "$a" >> "$LOG"; done\n')
             fake.chmod(0o755)
-            store, settings = pathlib.Path(tmp) / "raye-store", pathlib.Path(tmp) / "raye-settings"
+            store, settings = pathlib.Path(tmp) / "slate-store", pathlib.Path(tmp) / "slate-settings"
             store.symlink_to(fake)
             settings.symlink_to(fake)
-            env = dict(os.environ, LOG=str(log), RAYE_STORE=str(store), RAYE_SETTINGS=str(settings))
+            env = dict(os.environ, LOG=str(log), SLATE_STORE=str(store), SLATE_SETTINGS=str(settings))
             done = subprocess.run(["sh", str(LAUNCHER), *args], env=env, timeout=10,
                                   stderr=subprocess.PIPE, text=True)
             return Launched(done.returncode, log.read_text() if log.exists() else "",
@@ -90,37 +90,37 @@ class PlasmaDiscover(unittest.TestCase):
     # ---------------------------------------------------- what it honours
 
     def test_plain_start_opens_the_store(self):
-        self.assertEqual(self.run_launcher(), "raye-store")
+        self.assertEqual(self.run_launcher(), "slate-store")
 
     def test_find_more_apps_for_a_file_type_opens_the_store(self):
         # the Open with dialog's button, and the portal's: --mime <type>
-        self.assertEqual(self.run_launcher("--mime", "image/png"), "raye-store")
-        self.assertEqual(self.run_launcher("--mime=image/png"), "raye-store")
+        self.assertEqual(self.run_launcher("--mime", "image/png"), "slate-store")
+        self.assertEqual(self.run_launcher("--mime=image/png"), "slate-store")
 
     def test_an_app_opens_its_page(self):
         self.assertEqual(self.run_launcher("--application", "appstream://org.kde.kamera"),
-                         "raye-store appstream://org.kde.kamera")
-        self.assertEqual(self.run_launcher("--application=org.gimp.GIMP"), "raye-store org.gimp.GIMP")
+                         "slate-store appstream://org.kde.kamera")
+        self.assertEqual(self.run_launcher("--application=org.gimp.GIMP"), "slate-store org.gimp.GIMP")
         self.assertEqual(self.run_launcher("appstream://org.kde.kamera"),
-                         "raye-store appstream://org.kde.kamera")
+                         "slate-store appstream://org.kde.kamera")
 
-    def test_updates_open_raye_update(self):
-        self.assertEqual(self.run_launcher("--mode", "update"), "raye-settings --page update")
-        self.assertEqual(self.run_launcher("--mode=Update"), "raye-settings --page update")
+    def test_updates_open_slate_update(self):
+        self.assertEqual(self.run_launcher("--mode", "update"), "slate-settings --page update")
+        self.assertEqual(self.run_launcher("--mode=Update"), "slate-settings --page update")
 
     def test_other_options_do_not_become_an_app(self):
-        self.assertEqual(self.run_launcher("--search", "paint", "--mode", "installed"), "raye-store")
-        self.assertEqual(self.run_launcher("--category", "Games", "--backends", "flatpak"), "raye-store")
+        self.assertEqual(self.run_launcher("--search", "paint", "--mode", "installed"), "slate-store")
+        self.assertEqual(self.run_launcher("--category", "Games", "--backends", "flatpak"), "slate-store")
 
     def test_user_feedback_opens_the_store(self):
         """System Settings / User Feedback runs `plasma-discover --feedback`.
         It is a flag: nothing follows it. The shim used to shift past the
         end of the list here and die before opening anything."""
-        self.assertEqual(self.run_launcher("--feedback"), "raye-store")
+        self.assertEqual(self.run_launcher("--feedback"), "slate-store")
 
     def test_the_lists_discover_prints_just_open_the_store(self):
-        self.assertEqual(self.run_launcher("--listbackends"), "raye-store")
-        self.assertEqual(self.run_launcher("--listmodes"), "raye-store")
+        self.assertEqual(self.run_launcher("--listbackends"), "slate-store")
+        self.assertEqual(self.run_launcher("--listmodes"), "slate-store")
 
     def test_every_form_the_image_really_sends(self):
         """One case per caller measured in the image. A caller that gains a
@@ -134,14 +134,14 @@ class PlasmaDiscover(unittest.TestCase):
                 done = self.launch(*args)
                 self.assertEqual(done.code, 0, done)
                 self.assertEqual(done.said, "", done)
-                self.assertTrue(done.log.startswith("raye-store"), done)
+                self.assertTrue(done.log.startswith("slate-store"), done)
 
     def test_help_and_version_are_the_stores_own(self):
         """`plasma-discover --help` printing nothing and opening a window
         would be its own small silence."""
         for flag in ("--help", "--version"):
             with self.subTest(flag=flag):
-                self.assertEqual(self.run_launcher(flag), "raye-store " + flag)
+                self.assertEqual(self.run_launcher(flag), "slate-store " + flag)
 
     # ------------------------------------------- what it refuses to drop
 
@@ -150,7 +150,7 @@ class PlasmaDiscover(unittest.TestCase):
         honour, and left a code behind."""
         done = self.launch(*args)
         self.assertEqual(done.code, PUZZLED, done)
-        self.assertEqual(done.log, "raye-store", done)
+        self.assertEqual(done.log, "slate-store", done)
         self.assertIn(named, done.said, done)
         self.assertIn("plasma-discover", done.said, done)
         return done
@@ -191,7 +191,7 @@ class PlasmaDiscover(unittest.TestCase):
         about the fallback, not about every line of the command."""
         done = self.launch("--brand-new", "x", "appstream://org.kde.kate")
         self.assertEqual(done.code, 0, done)
-        self.assertEqual(done.log, "raye-store appstream://org.kde.kate", done)
+        self.assertEqual(done.log, "slate-store appstream://org.kde.kate", done)
         self.assertIn("--brand-new", done.said, done)
 
     def test_it_never_dies_before_opening_something(self):
@@ -202,7 +202,7 @@ class PlasmaDiscover(unittest.TestCase):
                      ["appstream://org.kde.kate"], ["--help"], ["--search", "-"]):
             with self.subTest(args=args):
                 done = self.launch(*args)
-                self.assertTrue(done.log.startswith(("raye-store", "raye-settings")), done)
+                self.assertTrue(done.log.startswith(("slate-store", "slate-settings")), done)
                 self.assertNotIn("shift", done.said, done)
 
 

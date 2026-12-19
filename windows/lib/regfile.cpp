@@ -10,7 +10,7 @@
 
 #include <cctype>
 
-namespace RayeWindows {
+namespace SlateWindows {
 
 namespace {
 
@@ -305,4 +305,4 @@ QString uninstallCommand(const UninstallEntry &e)
     return e.uninstallString;
 }
 
-} // namespace RayeWindows
+} // namespace SlateWindows

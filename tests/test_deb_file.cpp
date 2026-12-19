@@ -76,7 +76,7 @@ class TestDebFile : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-store");
+        KLocalizedString::setApplicationDomain("slate-store");
         QLocale::setDefault(QLocale(QLocale::English));
         QVERIFY(m_dir.isValid());
     }
@@ -326,11 +326,11 @@ private Q_SLOTS:
     void refusedBeforeThePassword()
     {
         DebFile deb(QStringLiteral("/tmp/steam.deb"),
-                    steamInfo(QStringLiteral(R"("removes": ["steam-devices", "raye-gaming"], "blocked": {"reason": "removes", "what": "raye-gaming"})")));
+                    steamInfo(QStringLiteral(R"("removes": ["steam-devices", "slate-gaming"], "blocked": {"reason": "removes", "what": "slate-gaming"})")));
         deb.load();
         waitFor(deb, DebFile::Failed);
-        QCOMPARE(deb.errorText(), DebFile::reasonText(QStringLiteral("removes"), QStringLiteral("raye-gaming")));
-        QVERIFY(deb.errorText().contains(QStringLiteral("raye-gaming")));
+        QCOMPARE(deb.errorText(), DebFile::reasonText(QStringLiteral("removes"), QStringLiteral("slate-gaming")));
+        QVERIFY(deb.errorText().contains(QStringLiteral("slate-gaming")));
     }
 
     void storeApps()

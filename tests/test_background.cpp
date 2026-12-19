@@ -73,7 +73,7 @@ class TestBackground : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-store");
+        KLocalizedString::setApplicationDomain("slate-store");
     }
 
     void init()

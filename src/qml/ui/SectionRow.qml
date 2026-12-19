@@ -5,7 +5,7 @@
 // with too few apps stays hidden.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.store.data
+import org.slate.store.data
 
 Item {
     id: section

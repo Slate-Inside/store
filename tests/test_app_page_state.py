@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """An app page shows the state of the app it shows, not of the one before.
 
-AppPage is reused when an app opens from a link (raye-store --open, an
+AppPage is reused when an app opens from a link (slate-store --open, an
 appstream:// link): only its `app` changes. `target` is a binding on app
 and format, and onAppChanged may run before that binding has followed the
 new app. refresh() used to read `target`, so a page opened over Steam (on

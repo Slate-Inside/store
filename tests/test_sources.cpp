@@ -50,8 +50,8 @@ private Q_SLOTS:
               "URIs: http://security.ubuntu.com/ubuntu/\n"
               "Suites: resolute-security\n"
               "Components: main restricted universe multiverse\n");
-        write(root.filePath(QStringLiteral("etc/apt/sources.list.d/raye.sources")),
-              "Types: deb\nURIs: https://dl.rayelinux.com/apt/\nSuites: brocken\nComponents: main\n");
+        write(root.filePath(QStringLiteral("etc/apt/sources.list.d/slate.sources")),
+              "Types: deb\nURIs: https://dl.slateos.invalid/apt/\nSuites: brocken\nComponents: main\n");
         write(root.filePath(QStringLiteral("etc/apt/sources.list.d/mozilla.list")),
               "# Firefox\ndeb [signed-by=/etc/apt/keyrings/mozilla.asc] https://packages.mozilla.org/apt mozilla main\n");
         write(root.filePath(QStringLiteral("etc/apt/sources.list.d/old.sources")),
@@ -61,8 +61,8 @@ private Q_SLOTS:
               "[core]\nrepo_version=1\n\n[remote \"flathub\"]\nurl=https://dl.flathub.org/repo/\n");
 
         const QVariantList list = SoftwareSources::read(root.path());
-        // Raye first, then Ubuntu, Flathub, the others
-        QCOMPARE(list.first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Raye Linux"));
+        // Slate first, then Ubuntu, Flathub, the others
+        QCOMPARE(list.first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("SlateOS"));
         const QVariantMap ubuntu = byName(list, QStringLiteral("Ubuntu"));
         QCOMPARE(ubuntu.value(QStringLiteral("kind")).toString(), QStringLiteral("ubuntu"));
         QCOMPARE(ubuntu.value(QStringLiteral("components")).toStringList(),
@@ -83,7 +83,7 @@ private Q_SLOTS:
     void repairAndClean()
     {
         QTemporaryDir config;
-        StoreSettings settings(config.filePath(QStringLiteral("raye-storerc")));
+        StoreSettings settings(config.filePath(QStringLiteral("slate-storerc")));
         QCOMPARE(settings.maintenance(), QString());
         settings.setHelper({QStringLiteral("sh"), QStringLiteral("-c"), QStringLiteral("test \"$0\" = repair")});
         settings.repair();

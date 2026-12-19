@@ -14,8 +14,8 @@
 
 DebFile::DebFile(const QString &path, const QStringList &helper, const QStringList &privileged, QObject *parent)
     : QObject(parent)
-    , m_helper(helper.isEmpty() ? QStringList{QStringLiteral("/usr/libexec/raye-store-extra")} : helper)
-    , m_privileged(privileged.isEmpty() ? QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra")}
+    , m_helper(helper.isEmpty() ? QStringList{QStringLiteral("/usr/libexec/slate-store-extra")} : helper)
+    , m_privileged(privileged.isEmpty() ? QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-store-extra")}
                                         : privileged)
 {
     // the file itself, not a link to it; the helper refuses links
@@ -112,7 +112,7 @@ void DebFile::readInfo(int code)
              reasonText(QStringLiteral("architecture"), info.value(QStringLiteral("architecture")).toString()));
         return;
     }
-    // installing it would remove a part of Raye, or something it does not
+    // installing it would remove a part of Slate, or something it does not
     // take the place of: said before the password, not after
     const QJsonObject blocked = info.value(QStringLiteral("blocked")).toObject();
     if (!blocked.isEmpty()) {
@@ -218,7 +218,7 @@ QString DebFile::readingText(const QString &code)
     if (code == QLatin1String("badpath"))
         return i18n("This file can't be opened from where it is. Move it to your Downloads folder and try again.");
     if (code == QLatin1String("unknown"))
-        return i18n("Raye couldn't read this file. Try opening it again.");
+        return i18n("Slate couldn't read this file. Try opening it again.");
     return reasonText(code);
 }
 
@@ -235,14 +235,14 @@ bool DebFile::open()
     if (m_launcher.isEmpty())
         return false;
     // kstart waits for a window it may never see, and does not bring it up
-    return RayeStdio::startDetached(QStringLiteral("kioclient"), {QStringLiteral("exec"), m_launcher});
+    return SlateStdio::startDetached(QStringLiteral("kioclient"), {QStringLiteral("exec"), m_launcher});
 }
 
 bool DebFile::openInStore()
 {
     if (m_storeAppId.isEmpty() || m_storeCommand.isEmpty())
         return false;
-    return RayeStdio::startDetached(m_storeCommand.first(), m_storeCommand.mid(1) + QStringList{m_storeAppId});
+    return SlateStdio::startDetached(m_storeCommand.first(), m_storeCommand.mid(1) + QStringList{m_storeAppId});
 }
 
 QString DebFile::replacesText() const
@@ -278,18 +278,18 @@ QString DebFile::reasonText(const QString &code, const QString &what)
         return what.isEmpty() ? i18n("This app is made for a different kind of processor and can't run on this PC.")
                               : i18n("This app is made for a different kind of processor (%1) and can't run on this PC.", what);
     if (code == QLatin1String("dependencies"))
-        return what.isEmpty() ? i18n("This app needs other parts that Raye can't find. It may be made for a different system.")
-                              : i18n("This app needs %1, which Raye can't find. It may be made for a different system.", what);
+        return what.isEmpty() ? i18n("This app needs other parts that Slate can't find. It may be made for a different system.")
+                              : i18n("This app needs %1, which Slate can't find. It may be made for a different system.", what);
     if (code == QLatin1String("conflict"))
         return what.isEmpty() ? i18n("This app can't be installed alongside an app that's already on this PC.")
                               : i18n("This app can't be installed alongside %1, which is already on this PC.", what);
     if (code == QLatin1String("removes"))
-        return what.isEmpty() ? i18n("Installing this app would remove a part of Raye, so it can't be installed this way.")
-                              : i18n("Installing this app would remove %1, a part of Raye, so it can't be installed this way.", what);
+        return what.isEmpty() ? i18n("Installing this app would remove a part of Slate, so it can't be installed this way.")
+                              : i18n("Installing this app would remove %1, a part of Slate, so it can't be installed this way.", what);
     if (code == QLatin1String("changed"))
         return i18n("This file changed after it was opened. Open it again to install it.");
     if (code == QLatin1String("system"))
-        return i18n("This file would replace a part of Raye itself, so it can't be installed this way.");
+        return i18n("This file would replace a part of Slate itself, so it can't be installed this way.");
     if (code == QLatin1String("older"))
         return i18n("A newer version of this app is already installed.");
     if (code == QLatin1String("busy"))

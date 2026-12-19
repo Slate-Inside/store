@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The keyboard focus ring: 2 px outer line and 1 px inner line outside
-// the control, plus Raye's glow at night. It shows for the keyboard
+// the control, plus Slate's glow at night. It shows for the keyboard
 // only (a control's visualFocus), never after a click.
 import QtQuick
 
