@@ -69,7 +69,7 @@ bool near(QRgb a, QRgb b)
     return qAbs(qRed(a) - qRed(b)) < 12 && qAbs(qGreen(a) - qGreen(b)) < 12 && qAbs(qBlue(a) - qBlue(b)) < 12;
 }
 
-const QRgb kViolet = qRgb(0x66, 0x6b, 0x77);
+const QRgb kViolet = qRgb(0x7b, 0x3c, 0xff); // test data only: the colour inside tool64.exe
 const QRgb kGreen = qRgb(0x20, 0xc0, 0x60);
 const QRgb kBlue = qRgb(0x30, 0x60, 0xe0);
 const QRgb kRed = qRgb(0xe0, 0x30, 0x30);
