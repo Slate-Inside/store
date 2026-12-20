@@ -48,7 +48,7 @@ MAX_RESPONSE = 16 * 1024 * 1024
 # what the Store accepts to read (src/catalog.cpp)
 MAX_FILE = 32 * 1024 * 1024
 USER_AGENT = "slate-store-feeds/1.0"
-UPDATES_URL = "https://dl.slateos.invalid/store/extras-updates.json"
+UPDATES_URL = "https://dl.slateinside.com/store/extras-updates.json"
 UPDATES = "extras-updates.json"
 UPDATES_MAX = 1024 * 1024
 SIGNATURE_MAX = 64 * 1024

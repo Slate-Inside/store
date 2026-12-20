@@ -25,7 +25,7 @@ Source named(const QString &uri, const QStringList &components, bool enabled)
     s.address = uri;
     s.components = components;
     s.enabled = enabled;
-    if (host.endsWith(QLatin1String("slateos.invalid")) || uri.contains(QLatin1String("slate-inside.github.io"))) {
+    if (host.endsWith(QLatin1String("slateinside.com")) || uri.contains(QLatin1String("slate-inside.github.io"))) {
         s.name = QStringLiteral("SlateOS");
         s.kind = QStringLiteral("slate");
     } else if (host.endsWith(QLatin1String("ubuntu.com"))) {

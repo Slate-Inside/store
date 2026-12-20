@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Generate extras-updates.json and its Slate signature on the release machine.
 
-Upload both files to dl.slateos.invalid/store/, signature first.
+Upload both files to dl.slateinside.com/store/, signature first.
 """
 import argparse
 import hashlib

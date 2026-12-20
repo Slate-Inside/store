@@ -1,7 +1,7 @@
 Source: slate-store
 Section: admin
 Priority: optional
-Maintainer: SlateOS Team <bonjour@slateos.invalid>
+Maintainer: SlateOS Team <bonjour@slateinside.com>
 Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, ninja-build,
                pkgconf, python3, gpg, gpg-agent, gpgv,
                qt6-base-dev, qt6-declarative-dev, libkf6coreaddons-dev,
