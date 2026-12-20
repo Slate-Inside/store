@@ -29,7 +29,7 @@ namespace {
 
 const QString kData = QStringLiteral(SLATE_TESTS_DIR "/data/windows/");
 const QString kCommonMenu = QStringLiteral("drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs");
-const QString kUserMenu = QStringLiteral("drive_c/users/slate/AppData/Roaming/Microsoft/Windows/Start Menu/Programs");
+const QString kUserMenu = QStringLiteral("drive_c/users/raye/AppData/Roaming/Microsoft/Windows/Start Menu/Programs");
 const QString kUninstall = QStringLiteral("[Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\");
 
 QByteArray fixture(const QString &name)
@@ -126,8 +126,8 @@ class WindowsLibTest : public QObject
         put(s + QStringLiteral("drive_c/Program Files/Raye Test/readme.txt"), "hello");
         put(s + QStringLiteral("drive_c/Program Files/Ünïcødé 工具/tool.exe"), fixture(QStringLiteral("tool32.exe")));
         put(s + QStringLiteral("drive_c/Program Files/Café/tool.exe"), fixture(QStringLiteral("tool32.exe")));
-        put(s + QStringLiteral("drive_c/users/slate/AppData/Local/Chatty/Chatty.exe"), fixture(QStringLiteral("tool32.exe")));
-        put(s + QStringLiteral("drive_c/users/slate/AppData/Local/Chatty/app.ico"), fixture(QStringLiteral("app.ico")));
+        put(s + QStringLiteral("drive_c/users/raye/AppData/Local/Chatty/Chatty.exe"), fixture(QStringLiteral("tool32.exe")));
+        put(s + QStringLiteral("drive_c/users/raye/AppData/Local/Chatty/app.ico"), fixture(QStringLiteral("app.ico")));
         put(s + kCommonMenu + QStringLiteral("/Raye Test/Raye Test Tool.lnk"), fixture(QStringLiteral("idlist.lnk")));
         put(s + kCommonMenu + QStringLiteral("/Raye Test/Uninstall Raye Test.lnk"), fixture(QStringLiteral("uninstall.lnk")));
         put(s + kCommonMenu + QStringLiteral("/Raye Test/Read me.lnk"), fixture(QStringLiteral("readme.lnk")));
@@ -137,7 +137,7 @@ class WindowsLibTest : public QObject
         put(s + kUserMenu + QStringLiteral("/Raye Test Tool.lnk"), fixture(QStringLiteral("env.lnk")));
         put(s + kUserMenu + QStringLiteral("/Ünïcødé tool.lnk"), fixture(QStringLiteral("unicode.lnk")));
         put(s + kUserMenu + QStringLiteral("/Social/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
-        put(s + QStringLiteral("drive_c/users/slate/Desktop/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
+        put(s + QStringLiteral("drive_c/users/raye/Desktop/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
         put(s + QStringLiteral("system.reg"), fixture(QStringLiteral("system.reg")));
         put(s + QStringLiteral("user.reg"), fixture(QStringLiteral("user.reg")));
         QDir().mkpath(s + QStringLiteral("dosdevices"));
@@ -152,8 +152,8 @@ class WindowsLibTest : public QObject
         put(s + QStringLiteral("drive_c/Program Files/Raye Test/tool.exe"), fixture(QStringLiteral("tool64.exe")));
         put(s + QStringLiteral("drive_c/Program Files/Raye Test/unins000.exe"), fixture(QStringLiteral("noicon.exe")));
         put(s + kCommonMenu + QStringLiteral("/Raye Test Tool.lnk"), fixture(QStringLiteral("missing-icon.lnk")));
-        put(s + QStringLiteral("drive_c/users/slate/x"), "");
-        QVERIFY(QFile::link(m_tmp.path() + QStringLiteral("/home-desktop"), s + QStringLiteral("drive_c/users/slate/Desktop")));
+        put(s + QStringLiteral("drive_c/users/raye/x"), "");
+        QVERIFY(QFile::link(m_tmp.path() + QStringLiteral("/home-desktop"), s + QStringLiteral("drive_c/users/raye/Desktop")));
         put(m_tmp.path() + QStringLiteral("/home-desktop/Raye Test Tool.lnk"), fixture(QStringLiteral("missing-icon.lnk")));
         const QByteArray head = "WINE REGISTRY Version 2\n;; All keys relative to \\\\Machine\n\n#arch=win64\n\n";
         put(s + QStringLiteral("system.reg"), head + regSection(fixture(QStringLiteral("system.reg")), QStringLiteral("SlateTestTool")));
@@ -530,10 +530,10 @@ private Q_SLOTS:
     {
         Space s;
         QVERIFY(findSpace(m_root, QStringLiteral("slate-test"), &s));
-        QCOMPARE(windowsUser(s), QStringLiteral("slate"));
+        QCOMPARE(windowsUser(s), QStringLiteral("raye"));
         const QString tool = s.path + QStringLiteral("/drive_c/Program Files/Raye Test/tool.exe");
         QCOMPARE(toUnixPath(s, QStringLiteral("C:\\Program Files\\Raye Test\\tool.exe")), tool);
-        QCOMPARE(toUnixPath(s, QStringLiteral("c:\\PROGRAM FILES\\slate test\\TOOL.EXE")), tool);
+        QCOMPARE(toUnixPath(s, QStringLiteral("c:\\PROGRAM FILES\\raye test\\TOOL.EXE")), tool);
         QCOMPARE(toUnixPath(s, QStringLiteral("\"%ProgramFiles%\\Raye Test\\tool.exe\"")), tool);
         QCOMPARE(toUnixPath(s, QStringLiteral("C:/Program Files/Raye Test/tool.exe")), tool);
         QVERIFY(toUnixPath(s, QStringLiteral("C:\\Program Files\\..\\..\\system.reg")).isEmpty());
@@ -572,8 +572,8 @@ private Q_SLOTS:
         for (const UninstallEntry &e : spacePrograms(s, m_root))
             names.append(e.name);
         names.sort();
-        QCOMPARE(names, (QStringList{QStringLiteral("Chatty"), QStringLiteral("Slate MSI Thing"),
-                                     QStringLiteral("Raye Test Tool"), QStringLiteral("Sticky Driver"),
+        QCOMPARE(names, (QStringList{QStringLiteral("Chatty"), QStringLiteral("Raye Test Tool"),
+                                     QStringLiteral("Slate MSI Thing"), QStringLiteral("Sticky Driver"),
                                      QStringLiteral("Ünïcødé 工具 1.0")}));
     }
 
@@ -605,10 +605,10 @@ private Q_SLOTS:
                                      QStringLiteral("Raye Test Tool"), QStringLiteral("Ünïcødé tool")}));
         QVERIFY(r.removed.isEmpty());
 
-        const QString tool = m_paths.applications + QStringLiteral("/slate-win-slate-test-slate-test-tool.desktop");
+        const QString tool = m_paths.applications + QStringLiteral("/slate-win-slate-test-raye-test-tool.desktop");
         const QHash<QString, QString> k = desktopKeys(tool);
         QCOMPARE(k.value(QStringLiteral("Name")), QStringLiteral("Raye Test Tool"));
-        QCOMPARE(k.value(QStringLiteral("Icon")), QStringLiteral("slate-win-slate-test-slate-test-tool"));
+        QCOMPARE(k.value(QStringLiteral("Icon")), QStringLiteral("slate-win-slate-test-raye-test-tool"));
         QCOMPARE(k.value(QStringLiteral("StartupWMClass")), QStringLiteral("tool.exe"));
         QCOMPARE(k.value(QStringLiteral("X-Slate-Windows-Space")), QStringLiteral("slate-test"));
         QCOMPARE(k.value(QStringLiteral("Type")), QStringLiteral("Application"));
@@ -619,10 +619,10 @@ private Q_SLOTS:
 
         // icons: 256 from the program's own picture, down to 32
         for (int size : {256, 64, 48, 32}) {
-            const QImage img(QStringLiteral("%1/%2x%2/apps/slate-win-slate-test-slate-test-tool.png").arg(m_paths.icons).arg(size));
+            const QImage img(QStringLiteral("%1/%2x%2/apps/slate-win-slate-test-raye-test-tool.png").arg(m_paths.icons).arg(size));
             QCOMPARE(img.size(), QSize(size, size));
         }
-        QVERIFY(near(centre(QImage(m_paths.icons + QStringLiteral("/48x48/apps/slate-win-slate-test-slate-test-tool.png"))), kGreen));
+        QVERIFY(near(centre(QImage(m_paths.icons + QStringLiteral("/48x48/apps/slate-win-slate-test-raye-test-tool.png"))), kGreen));
 
         // unicode path, arguments, working folder, icon from another file (index 1)
         const QHash<QString, QString> u = desktopKeys(m_paths.applications + QStringLiteral("/slate-win-slate-test-unicode-tool.desktop"));
@@ -655,7 +655,7 @@ private Q_SLOTS:
     {
         Space s;
         QVERIFY(findSpace(m_root, QStringLiteral("slate-test"), &s));
-        const QString tool = m_paths.applications + QStringLiteral("/slate-win-slate-test-slate-test-tool.desktop");
+        const QString tool = m_paths.applications + QStringLiteral("/slate-win-slate-test-raye-test-tool.desktop");
         const QDateTime before = QFileInfo(tool).lastModified();
         QTest::qWait(20);
         const ScanResult r = scanSpace(s, m_paths);
@@ -681,7 +681,7 @@ private Q_SLOTS:
         Space s;
         QVERIFY(findSpace(m_root, QStringLiteral("slate-test"), &s));
         QVERIFY(QFile::remove(s.path + QLatin1Char('/') + kUserMenu + QStringLiteral("/Social/Chatty.lnk")));
-        QVERIFY(QFile::remove(s.path + QStringLiteral("/drive_c/users/slate/Desktop/Chatty.lnk")));
+        QVERIFY(QFile::remove(s.path + QStringLiteral("/drive_c/users/raye/Desktop/Chatty.lnk")));
         const ScanResult r = scanSpace(s, m_paths);
         QCOMPARE(r.removed.size(), 1);
         QCOMPARE(r.removed.first().name, QStringLiteral("Chatty"));
@@ -689,7 +689,7 @@ private Q_SLOTS:
         QVERIFY(!QFileInfo::exists(m_paths.icons + QStringLiteral("/64x64/apps/slate-win-slate-test-chatty.png")));
         // reinstalled: the desktop launcher comes back
         put(s.path + QLatin1Char('/') + kUserMenu + QStringLiteral("/Social/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
-        put(s.path + QStringLiteral("/drive_c/users/slate/Desktop/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
+        put(s.path + QStringLiteral("/drive_c/users/raye/Desktop/Chatty.lnk"), fixture(QStringLiteral("chatty.lnk")));
         QCOMPARE(scanSpace(s, m_paths).added.size(), 1);
         QVERIFY(QFileInfo::exists(m_paths.desktop + QStringLiteral("/slate-win-slate-test-chatty.desktop")));
     }
@@ -701,7 +701,7 @@ private Q_SLOTS:
         const ScanResult r = scanSpace(s, m_paths);
         QCOMPARE(r.added.size(), 1);
         // the shortcut names an icon that is not there: the program's own
-        QVERIFY(QFileInfo::exists(m_paths.icons + QStringLiteral("/256x256/apps/slate-win-solo-slate-test-tool.png")));
+        QVERIFY(QFileInfo::exists(m_paths.icons + QStringLiteral("/256x256/apps/slate-win-solo-raye-test-tool.png")));
         // its Desktop is the user's own folder: never read as the space's
         QVERIFY(ownLaunchers(QStringLiteral("solo")).isEmpty());
     }
@@ -721,7 +721,7 @@ private Q_SLOTS:
         put(s + QStringLiteral("drive_c/Program Files/Raye Test/Data/System/icon.ico"), fixture(QStringLiteral("app.ico")));
         put(s + QStringLiteral("drive_c/Program Files/Cloud/cloud.exe"), fixture(QStringLiteral("tool32.exe")));
         put(s + kCommonMenu + QStringLiteral("/Raye Test/Raye Test Tool.lnk"), fixture(QStringLiteral("idlist.lnk")));
-        put(s + QStringLiteral("drive_c/users/slate/x"), "");
+        put(s + QStringLiteral("drive_c/users/raye/x"), "");
         const QByteArray icon = "\"DisplayIcon\"=\"C:\\\\Program Files\\\\Raye Test\\\\Data\\\\System\\\\icon.ico,0\"\n";
         put(s + QStringLiteral("system.reg"),
             "WINE REGISTRY Version 2\n;; All keys relative to \\\\Machine\n\n#arch=win64\n\n"
@@ -745,7 +745,7 @@ private Q_SLOTS:
             byKey.insert(p.entry.key, p);
         QCOMPARE(byKey.size(), 3);
         QCOMPARE(byKey.value(QStringLiteral("SlateTestTool")).desktopFiles,
-                 (QStringList{paths.applications + QStringLiteral("/slate-win-deep-icon-slate-test-tool.desktop")}));
+                 (QStringList{paths.applications + QStringLiteral("/slate-win-deep-icon-raye-test-tool.desktop")}));
         QVERIFY(byKey.value(QStringLiteral("Cloud_is1")).desktopFiles.isEmpty());
         // an MSI's uninstaller is Windows' own: its folder says nothing
         QVERIFY(byKey.value(QStringLiteral("{99999999-2222-3333-4444-555555555555}")).desktopFiles.isEmpty());
@@ -759,8 +759,8 @@ private Q_SLOTS:
             byName.insert(p.space + QLatin1Char('/') + p.entry.key, p);
         QCOMPARE(programs.size(), 6);
         const Program tool = byName.value(QStringLiteral("slate-test/SlateTestTool"));
-        QCOMPARE(tool.desktopFiles, (QStringList{m_paths.applications + QStringLiteral("/slate-win-slate-test-slate-test-tool.desktop")}));
-        QCOMPARE(tool.icon, m_paths.icons + QStringLiteral("/64x64/apps/slate-win-slate-test-slate-test-tool.png"));
+        QCOMPARE(tool.desktopFiles, (QStringList{m_paths.applications + QStringLiteral("/slate-win-slate-test-raye-test-tool.desktop")}));
+        QCOMPARE(tool.icon, m_paths.icons + QStringLiteral("/64x64/apps/slate-win-slate-test-raye-test-tool.png"));
         QVERIFY(tool.size > 0);
         const Program chatty = byName.value(QStringLiteral("slate-test/Chatty"));
         QCOMPARE(chatty.desktopFiles.size(), 1);
@@ -836,7 +836,7 @@ private Q_SLOTS:
         // a link out of the space: the target must survive the removal
         const QString outside = m_tmp.path() + QStringLiteral("/keep-me");
         put(outside + QStringLiteral("/precious"), "x");
-        QVERIFY(QFile::link(outside, m_root + QStringLiteral("/solo/drive_c/users/slate/Documents")));
+        QVERIFY(QFile::link(outside, m_root + QStringLiteral("/solo/drive_c/users/raye/Documents")));
         const QString hidden = m_paths.applications + QStringLiteral("/org.slate.windows.solo.desktop");
         put(hidden, "[Desktop Entry]\nNoDisplay=true\n");
         QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("SlateTestTool"), paths), Uninstall::SpaceRemoved);
@@ -844,7 +844,7 @@ private Q_SLOTS:
         QVERIFY(!QFileInfo::exists(hidden));
         QVERIFY(QFileInfo::exists(outside + QStringLiteral("/precious")));
         QVERIFY(spaceEntries(QStringLiteral("solo"), m_paths).isEmpty());
-        QVERIFY(!QFileInfo::exists(m_paths.icons + QStringLiteral("/256x256/apps/slate-win-solo-slate-test-tool.png")));
+        QVERIFY(!QFileInfo::exists(m_paths.icons + QStringLiteral("/256x256/apps/slate-win-solo-raye-test-tool.png")));
         // the other space is untouched
         QCOMPARE(spaceEntries(QStringLiteral("slate-test"), m_paths).size(), 4);
         QVERIFY(!removeSpaceFolder(m_root, QStringLiteral("..")));
@@ -957,9 +957,9 @@ private Q_SLOTS:
         put(runnerEntry, "[Desktop Entry]\nNoDisplay=true\n");
         run({QStringLiteral("scan"), QStringLiteral("solo")}, &code);
         QCOMPARE(code, 0);
-        const QString shortcut = apps + QStringLiteral("slate-win-solo-slate-test-tool.desktop");
+        const QString shortcut = apps + QStringLiteral("slate-win-solo-raye-test-tool.desktop");
         QVERIFY(QFileInfo::exists(shortcut));
-        const QString icon = m_tmp.path() + QStringLiteral("/xdg-data/icons/hicolor/256x256/apps/slate-win-solo-slate-test-tool.png");
+        const QString icon = m_tmp.path() + QStringLiteral("/xdg-data/icons/hicolor/256x256/apps/slate-win-solo-raye-test-tool.png");
         QVERIFY(QFileInfo::exists(icon));
         run({QStringLiteral("remove-space"), QStringLiteral("slate-test")}, &code);
         QCOMPARE(code, 5);
