@@ -46,18 +46,14 @@ class TestExtras(unittest.TestCase):
 
     def test_repo_apps_are_slate_packages_and_one_is_featured(self):
         repo = [a for a in extras() if "apt" in a]
-        # Slate Community is listed again (apt + featured) once it opens; while
-        # it is still being built its entry carries "wip" and no package
-        community = next(a for a in extras() if a["id"] == "com.slateos.Community")
-        if "wip" not in community:
-            self.assertIn("slate-community", [a["apt"] for a in repo])
+        # SlateOS has no Slate Community app: its community is a Discord server
+        self.assertNotIn("com.slateos.Community", [a["id"] for a in extras()])
         for app in repo:
             with self.subTest(app["id"]):
                 # only Slate's own repo: anything else comes as a pinned download
                 self.assertRegex(app["apt"], r"^slate-[a-z0-9-]+$")
                 self.assertNotIn("url", app)
-        featured = [] if "wip" in community else ["com.slateos.Community"]
-        self.assertEqual([a["id"] for a in extras() if a.get("featured")], featured)
+        self.assertEqual([a["id"] for a in extras() if a.get("featured")], [])
 
     def test_appimages_are_pinned(self):
         for app in extras():

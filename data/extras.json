@@ -1,38 +1,6 @@
 {
     "apps": [
         {
-            "id": "com.slateos.Community",
-            "name": "Slate Community",
-            "featured": false,
-            "wip": "Slate Community is still being built and its package is not published: without an \"apt\" key the Store skips it. When it opens, put back \"apt\": \"slate-community\" and \"featured\": true.",
-            "summary": {
-                "en": "Chat with other Slate users, with your Slate account",
-                "fr": "Discuter avec les autres utilisateurs de Slate, avec votre compte Slate"
-            },
-            "description": {
-                "en": "<p>Slate Community is where Slate users talk: help, ideas, news from the team and the bugs you find. You sign in with your Slate account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
-                "fr": "<p>Slate Community, c'est là où les utilisateurs de Slate se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Slate, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
-            },
-            "icon": "/usr/share/slate-store/icons/slate-community.png",
-            "developer": "SlateOS",
-            "license": "GPL-3.0-or-later",
-            "homepage": "https://community.slateinside.com",
-            "desktop": "slate-community.desktop",
-            "keywords": [
-                "chat",
-                "community",
-                "friends",
-                "help",
-                "forum",
-                "discussion",
-                "communauté"
-            ],
-            "categories": [
-                "Network",
-                "Chat"
-            ]
-        },
-        {
             "id": "ai.storyteller.artcraft-launcher",
             "name": "ArtCraft",
             "summary": "Open-source creative suite: photos, vector art, video, PDF, layout and more",
