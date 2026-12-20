@@ -3,8 +3,8 @@
         {
             "id": "com.slateos.Community",
             "name": "Slate Community",
-            "featured": true,
-            "apt": "slate-community",
+            "featured": false,
+            "wip": "Slate Community is still being built and its package is not published: without an \"apt\" key the Store skips it. When it opens, put back \"apt\": \"slate-community\" and \"featured\": true.",
             "summary": {
                 "en": "Chat with other Slate users, with your Slate account",
                 "fr": "Discuter avec les autres utilisateurs de Slate, avec votre compte Slate"
