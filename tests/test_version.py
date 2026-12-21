@@ -134,7 +134,8 @@ class StoreOwnVersion(unittest.TestCase):
         first = (ROOT / "debian/changelog").read_text().splitlines()[0]
         found = re.search(r"\((\S+)\)", first)
         self.assertIsNotNone(found, first)
-        self.assertTrue(found.group(1).startswith(VERSION.split()[0]),
+        version = found.group(1).split(":", 1)[-1]   # an epoch only orders the package for apt
+        self.assertTrue(version.startswith(VERSION.split()[0]),
                         f"{found.group(1)} is not in the {VERSION} series")
 
 

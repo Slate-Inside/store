@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(slate-store VERSION 2.0 LANGUAGES CXX)
+project(slate-store VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -93,8 +93,9 @@ set(SLATE_STORE_VERSION ${PROJECT_VERSION})
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/debian/changelog)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS debian/changelog)
     file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/debian/changelog changelog LIMIT_COUNT 1)
-    if(changelog MATCHES "\\(([^)]+)\\)")
-        set(SLATE_STORE_VERSION ${CMAKE_MATCH_1})
+    # an epoch ("1:") only orders the package for apt: the app shows what follows it
+    if(changelog MATCHES "\\(([0-9]+:)?([^)]+)\\)")
+        set(SLATE_STORE_VERSION ${CMAKE_MATCH_2})
     endif()
 endif()
 target_compile_definitions(slate-store PRIVATE SLATE_STORE_VERSION="${SLATE_STORE_VERSION}")
